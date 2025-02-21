@@ -16,8 +16,8 @@ public class Worker {
 
 	public Worker(String name, Set<Qualification> qualifications, double salary) {
 		//Must add Qualification testing when Qual and Company are implemented
-		if (name == "" || name == null || salary <= 0){
-			throw IllegalArgumentException();
+		if (name.isEmpty() || name == null || salary <= 0){
+			throw new IllegalArgumentException("Invalid Worker Parameters.");
 		}
 		this.name = name;
 		this.qualifications = qualifications;
