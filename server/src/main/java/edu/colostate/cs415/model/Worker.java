@@ -1,6 +1,7 @@
 package edu.colostate.cs415.model;
 
 import java.util.Set;
+import java.lang.IllegalArgumentException;
 
 import edu.colostate.cs415.dto.WorkerDTO;
 
