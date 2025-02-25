@@ -19,7 +19,7 @@ public class QualificationTest {
 		Qualification qual = new Qualification(description);
 	}
 
-	@Test
+	@Test(expected = IllegalArgumentException.class)
 	//@DisplayName("tmcr: Constructor test A3: Fail")
 	public void testConstructorEmpty() {
 		String description = "";
