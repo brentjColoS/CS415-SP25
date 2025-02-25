@@ -1,6 +1,7 @@
 package edu.colostate.cs415.model;
 
 import java.util.Set;
+import java.lang.IllegalArgumentException;
 
 import edu.colostate.cs415.dto.WorkerDTO;
 
@@ -14,6 +15,13 @@ public class Worker {
 	private Set<Qualification> qualifications;
 
 	public Worker(String name, Set<Qualification> qualifications, double salary) {
+		//Must add Qualification testing when Qual and Company are implemented
+		if (name == null || name.isEmpty() || salary <= 0){
+			throw new IllegalArgumentException("Invalid Worker Parameters.");
+		}
+		this.name = name;
+		this.qualifications = qualifications;
+		this.salary = salary;
 	}
 
 	@Override
@@ -32,18 +40,18 @@ public class Worker {
 	}
 
 	public String getName() {
-		return null;
+		return this.name;
 	}
 
 	public double getSalary() {
-		return 0.0;
+		return this.salary;
 	}
 
 	public void setSalary(double salary) {
 	}
 
 	public Set<Qualification> getQualifications() {
-		return null;
+		return this.qualifications;
 	}
 
 	public void addQualification(Qualification qualification) {
