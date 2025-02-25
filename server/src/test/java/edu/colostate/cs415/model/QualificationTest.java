@@ -48,8 +48,8 @@ public class QualificationTest {
 
 		Qualification qual = new Qualification(str1);
 		if (qual.equals(str2)) {
-			Assert.fail();
 		}
+		Assert.fail();
 	}
 
 	@Test(expected = IllegalArgumentException.class)
@@ -61,8 +61,8 @@ public class QualificationTest {
 		Qualification qual2 = null;
 
 		if (qual1.equals(qual2)) {
-			Assert.fail();
 		}
+		Assert.fail();
 	}
 
 	@Test
