@@ -34,7 +34,7 @@ public class Qualification {
 
 	@Override
 	public int hashCode() {
-		return 0;
+		return this.description.hashCode();
 	}
 
 	@Override

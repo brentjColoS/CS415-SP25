@@ -76,4 +76,15 @@ public class QualificationTest {
 
 		assertTrue(!(qual1.equals(qual2)));
 	}
+
+	@Test
+	//DisplayName("tmcr: Hashcode test A1: Pass")
+	public void testHashCodeValid() {
+		String str = "test";
+		int str_hash = str.hashCode();
+
+		Qualification qual = new Qualification(str);
+
+		assertTrue(qual.hashCode() == str_hash);
+	}
 }
