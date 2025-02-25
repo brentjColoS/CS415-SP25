@@ -16,10 +16,6 @@ public class Qualification {
 		this.description = description;
 	}
 
-	public String getDescription() {
-		return this.description;
-	}
-
 	@Override
 	public boolean equals(Object other) {
 		if (other == null || other.getClass() != Qualification.class) {
