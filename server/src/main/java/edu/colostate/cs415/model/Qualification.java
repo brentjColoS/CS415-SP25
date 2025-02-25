@@ -39,7 +39,7 @@ public class Qualification {
 
 	@Override
 	public String toString() {
-		return null;
+		return this.description;
 	}
 
 	public Set<Worker> getWorkers() {
