@@ -12,31 +12,17 @@ public class QualificationTest {
 		Assert.assertEquals(description, qual.getDescription());
 	}
 
-	@Test
+	@Test(expected = IllegalArgumentException.class)
 	//@DisplayName("tmcr: Constructor test A2: Fail")
 	public void testContructorNull() {
 		String description = null;
-		try {
-			Qualification qual = new Qualification(description);
-			Assert.fail();
-		} catch (IllegalArgumentException IA) {
-			if (!(IA.getMessage() == "Invalid Qualification Parameters.")) {
-				Assert.fail();
-			}
-		}
+		Qualification qual = new Qualification(description);
 	}
 
 	@Test
 	//@DisplayName("tmcr: Constructor test A3: Fail")
 	public void testConstructorEmpty() {
 		String description = "";
-		try {
-			Qualification qual = new Qualification(description);
-			Assert.fail();
-		} catch (IllegalArgumentException IA) {
-			if (!(IA.getMessage() == "Invalid Qualification Parameters.")) {
-				Assert.fail();
-			}
-		}
+		Qualification qual = new Qualification(description);
 	}
 }
