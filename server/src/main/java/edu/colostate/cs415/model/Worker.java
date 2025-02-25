@@ -26,7 +26,16 @@ public class Worker {
 
 	@Override
 	public boolean equals(Object other) {
-		return false;
+		if(!(other instanceof Worker)){
+			return false;
+		}
+		Worker tmp = (Worker)other;
+		if(tmp.getName() != this.name){
+			return false;
+		}
+		else{
+			return true;
+		}
 	}
 
 	@Override
