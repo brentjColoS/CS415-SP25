@@ -87,4 +87,13 @@ public class QualificationTest {
 
 		assertTrue(qual.hashCode() == str_hash);
 	}
+
+	@Test
+	//DisplayName("tmcr: ToString test A1: Pass")
+	public void testToStringValid() {
+		String str = "test";
+		Qualification	qual = new Qualification(str);
+
+		assertTrue(qual.toString().equals(str));
+	}
 }
