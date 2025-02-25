@@ -10,6 +10,14 @@ public class Qualification {
 	private Set<Worker> workers;
 
 	public Qualification(String description) {
+		if (description == null || description == ""){
+			throw new IllegalArgumentException("Invalid Qualification Parameters.");
+		}
+		this.description = description;
+	}
+
+	public String getDescription() {
+		return this.description;
 	}
 
 	@Override
