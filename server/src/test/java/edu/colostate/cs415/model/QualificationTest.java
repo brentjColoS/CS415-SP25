@@ -1,5 +1,7 @@
 package edu.colostate.cs415.model;
 
+import static org.junit.Assert.assertTrue;
+
 import org.junit.*;
 
 public class QualificationTest {
@@ -24,5 +26,54 @@ public class QualificationTest {
 	public void testConstructorEmpty() {
 		String description = "";
 		Qualification qual = new Qualification(description);
+	}
+
+	@Test
+	//@DisplayName("tmcr: Equals test A1: Pass")
+	public void testEqualsBothValid() {
+		String str1 = "test";
+		String str2 = "test";
+
+		Qualification qual1 = new Qualification(str1);
+		Qualification qual2 = new Qualification(str2);
+
+		assertTrue(qual1.equals(qual2));
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	//@DisplayName("tmcr: Equals test A2: Fail")
+	public void testEqualsValidToInvalid() {
+		String str1 = "test";
+		String str2 = "test";
+
+		Qualification qual = new Qualification(str1);
+		if (qual.equals(str2)) {
+		}
+		Assert.fail();
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	//@DisplayName("tmcr: Equals test A3: Fail")
+	public void testEqualsValidToNull() {
+		String str1 = "test";
+
+		Qualification qual1 = new Qualification(str1);
+		Qualification qual2 = null;
+
+		if (qual1.equals(qual2)) {
+		}
+		Assert.fail();
+	}
+
+	@Test
+	//@DisplayName("tmcr: Equals test A4: Pass")
+	public void testEqualsValidToValidDifferent() {
+		String str1 = "test1";
+		String str2 = "test2";
+
+		Qualification qual1 = new Qualification(str1);
+		Qualification qual2 = new Qualification(str2);
+
+		assertTrue(!(qual1.equals(qual2)));
 	}
 }
