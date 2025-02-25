@@ -64,4 +64,16 @@ public class QualificationTest {
 			Assert.fail();
 		}
 	}
+
+	@Test
+	//@DisplayName("tmcr: Equals test A4: Pass")
+	public void testEqualsValidToValidDifferent() {
+		String str1 = "test1";
+		String str2 = "test2";
+
+		Qualification qual1 = new Qualification(str1);
+		Qualification qual2 = new Qualification(str2);
+
+		assertTrue(!(qual1.equals(qual2)));
+	}
 }
