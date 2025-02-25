@@ -22,7 +22,14 @@ public class Qualification {
 
 	@Override
 	public boolean equals(Object other) {
-		return false;
+		if (other == null || other.getClass() != Qualification.class) {
+			throw new IllegalArgumentException("Invalid Object Not Comparable");
+		}
+		Qualification otherObj = (Qualification) other;
+		if (!(this.description.equals(otherObj.description))) {
+			return false;
+		}
+		return true;
 	}
 
 	@Override
