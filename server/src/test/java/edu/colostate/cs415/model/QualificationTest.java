@@ -11,7 +11,7 @@ public class QualificationTest {
 	public void testConstructorValid() {
 		String description = "test";
 		Qualification qual = new Qualification(description);
-		Assert.assertEquals(description, qual.getDescription());
+		Assert.assertEquals(description, qual.toString());
 	}
 
 	@Test(expected = IllegalArgumentException.class)
