@@ -118,7 +118,7 @@ public class Worker {
 
 	public boolean isAvailable() {
 		int workload = this.getWorkload();
-		if(workload < 12){
+		if(workload < MAX_WORKLOAD){
 			return true;
 		}else{
 			return false;
