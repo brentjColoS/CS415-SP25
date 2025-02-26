@@ -1,6 +1,7 @@
 package edu.colostate.cs415.model;
 
 import java.util.Set;
+import java.util.HashSet;
 import java.lang.IllegalArgumentException;
 
 import edu.colostate.cs415.dto.WorkerDTO;
@@ -15,13 +16,14 @@ public class Worker {
 	private Set<Qualification> qualifications;
 
 	public Worker(String name, Set<Qualification> qualifications, double salary) {
-		//Must add Qualification testing when Qual and Company are implemented
+		//Must add Qualification testing when Company is implemented
 		if (name == null || name.isEmpty() || salary <= 0){
 			throw new IllegalArgumentException("Invalid Worker Parameters.");
 		}
 		this.name = name;
 		this.qualifications = qualifications;
 		this.salary = salary;
+		this.projects = new HashSet<>();
 	}
 
 	@Override
@@ -40,12 +42,15 @@ public class Worker {
 
 	@Override
 	public int hashCode() {
-		return 0;
+		int nameHash = this.name.hashCode();
+		return nameHash;
 	}
 
 	@Override
 	public String toString() {
-		return null;
+		String workerString = "" + getName() + ":" + getProjects().size() 
+		+ ":" + getQualifications().size() + ":" + (int)Math.floor(getSalary());
+		return workerString;
 	}
 
 	public String getName() {
@@ -57,6 +62,11 @@ public class Worker {
 	}
 
 	public void setSalary(double salary) {
+		if(salary <= 0){
+			throw new IllegalArgumentException("Invalid Salary.");
+		}else{
+			this.salary = salary;
+		}
 	}
 
 	public Set<Qualification> getQualifications() {
@@ -64,16 +74,24 @@ public class Worker {
 	}
 
 	public void addQualification(Qualification qualification) {
+		if(qualifications.contains(qualification)){
+			throw new IllegalArgumentException("Duplicate Qualification.");
+		}
+		else{
+			qualifications.add(qualification);
+		}
 	}
 
 	public Set<Project> getProjects() {
-		return null;
+		return this.projects;
 	}
 
 	public void addProject(Project project) {
+		projects.add(project);
 	}
 
 	public void removeProject(Project project) {
+		projects.remove(project);
 	}
 
 	public int getWorkload() {

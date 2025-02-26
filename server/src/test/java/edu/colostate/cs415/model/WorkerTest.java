@@ -11,8 +11,10 @@ public class WorkerTest {
 	@Before
 	public void init(){
 		String name = "Bob";
-		// Qualification Set must be updated once Company and Qualification Constructors have been implemented
-		Set<Qualification> qualSet = new HashSet<>();;
+		// Qualification Set must be updated once Company has been implemented
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
 		double salary = 10000.0;
 		basecaseWorker = new Worker(name, qualSet, salary);
 	}
@@ -21,8 +23,10 @@ public class WorkerTest {
 	@Test
 	public void workerConstructorTest0() {
 		String name = "Bob";
-		// Qualification Set must be updated once Company and Qualification Constructors have been implemented
+		// Qualification Set must be updated once Company has been implemented
 		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
 		double salary = 10000.0;
 		Worker testWorker = new Worker(name, qualSet, salary);
 		Assert.assertEquals(name, testWorker.getName());
@@ -33,8 +37,10 @@ public class WorkerTest {
 	@Test(expected = IllegalArgumentException.class)
 	public void workerConstructorTest1() {
 		String name = null;
-		// Qualification Set must be updated once Company and Qualification Constructors have been implemented
+		// Qualification Set must be updated once Company has been implemented
 		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
 		double salary = 10000.0;
 		Worker testWorker = new Worker(name, qualSet, salary);
 	}
@@ -42,8 +48,10 @@ public class WorkerTest {
 	@Test(expected = IllegalArgumentException.class)
 	public void workerConstructorTest2() {
 		String name = "";
-		// Qualification Set must be updated once Company and Qualification Constructors have been implemented
+		// Qualification Set must be updated once Company has been implemented
 		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
 		double salary = 10000.0;
 		Worker testWorker = new Worker(name, qualSet, salary);
 	}
@@ -59,11 +67,13 @@ public class WorkerTest {
 		assert(salary == testWorker.getSalary());
 	}
 
-	/*@Test(expected = IllegalArgumentException.class) //Cannot be implemented until Company and Qualification have further implementation
+	/*@Test(expected = IllegalArgumentException.class) //Cannot be implemented until Company has further implementation
 	public void workerConstructorTest4() {
 		String name = "Bob";
 		// Qualification Set must be updated once Company and Qualification Constructors have been implemented
 		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("testOutsideOfCompany");
+		qualSet.add(testQual);
 		double salary = 10000.0;
 		Worker testWorker = new Worker(name, qualSet, salary);
 	}*/
@@ -71,8 +81,10 @@ public class WorkerTest {
 	@Test(expected = IllegalArgumentException.class)
 	public void workerConstructorTest5() {
 		String name = "Bob";
-		// Qualification Set must be updated once Company and Qualification Constructors have been implemented
+		// Qualification Set must be updated once Company has been implemented
 		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
 		double salary = -10000.0;
 		Worker testWorker = new Worker(name, qualSet, salary);
 	}
@@ -80,8 +92,10 @@ public class WorkerTest {
 	@Test(expected = IllegalArgumentException.class)
 	public void workerConstructorTest6() {
 		String name = "Bob";
-		// Qualification Set must be updated once Company and Qualification Constructors have been implemented
+		// Qualification Set must be updated once Company has been implemented
 		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
 		double salary = 0.0;
 		Worker testWorker = new Worker(name, qualSet, salary);
 	}
@@ -97,10 +111,27 @@ public class WorkerTest {
 	}
 
 	@Test
-	public void getQualificationsTest() {
-		// Qualification Set must be updated once Company and Qualification Constructors have been implemented
+	public void getQualificationsTest0() {
+		Qualification testQual = new Qualification("test");
 		Set<Qualification> qualSet = new HashSet<>();
+		qualSet.add(testQual);
 		Assert.assertEquals(qualSet, basecaseWorker.getQualifications());
+	}
+
+	@Test
+	public void getQualificationsTest1() {
+		Set<Qualification> qualTestSet = new HashSet<>();
+		String name = "Bob";
+		Set<Qualification> qualSet = new HashSet<>();
+		double salary = 10000.0;
+		basecaseWorker = new Worker(name, qualSet, salary);
+		Assert.assertEquals(qualTestSet, basecaseWorker.getQualifications());
+	}
+	
+	@Test
+	public void getProjectsTest() {
+		Set<Project> projSet = new HashSet<>();
+		Assert.assertEquals(projSet, basecaseWorker.getProjects());
 	}
 
 	@Test
@@ -126,4 +157,94 @@ public class WorkerTest {
 		String testObject = "Bob";
 		assert(!basecaseWorker.equals(testObject));
 	}
+
+	@Test
+	public void workerHashCodeTest0() {
+		String testName = "Bob";
+		int nameHash = testName.hashCode();
+		assert(basecaseWorker.hashCode() == nameHash);
+	}
+
+	@Test
+	public void workerHashCodeTest1() {
+		String testName = "";
+		int emptyHash = testName.hashCode();
+		assert(basecaseWorker.hashCode() != emptyHash);
+	}
+
+	@Test
+	public void workerToString0() {
+		String testToString = "Bob:0:1:10000";
+		assert(basecaseWorker.toString().equals(testToString));
+	}
+
+	@Test
+	public void workerToString1() {
+		String testToString = "Bob:0:1:10000.0";
+		assert(!basecaseWorker.toString().equals(testToString));
+	}
+
+	@Test
+	public void workerSetSalaryTest0() {
+		Double newSalary = 100000.0;
+		basecaseWorker.setSalary(newSalary);
+		assert(basecaseWorker.getSalary() == 100000.0);
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void workerSetSalaryTest1() {
+		Double newSalary = 0.0;
+		basecaseWorker.setSalary(newSalary);
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void workerSetSalaryTest2() {
+		Double newSalary = -10000.0;
+		basecaseWorker.setSalary(newSalary);
+	}
+
+	@Test
+	public void workerAddQualificationTest0() {
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+		assert(basecaseWorker.getQualifications().containsAll(testQualSet));
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void workerAddQualificationTest1() {
+		Qualification testQual = new Qualification("test");
+		basecaseWorker.addQualification(testQual);
+		basecaseWorker.addQualification(testQual);
+	}
+
+	/*@Test
+	public void workerAddProjectTest() {
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+		ProjectSize testSize = ProjectSize.MEDIUM;
+		Project testProj = new Project("testProj", testQualSet, testSize);
+		basecaseWorker.addProject(testProj);
+		Set<Project> testProjSet = new HashSet<>();
+		testProjSet.add(testProj);
+		assert(basecaseWorker.getProjects() == testProjSet);
+	}
+
+	@Test
+	public void workerRemoveProjectTest() {
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+		ProjectSize testSize = ProjectSize.MEDIUM;
+		Project testProj = new Project("testProj", testQualSet, testSize);
+		basecaseWorker.addProject(testProj);
+		Set<Project> testProjSet = new HashSet<>();
+		testProjSet.add(testProj);
+		assert(basecaseWorker.getProjects() == testProjSet);
+		basecaseWorker.removeProject(testProj);
+		testProjSet.remove(testProj);
+		assert(basecaseWorker.getProjects() == testProjSet);
+	}*/
+
 }
