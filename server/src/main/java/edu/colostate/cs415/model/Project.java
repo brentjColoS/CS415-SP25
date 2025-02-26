@@ -1,7 +1,9 @@
 package edu.colostate.cs415.model;
 
 import java.util.Set;
+import java.util.HashSet;
 
+//import edu.colostate.cs415.model.ProjectStatus;
 import edu.colostate.cs415.dto.ProjectDTO;
 
 public class Project {
@@ -13,67 +15,90 @@ public class Project {
 	private Set<Qualification> qualifications;
 
 	public Project(String name, Set<Qualification> qualifications, ProjectSize size) {
+		if (name == null || name == ""){
+			throw new IllegalArgumentException("Invalid Project Name.");
+		}
+		this.name = name;
+		
+		this.qualifications = new HashSet<>(); // Placeholder for when Qualifications class is done
+		
+		this.size = size;
+		this.workers = new HashSet<>();
+		this.status = ProjectStatus.PLANNED;
 	}
 
 	@Override
-	public boolean equals(Object other) {
-		return false;
+	public boolean equals(Object other) { //True IF AND ONLY IF the names are valid and identical
+		if(!(other instanceof Project)){ //They do have to both be projects
+			return false;
+		}
+		Project oth = (Project)other;
+		if(oth.getName() != this.name){
+			return false;
+		} else {
+			return true;
+		}
 	}
 
 	@Override
 	public int hashCode() {
-		return 0;
+		return 0; // Placeholder
 	}
 
 	@Override
 	public String toString() {
-		return null;
+		return this.name + ":" + this.workers.size() + ":" + this.status.name();
 	}
 
 	public String getName() {
-		return null;
+		return this.name;
 	}
 
 	public ProjectSize getSize() {
-		return null;
+		return this.size;
 	}
 
 	public ProjectStatus getStatus() {
-		return null;
+		return this.status;
 	}
 
 	public void setStatus(ProjectStatus status) {
+		this.status = status;
 	}
 
 	public void addWorker(Worker worker) {
+		this.workers.add(worker); // It is up to the caller to determine whether this worker can be added to the project
 	}
 
 	public void removeWorker(Worker worker) {
+		this.workers.remove(worker); // It is up to the caller to determine whether this worker can be removed from the project
 	}
 
 	public Set<Worker> getWorkers() {
-		return null;
+		return this.workers;
 	}
 
 	public void removeAllWorkers() {
+		this.workers.clear(); // It's up to the calling method to make sure this can be done
 	}
 
 	public Set<Qualification> getRequiredQualifications() {
-		return null;
+		return null; // Placeholder
 	}
 
 	public void addQualification(Qualification qualification) {
+		this.qualifications.add(qualification); // It's the caller's responsibility to ensure that this qual is from the company's set of quals
 	}
 
 	public Set<Qualification> getMissingQualifications() {
-		return null;
+		return null; // Placeholder
 	}
 
 	public boolean isHelpful(Worker worker) {
-		return false;
+		return false; //Placeholder
 	}
 
 	public ProjectDTO toDTO() {
-		return null;
+		return null; //Placeholder... return this.ProjectDTO????
 	}
 }
