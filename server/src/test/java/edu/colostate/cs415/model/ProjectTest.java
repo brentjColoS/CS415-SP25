@@ -71,5 +71,37 @@ public class ProjectTest {
 	public void ProjectToStringTestBase() {
 		assert(basecaseProject.toString().equals("UNSC:0:PLANNED")); //Should be True
 	} //there will be more tostring tests
-	
+
+	@Test
+	public void getNameTest() {
+		Assert.assertEquals("UNSC", basecaseProject.getName());
+	}
+
+	@Test
+	public void getSizeTest() {
+		assert(ProjectSize.MEDIUM == basecaseProject.getSize());
+	}
+
+	@Test
+	public void getStatusTest() {
+		assert(ProjectStatus.PLANNED == basecaseProject.getStatus());
+	}
+
+	@Test // Base case: PLANNED --> ACTIVE
+	public void setStatusTestBase() {
+		basecaseProject.setStatus(ProjectStatus.ACTIVE);
+		assert(ProjectStatus.ACTIVE == basecaseProject.getStatus());
+	}
+
+	@Test // Base case: ACTIVE --> SUSPENDED
+	public void setStatusTest2() {
+		basecaseProject.setStatus(ProjectStatus.SUSPENDED);
+		assert(ProjectStatus.SUSPENDED == basecaseProject.getStatus());
+	}
+
+	@Test // Base case: SUSPENDED --> FINISHED
+	public void setStatusTest3() {
+		basecaseProject.setStatus(ProjectStatus.FINISHED);
+		assert(ProjectStatus.FINISHED == basecaseProject.getStatus());
+	}
 }
