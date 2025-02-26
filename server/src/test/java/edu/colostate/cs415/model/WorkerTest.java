@@ -218,17 +218,20 @@ public class WorkerTest {
 		basecaseWorker.addQualification(testQual);
 	}
 
-	/*@Test
+	@Test
 	public void workerAddProjectTest() {
 		Qualification testQual = new Qualification("test");
 		Set<Qualification> testQualSet = new HashSet<>();
 		testQualSet.add(testQual);
+
 		ProjectSize testSize = ProjectSize.MEDIUM;
 		Project testProj = new Project("testProj", testQualSet, testSize);
 		basecaseWorker.addProject(testProj);
+
 		Set<Project> testProjSet = new HashSet<>();
 		testProjSet.add(testProj);
-		assert(basecaseWorker.getProjects() == testProjSet);
+
+		assert(basecaseWorker.getProjects().containsAll(testProjSet));
 	}
 
 	@Test
@@ -236,15 +239,187 @@ public class WorkerTest {
 		Qualification testQual = new Qualification("test");
 		Set<Qualification> testQualSet = new HashSet<>();
 		testQualSet.add(testQual);
+
 		ProjectSize testSize = ProjectSize.MEDIUM;
 		Project testProj = new Project("testProj", testQualSet, testSize);
 		basecaseWorker.addProject(testProj);
+
 		Set<Project> testProjSet = new HashSet<>();
 		testProjSet.add(testProj);
-		assert(basecaseWorker.getProjects() == testProjSet);
+		assert(basecaseWorker.getProjects().containsAll(testProjSet));
+
 		basecaseWorker.removeProject(testProj);
-		testProjSet.remove(testProj);
-		assert(basecaseWorker.getProjects() == testProjSet);
-	}*/
+
+		assert(basecaseWorker.getProjects().isEmpty());
+	}
+
+	@Test
+	public void workerGetWorkloadTest0() {
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+		ProjectSize testSize = ProjectSize.BIG;
+
+		Project testProj0 = new Project("testProj0", testQualSet, testSize);
+		Project testProj1 = new Project("testProj1", testQualSet, testSize);
+		Project testProj2 = new Project("testProj2", testQualSet, testSize);
+		
+		basecaseWorker.addProject(testProj0);
+		basecaseWorker.addProject(testProj1);
+		basecaseWorker.addProject(testProj2);
+
+		assert(basecaseWorker.getWorkload() == 9);
+	}
+
+	@Test
+	public void workerGetWorkloadTest1() {
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+		ProjectSize testSize = ProjectSize.BIG;
+
+		Project testProj0 = new Project("testProj0", testQualSet, testSize);
+		Project testProj1 = new Project("testProj1", testQualSet, testSize);
+		Project testProj2 = new Project("testProj2", testQualSet, testSize);
+		testProj2.setStatus(ProjectStatus.FINISHED);
+		
+		basecaseWorker.addProject(testProj0);
+		basecaseWorker.addProject(testProj1);
+		basecaseWorker.addProject(testProj2);
+
+		assert(basecaseWorker.getWorkload() == 6);
+	}
+
+	@Test
+	public void workerGetWorkloadTest2() {
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+		ProjectSize testSize = ProjectSize.MEDIUM;
+
+		Project testProj0 = new Project("testProj0", testQualSet, testSize);
+		Project testProj1 = new Project("testProj1", testQualSet, testSize);
+		Project testProj2 = new Project("testProj2", testQualSet, testSize);
+		Project testProj3 = new Project("testProj3", testQualSet, testSize);
+
+		basecaseWorker.addProject(testProj0);
+		basecaseWorker.addProject(testProj1);
+		basecaseWorker.addProject(testProj2);
+		basecaseWorker.addProject(testProj3);
+
+		assert(basecaseWorker.getWorkload() == 8);
+	}
+
+	@Test
+	public void workerGetWorkloadTest3() {
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+		ProjectSize testSize = ProjectSize.SMALL;
+
+		Project testProj0 = new Project("testProj0", testQualSet, testSize);
+		Project testProj1 = new Project("testProj1", testQualSet, testSize);
+		Project testProj2 = new Project("testProj2", testQualSet, testSize);
+
+		basecaseWorker.addProject(testProj0);
+		basecaseWorker.addProject(testProj1);
+		basecaseWorker.addProject(testProj2);
+
+		assert(basecaseWorker.getWorkload() == 3);
+	}
+
+	@Test
+	public void workerWillOverloadTest0() {
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+		ProjectSize testSize = ProjectSize.SMALL;
+
+		Project testProj0 = new Project("testProj0", testQualSet, testSize);
+		Project testProj1 = new Project("testProj1", testQualSet, testSize);
+		Project testProj2 = new Project("testProj2", testQualSet, testSize);
+
+		basecaseWorker.addProject(testProj0);
+		basecaseWorker.addProject(testProj1);
+
+		assert(!basecaseWorker.willOverload(testProj2));
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void workerWillOverloadTest1() {
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+		ProjectSize testSize = ProjectSize.SMALL;
+
+		Project testProj0 = new Project("testProj0", testQualSet, testSize);
+		Project testProj1 = new Project("testProj1", testQualSet, testSize);
+		Project testProj2 = new Project("testProj2", testQualSet, testSize);
+
+		basecaseWorker.addProject(testProj0);
+		basecaseWorker.addProject(testProj1);
+		basecaseWorker.addProject(testProj2);
+
+		basecaseWorker.willOverload(testProj2);
+	}
+
+	@Test
+	public void workerWillOverloadTest2() {
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+		ProjectSize testSize = ProjectSize.BIG;
+
+		Project testProj0 = new Project("testProj0", testQualSet, testSize);
+		Project testProj1 = new Project("testProj1", testQualSet, testSize);
+		Project testProj2 = new Project("testProj2", testQualSet, testSize);
+		Project testProj3 = new Project("testProj3", testQualSet, testSize);
+		Project testProj4 = new Project("testProj4", testQualSet, testSize);
+
+		basecaseWorker.addProject(testProj0);
+		basecaseWorker.addProject(testProj1);
+		basecaseWorker.addProject(testProj2);
+		basecaseWorker.addProject(testProj3);
+
+		assert(basecaseWorker.willOverload(testProj4));
+	}
+
+	@Test
+	public void workerisAvailableTest0() {
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+		ProjectSize testSize = ProjectSize.BIG;
+
+		Project testProj0 = new Project("testProj0", testQualSet, testSize);
+		Project testProj1 = new Project("testProj1", testQualSet, testSize);
+		Project testProj2 = new Project("testProj2", testQualSet, testSize);
+
+		basecaseWorker.addProject(testProj0);
+		basecaseWorker.addProject(testProj1);
+		basecaseWorker.addProject(testProj2);
+
+		assert(basecaseWorker.isAvailable());
+	}
+
+	@Test
+	public void workerisAvailableTest1() {
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+		ProjectSize testSize = ProjectSize.BIG;
+
+		Project testProj0 = new Project("testProj0", testQualSet, testSize);
+		Project testProj1 = new Project("testProj1", testQualSet, testSize);
+		Project testProj2 = new Project("testProj2", testQualSet, testSize);
+		Project testProj3 = new Project("testProj3", testQualSet, testSize);
+
+		basecaseWorker.addProject(testProj0);
+		basecaseWorker.addProject(testProj1);
+		basecaseWorker.addProject(testProj2);
+		basecaseWorker.addProject(testProj3);
+
+		assert(!basecaseWorker.isAvailable());
+	}
 
 }
