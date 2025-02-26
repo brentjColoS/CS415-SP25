@@ -20,10 +20,10 @@ public class ProjectTest {
 	}
 	
 	
-	@Test
+	/*@Test
 	public void ProjectConstructorTestBase() {
 		assert(false); // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
-	}
+	}*/
 	// public void ProjectConstructorTest2() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
 	// public void ProjectConstructorTest3() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
 	// public void ProjectConstructorTest4() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
@@ -56,10 +56,10 @@ public class ProjectTest {
 		assert(!basecaseProject.equals(testName)); //Compare Project to an int
 	}
 	
-	@Test
+	/*@Test
 	public void ProjectHashcodeTestBase() {
 		assert(false); // Placeholder until I figure out the hashcode
-	}
+	}*/
 	
 	@Test
 	public void ProjectToStringTestBase() {
