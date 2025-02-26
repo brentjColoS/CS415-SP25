@@ -104,4 +104,47 @@ public class ProjectTest {
 		basecaseProject.setStatus(ProjectStatus.FINISHED);
 		assert(ProjectStatus.FINISHED == basecaseProject.getStatus());
 	}
+
+	@Test // It is up to the caller to determine whether this worker can be added to the project
+	public void addWorkerTest() {
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		Worker worker1 = new Worker("Sacha", qualSet, salary);
+
+		basecaseProject.addWorker(worker1);
+		assert(basecaseProject.getWorkers().size()==1);
+	} // Adds 1 worker then...
+
+	@Test // It is up to the caller to determine whether this worker can be added to the project
+	public void removeWorkerTest() {
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		Worker worker1 = new Worker("Sacha", qualSet, salary);
+
+		basecaseProject.addWorker(worker1);
+		basecaseProject.removeWorker(worker1);
+		assert(basecaseProject.getWorkers().size()==0);
+	} // ...removes the only worker.
+
+	@Test // It is up to the caller to determine whether this worker can be added to the project
+	public void removeAllWorkersTest() {
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		Worker worker1 = new Worker("Sacha", qualSet, salary);
+		basecaseProject.addWorker(worker1);
+		Worker worker2 = new Worker("Rose", qualSet, salary*2);
+		basecaseProject.addWorker(worker2);
+
+		basecaseProject.removeAllWorkers();
+		assert(basecaseProject.getWorkers().size()==0);
+	} // Adds 2 workers then removes all workers
+
+
+
 }
