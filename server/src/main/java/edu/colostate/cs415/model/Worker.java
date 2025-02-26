@@ -95,15 +95,34 @@ public class Worker {
 	}
 
 	public int getWorkload() {
-		return 0;
+		int workload = 0;
+		for (Project project : this.projects){
+			if (project.getStatus() != ProjectStatus.FINISHED){
+				workload += project.getSize().getValue();
+			}
+		}
+		return workload;
 	}
 
 	public boolean willOverload(Project project) {
-		return false;
+		if(projects.contains(project)){
+			throw new IllegalArgumentException("Duplicate Project.");
+		}
+		int workload = this.getWorkload();
+		if(workload + project.getSize().getValue() > 12){
+			return true;
+		}else{
+			return false;
+		}
 	}
 
 	public boolean isAvailable() {
-		return false;
+		int workload = this.getWorkload();
+		if(workload < MAX_WORKLOAD){
+			return true;
+		}else{
+			return false;
+		}
 	}
 
 	public WorkerDTO toDTO() {
