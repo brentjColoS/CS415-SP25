@@ -1,10 +1,75 @@
 package edu.colostate.cs415.model;
+import edu.colostate.cs415.model.Qualification; //?
 
-import org.junit.Test;
+import org.junit.*;
+import java.util.*;
+import java.util.Set;
+import java.util.HashSet;
+//import org.junit.jupiter.api.DisplayName;
 
 public class ProjectTest {
-	@Test
-	public void test() {
-		assert (true);
+	
+	private Project basecaseProject;
+
+	@Before
+	public void init(){
+		String name = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(new Qualification("Chiseled"));
+		qualifications.add(new Qualification("Handsome")); //Random Quals
+		basecaseProject = new Project(name, qualifications, size); //Constructor
 	}
+	
+	
+	/*@Test
+	public void ProjectConstructorTestBase() {
+		assert(false); // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
+	}*/
+	// public void ProjectConstructorTest2() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
+	// public void ProjectConstructorTest3() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
+	// public void ProjectConstructorTest4() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
+	// public void ProjectConstructorTest5() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
+	// public void ProjectConstructorTest6() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
+	// public void ProjectConstructorTest7() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
+	// public void ProjectConstructorTest8() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
+	
+	@Test
+	public void ProjectEqualsTestBase() {
+		String name = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(new Qualification("Chiseled"));
+		qualifications.add(new Qualification("Handsome")); //Random Quals
+		Project equalsbasecaseTestProject = new Project(name, qualifications, size); //Construct test Project
+		assert(basecaseProject.equals(equalsbasecaseTestProject));
+	}
+	
+	@Test
+	public void ProjectEqualsTest2() {
+		String name = "NotUNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(new Qualification("Chiseled"));
+		qualifications.add(new Qualification("Handsome")); //Random Quals
+		Project equalsbasecaseTestProject = new Project(name, qualifications, size); //Construct test Project of different name
+		assert(!basecaseProject.equals(equalsbasecaseTestProject));
+	}
+	
+	@Test
+	public void ProjectEqualsTest3() {
+		int testName = 343;
+		assert(!basecaseProject.equals(testName)); //Compare Project to an int
+	}
+	
+	/*@Test
+	public void ProjectHashcodeTestBase() {
+		assert(false); // Placeholder until I figure out the hashcode
+	}*/
+	
+	@Test
+	public void ProjectToStringTestBase() {
+		assert(basecaseProject.toString().equals("UNSC:0:PLANNED")); //Should be True
+	} //there will be more tostring tests
+	
 }
