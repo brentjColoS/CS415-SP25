@@ -1,5 +1,5 @@
 package edu.colostate.cs415.model;
-//edu.colostate.cs415.model.ProjectSize; //?
+import edu.colostate.cs415.model.Qualification; //?
 
 import org.junit.*;
 import java.util.*;
@@ -15,7 +15,9 @@ public class ProjectTest {
 	public void init(){
 		String name = "UNSC";
 		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
-		Set<Qualification> qualifications = Set.of(new Qualification("Chiseled"), new Qualification("Handsome")); //Random Quals
+		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(new Qualification("Chiseled"));
+		qualifications.add(new Qualification("Handsome")); //Random Quals
 		basecaseProject = new Project(name, qualifications, size); //Constructor
 	}
 	
@@ -36,7 +38,9 @@ public class ProjectTest {
 	public void ProjectEqualsTestBase() {
 		String name = "UNSC";
 		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
-		Set<Qualification> qualifications = Set.of(new Qualification("Chiseled"), new Qualification("Handsome")); //Random Quals
+		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(new Qualification("Chiseled"));
+		qualifications.add(new Qualification("Handsome")); //Random Quals
 		Project equalsbasecaseTestProject = new Project(name, qualifications, size); //Construct test Project
 		assert(basecaseProject.equals(equalsbasecaseTestProject));
 	}
@@ -45,7 +49,9 @@ public class ProjectTest {
 	public void ProjectEqualsTest2() {
 		String name = "NotUNSC";
 		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
-		Set<Qualification> qualifications = Set.of(new Qualification("Chiseled"), new Qualification("Handsome")); //Random Quals
+		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(new Qualification("Chiseled"));
+		qualifications.add(new Qualification("Handsome")); //Random Quals
 		Project equalsbasecaseTestProject = new Project(name, qualifications, size); //Construct test Project of different name
 		assert(!basecaseProject.equals(equalsbasecaseTestProject));
 	}
