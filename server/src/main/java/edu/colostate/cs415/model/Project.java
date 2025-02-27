@@ -20,7 +20,7 @@ public class Project {
 		}
 		this.name = name;
 		
-		this.qualifications = new HashSet<>(); // Placeholder for when Qualifications class is done
+		this.qualifications = qualifications; // Placeholder for when Qualifications class is done
 		
 		this.size = size;
 		this.workers = new HashSet<>();
@@ -42,7 +42,7 @@ public class Project {
 
 	@Override
 	public int hashCode() {
-		return 0; // Placeholder
+		return this.name.hashCode();
 	}
 
 	@Override
@@ -83,7 +83,7 @@ public class Project {
 	}
 
 	public Set<Qualification> getRequiredQualifications() {
-		return null; // Placeholder
+		return this.qualifications;
 	}
 
 	public void addQualification(Qualification qualification) {
@@ -91,11 +91,18 @@ public class Project {
 	}
 
 	public Set<Qualification> getMissingQualifications() {
-		return null; // Placeholder
+		Set<Qualification> missingQuals = new HashSet<>(this.qualifications);
+		for (Worker w : this.workers) {
+			missingQuals.removeAll(w.getQualifications());
+		}
+		return missingQuals;
 	}
 
 	public boolean isHelpful(Worker worker) {
-		return false; //Placeholder
+		for(Qualification q : this.qualifications) {
+			if(worker.getQualifications().contains(q)) return true;
+		}
+		return false;
 	}
 
 	public ProjectDTO toDTO() {
