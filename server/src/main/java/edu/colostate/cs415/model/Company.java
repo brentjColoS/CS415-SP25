@@ -12,11 +12,25 @@ public class Company {
 	private Set<Qualification> qualifications;
 
 	public Company(String name) {
+		if (name == null || name.isEmpty()){
+			throw new IllegalArgumentException("Invalid Company Name.");
+		}else{
+			this.name = name;
+		}
 	}
 
 	@Override
 	public boolean equals(Object other) {
-		return false;
+		if(!(other instanceof Company)){
+			return false;
+		}
+		Company tmp = (Company)other;
+		if(tmp.getName() != this.name){
+			return false;
+		}
+		else{
+			return true;
+		}
 	}
 
 	@Override
@@ -30,7 +44,7 @@ public class Company {
 	}
 
 	public String getName() {
-		return null;
+		return this.name;
 	}
 
 	public Set<Worker> getEmployedWorkers() {
