@@ -117,7 +117,7 @@ public class ProjectTest {
 		assert(basecaseProject.getWorkers().size()==1);
 	} // Adds 1 worker then...
 
-	@Test // It is up to the caller to determine whether this worker can be added to the project
+	@Test // It is up to the caller to determine whether this worker can be removed from the project
 	public void removeWorkerTest() {
 		Set<Qualification> qualSet = new HashSet<>();
 		Qualification testQual = new Qualification("test");
@@ -130,7 +130,7 @@ public class ProjectTest {
 		assert(basecaseProject.getWorkers().size()==0);
 	} // ...removes the only worker.
 
-	@Test // It is up to the caller to determine whether this worker can be added to the project
+	@Test // It is up to the caller to determine whether this can occur
 	public void removeAllWorkersTest() {
 		Set<Qualification> qualSet = new HashSet<>();
 		Qualification testQual = new Qualification("test");
@@ -145,6 +145,46 @@ public class ProjectTest {
 		assert(basecaseProject.getWorkers().size()==0);
 	} // Adds 2 workers then removes all workers
 
-
+	@Test // Base case has 2 quals, "chiseled" and "handsome"
+	public void getRequiredQualificationsTest() {
+		Qualification testC = new Qualification("Chiseled");
+		Qualification testH = new Qualification("Handsome");
+		Set<Qualification> testQuals = basecaseProject.getRequiredQualifications();
+		assert(testQuals.size() == 2 && testQuals.contains(testC) && testQuals.contains(testH));
+	}
+	
+	@Test // Add a third qual and test
+	public void addQualificationTest() {
+		basecaseProject.addQualification(new Qualification("Respectful"));
+		Qualification testC = new Qualification("Chiseled");
+		Qualification testH = new Qualification("Handsome");
+		Qualification testR = new Qualification("Respectful");
+		Set<Qualification> testQuals = basecaseProject.getRequiredQualifications();
+		assert(testQuals.size() == 3 && testQuals.contains(testC) && testQuals.contains(testH) && testQuals.contains(testR));
+	}
+	
+	@Test
+	public void getMissingQualificationsTest() {
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("Respectful");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		Worker worker1 = new Worker("Sacha", qualSet, salary);
+		basecaseProject.addWorker(worker1);
+		Set<Qualification> missingQuals = basecaseProject.getMissingQualifications();
+		Qualification testC = new Qualification("Chiseled");
+		Qualification testH = new Qualification("Handsome");
+		assert(missingQuals.size() == 2 && missingQuals.contains(testC) && missingQuals.contains(testH));
+	}
+	
+	@Test
+	public void isHelpfulTest() {
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("Handsome");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		Worker worker1 = new Worker("Sacha", qualSet, salary);
+		assert(basecaseProject.isHelpful(worker1));
+	}
 
 }
