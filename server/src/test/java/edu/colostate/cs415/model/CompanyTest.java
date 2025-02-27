@@ -57,4 +57,27 @@ public class CompanyTest {
 		String name = "test";
 		assert(!basecaseCompany.equals(name));
 	}
+
+	@Test
+	public void companyToString() {
+		String testToString = "testCompany:0:0";
+		assert(basecaseCompany.toString().equals(testToString));
+	}
+
+	/*@Test //Complete this testing once createProject() is implemented
+	public void workerGetProject0() {
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+		ProjectSize testSize = ProjectSize.BIG;
+		Project testProj0 = new Project("testProj0", testQualSet, testSize);
+		basecaseCompany.addProject(testProj0);
+		assert(basecaseCompany.getProjects().contains(testProj0));
+	}*/
+
+	@Test
+	public void companyGetProject1() {
+		Set<Project> projSet = new HashSet<>();
+		assert(basecaseCompany.getProjects().equals(projSet));
+	}
 }
