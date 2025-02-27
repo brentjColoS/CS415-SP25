@@ -185,6 +185,18 @@ public class WorkerTest {
 	}
 
 	@Test
+	public void workerToString2() {
+		String testToString = "Bob:1:1:10000";
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+		ProjectSize testSize = ProjectSize.BIG;
+		Project testProj0 = new Project("testProj0", testQualSet, testSize);
+		basecaseWorker.addProject(testProj0);
+		assert(basecaseWorker.toString().equals(testToString));
+	}
+
+	@Test
 	public void workerSetSalaryTest0() {
 		Double newSalary = 100000.0;
 		basecaseWorker.setSalary(newSalary);

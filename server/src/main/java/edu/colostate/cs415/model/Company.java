@@ -1,5 +1,6 @@
 package edu.colostate.cs415.model;
 
+import java.util.HashSet;
 import java.util.Set;
 
 public class Company {
@@ -17,6 +18,11 @@ public class Company {
 		}else{
 			this.name = name;
 		}
+		this.employees = new HashSet<>();
+		this.available = new HashSet<>();
+		this.assigned = new HashSet<>();
+		this.projects = new HashSet<>();
+		this.qualifications = new HashSet<>();
 	}
 
 	@Override
@@ -35,12 +41,15 @@ public class Company {
 
 	@Override
 	public int hashCode() {
-		return 0;
+		int nameHash = this.name.hashCode();
+		return nameHash;
 	}
 
 	@Override
 	public String toString() {
-		return null;
+		String companyString = "" + getName() + ":" + getAvailableWorkers().size() 
+		+ ":" + getProjects().size();
+		return companyString;
 	}
 
 	public String getName() {
@@ -52,7 +61,7 @@ public class Company {
 	}
 
 	public Set<Worker> getAvailableWorkers() {
-		return null;
+		return this.available;
 	}
 
 	public Set<Worker> getUnavailableWorkers() {
@@ -68,7 +77,7 @@ public class Company {
 	}
 
 	public Set<Project> getProjects() {
-		return null;
+		return this.projects;
 	}
 
 	public Set<Qualification> getQualifications() {
