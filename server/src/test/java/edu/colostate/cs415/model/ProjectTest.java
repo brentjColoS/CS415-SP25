@@ -1,11 +1,10 @@
 package edu.colostate.cs415.model;
-import edu.colostate.cs415.model.Qualification; //?
 
 import org.junit.*;
 import java.util.*;
 import java.util.Set;
 import java.util.HashSet;
-//import org.junit.jupiter.api.DisplayName;
+import edu.colostate.cs415.dto.ProjectDTO;
 
 public class ProjectTest {
 	
@@ -187,4 +186,10 @@ public class ProjectTest {
 		assert(basecaseProject.isHelpful(worker1));
 	}
 
+	@Test
+	public void toDTOTest() {
+		ProjectDTO pdto = basecaseProject.toDTO();
+		if(pdto == null) assert(false); // Is only false if null
+		assert(pdto.getName() == (basecaseProject.getName()));
+	}
 }
