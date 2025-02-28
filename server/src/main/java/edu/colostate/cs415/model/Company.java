@@ -1,7 +1,8 @@
 package edu.colostate.cs415.model;
 
-import java.util.HashSet;
 import java.util.Set;
+import java.util.HashSet;
+import java.lang.IllegalArgumentException;
 
 public class Company {
 
@@ -57,7 +58,7 @@ public class Company {
 	}
 
 	public Set<Worker> getEmployedWorkers() {
-		return null;
+		return this.employees;
 	}
 
 	public Set<Worker> getAvailableWorkers() {
@@ -81,15 +82,33 @@ public class Company {
 	}
 
 	public Set<Qualification> getQualifications() {
-		return null;
+		return this.qualifications;
 	}
 
 	public Worker createWorker(String name, Set<Qualification> qualifications, double salary) {
-		return null;
+		Worker worker = null;
+		if(name == null || qualifications == null || salary == 0.0 || qualifications.size() < 1){
+			return worker;
+		}else if(getQualifications().containsAll(qualifications)){
+			worker = new Worker(name, qualifications, salary);
+			employees.add(worker);
+			available.add(worker);
+			for(Qualification qual : qualifications){
+				qual.addWorker(worker);
+			}
+		}
+		return worker;
 	}
 
 	public Qualification createQualification(String description) {
-		return null;
+		Qualification qual = null;
+		if(description == null){
+			throw new IllegalArgumentException("null Qualification description.");
+		}else{
+			qual = new Qualification(description);
+			qualifications.add(qual);
+		}
+		return qual;
 	}
 
 	public Project createProject(String name, Set<Qualification> qualifications, ProjectSize size) {

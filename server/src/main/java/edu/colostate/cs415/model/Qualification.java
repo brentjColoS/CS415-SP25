@@ -1,6 +1,8 @@
 package edu.colostate.cs415.model;
 
 import java.util.Set;
+import java.util.HashSet;
+import java.lang.IllegalArgumentException;
 
 import edu.colostate.cs415.dto.QualificationDTO;
 
@@ -14,6 +16,7 @@ public class Qualification {
 			throw new IllegalArgumentException("Invalid Qualification Parameters.");
 		}
 		this.description = description;
+		this.workers = new HashSet<>();
 	}
 
 	@Override
@@ -39,10 +42,11 @@ public class Qualification {
 	}
 
 	public Set<Worker> getWorkers() {
-		return null;
+		return this.workers;
 	}
 
 	public void addWorker(Worker worker) {
+		this.workers.add(worker);
 	}
 
 	public void removeWorker(Worker worker) {
