@@ -65,7 +65,7 @@ public class CompanyTest {
 	}
 
 	/*@Test //Complete this testing once createProject() is implemented
-	public void workerGetProject0() {
+	public void companyGetProject0() {
 		Qualification testQual = new Qualification("test");
 		Set<Qualification> testQualSet = new HashSet<>();
 		testQualSet.add(testQual);
@@ -80,4 +80,120 @@ public class CompanyTest {
 		Set<Project> projSet = new HashSet<>();
 		assert(basecaseCompany.getProjects().equals(projSet));
 	}
+
+	@Test
+	public void companyGetEmployedWorkers0() {
+		Set<Worker> workerSet = new HashSet<>();
+		assert(basecaseCompany.getEmployedWorkers().equals(workerSet));
+	}
+
+	@Test
+	public void companyGetEmployedWorkers1() {
+		String name = "Bob";
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = basecaseCompany.createQualification("test");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		Worker testWorker = new Worker(name, qualSet, salary);
+		basecaseCompany.createWorker(name, qualSet, salary);
+		assert(basecaseCompany.getEmployedWorkers().contains(testWorker));
+	}
+
+	@Test
+	public void companyGetAvailableWorkers0() {
+		String name = "Bob";
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = basecaseCompany.createQualification("test");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		Worker testWorker = new Worker(name, qualSet, salary);
+		basecaseCompany.createWorker(name, qualSet, salary);
+		assert(basecaseCompany.getAvailableWorkers().contains(testWorker));
+	}
+
+	@Test
+	public void companyGetAvailableWorkers1() {
+		Set<Worker> testWorkers = new HashSet<>();
+		assert(basecaseCompany.getEmployedWorkers().equals(testWorkers));
+	}
+
+	@Test
+	public void companyCreateWorker0() {
+		String name = "Bob";
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = basecaseCompany.createQualification("test");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		Worker testWorker = basecaseCompany.createWorker(name, qualSet, salary);
+		assert(basecaseCompany.getEmployedWorkers().contains(testWorker));
+		assert(basecaseCompany.getAvailableWorkers().contains(testWorker));
+		assert(testQual.getWorkers().contains(testWorker));
+	}
+
+	@Test
+	public void companyCreateWorker1() {
+		String name = "Bob";
+		Set<Qualification> qualSet = null;
+		double salary = 10000.0;
+		assert(basecaseCompany.createWorker(name, qualSet, salary) == null);
+	}
+
+	@Test
+	public void companyCreateWorker2() {
+		String name = "Bob";
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
+		double salary = 0.0;
+		assert(basecaseCompany.createWorker(name, qualSet, salary) == null);
+	}
+
+	@Test
+	public void companyCreateWorker3() {
+		String name = null;
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		assert(basecaseCompany.createWorker(name, qualSet, salary) == null);
+	}
+
+	@Test
+	public void companyCreateWorker4() {
+		String name = null;
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		assert(basecaseCompany.createWorker(name, qualSet, salary) == null);
+	}
+
+	@Test
+	public void comapnyGetQualifications0() {
+		Set<Qualification> qualSet = new HashSet<>();
+		assert(basecaseCompany.getQualifications().equals(qualSet));
+	}
+
+	@Test
+	public void comapnyGetQualifications1() {
+		Qualification testQual = new Qualification("test");
+		basecaseCompany.createQualification("test");
+		assert(basecaseCompany.getQualifications().contains(testQual));
+	}
+
+	@Test
+	public void comapnyCreateQualification0() {
+		Qualification testQual = new Qualification("test");
+		Qualification createdQual = basecaseCompany.createQualification("test");
+		assert(basecaseCompany.getQualifications().contains(testQual));
+		Set<Worker> workerSet = new HashSet<>();
+		assert(createdQual.getWorkers().equals(workerSet));
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void comapnyCreateQualification1() {
+		basecaseCompany.createQualification(null);
+	}
+
+
 }

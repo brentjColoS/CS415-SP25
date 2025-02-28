@@ -2,6 +2,9 @@ package edu.colostate.cs415.model;
 
 import static org.junit.Assert.assertTrue;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import org.junit.*;
 
 public class QualificationTest {
@@ -95,5 +98,41 @@ public class QualificationTest {
 		Qualification	qual = new Qualification(str);
 
 		assertTrue(qual.toString().equals(str));
+	}
+
+	@Test
+	public void testAddWorker() {
+		String name = "Bob";
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		Worker testWorker = new Worker(name, qualSet, salary);
+		String description = "test";
+		Qualification qual = new Qualification(description);
+		qual.addWorker(testWorker);
+		assertTrue(qual.getWorkers().contains(testWorker));
+	}
+
+	@Test
+	public void testGetWorker0() {
+		String name = "Bob";
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		Worker testWorker = new Worker(name, qualSet, salary);
+		String description = "test";
+		Qualification qual = new Qualification(description);
+		qual.addWorker(testWorker);
+		assertTrue(qual.getWorkers().contains(testWorker));
+	}
+
+	@Test
+	public void testGetWorker1() {
+		Set<Worker> testWorkers = new HashSet<>();
+		String description = "test";
+		Qualification qual = new Qualification(description);
+		assertTrue(qual.getWorkers().equals(testWorkers));
 	}
 }
