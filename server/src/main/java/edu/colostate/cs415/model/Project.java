@@ -15,7 +15,7 @@ public class Project {
 	private Set<Qualification> qualifications;
 
 	public Project(String name, Set<Qualification> qualifications, ProjectSize size) {
-		if (name == null || name == ""){
+		if (name == null || name == "" || name.isBlank()){
 			throw new IllegalArgumentException("Invalid Project Name.");
 		}
 		this.name = name;
@@ -99,7 +99,7 @@ public class Project {
 	}
 
 	public boolean isHelpful(Worker worker) {
-		for(Qualification q : this.qualifications) {
+		for(Qualification q : this.getMissingQualifications()) {
 			if(worker.getQualifications().contains(q)) return true;
 		}
 		return false;
