@@ -99,13 +99,16 @@ public class Project {
 	}
 
 	public boolean isHelpful(Worker worker) {
-		for(Qualification q : this.qualifications) {
+		for(Qualification q : this.getMissingQualifications()) {
 			if(worker.getQualifications().contains(q)) return true;
 		}
 		return false;
 	}
 
 	public ProjectDTO toDTO() {
-		return null; //Placeholder... return this.ProjectDTO????
+		String[] workerArray = this.getWorkers().stream().map(Object::toString).toArray(String[]::new);
+		String[] qualArray = this.getRequiredQualifications().stream().map(Object::toString).toArray(String[]::new);
+		String[] missingQualArray = this.getMissingQualifications().stream().map(Object::toString).toArray(String[]::new);
+		return new ProjectDTO(this.name, this.size, this.status, workerArray, qualArray, missingQualArray);
 	}
 }
