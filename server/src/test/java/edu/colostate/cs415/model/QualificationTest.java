@@ -135,4 +135,17 @@ public class QualificationTest {
 		Qualification qual = new Qualification(description);
 		assertTrue(qual.getWorkers().equals(testWorkers));
 	}
+
+	@Test
+	public void testRemoveWorkerValid() {
+		Set<Qualification> quals = new HashSet<>();
+		Qualification qual = new Qualification("test");
+		quals.add(qual);
+		double salary = 100.0;
+		String name = "name";
+		Worker worker = new Worker(name, quals, salary);
+		qual.addWorker(worker);
+		qual.removeWorker(worker);
+		assertTrue(!(qual.getWorkers().contains(worker)));
+	}
 }
