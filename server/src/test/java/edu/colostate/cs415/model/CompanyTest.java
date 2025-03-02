@@ -235,4 +235,5 @@ public class CompanyTest {
 		Project project = new Project("test", quals, ProjectSize.MEDIUM);
 		company.start(project);
 	}
+	
 }
