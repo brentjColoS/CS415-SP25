@@ -135,4 +135,37 @@ public class QualificationTest {
 		Qualification qual = new Qualification(description);
 		assertTrue(qual.getWorkers().equals(testWorkers));
 	}
+
+	@Test
+	//DisplayName("tmcr: RemoveWorker test A1: pass")
+	public void testRemoveWorker1() {
+		Set<Qualification> quals = new HashSet<>();
+		Qualification qual = new Qualification("test");
+		quals.add(qual);
+		double salary = 100.0;
+		String name = "name";
+		Worker worker = new Worker(name, quals, salary);
+		qual.addWorker(worker);
+		qual.removeWorker(worker);
+		assertTrue(!(qual.getWorkers().contains(worker)));
+	}
+
+	@Test
+	//DisplayName("tmcr: RemoveWorker test A2: pass")
+	public void testRemoveWorker2() {
+		Set<Qualification> quals = new HashSet<>();
+		Qualification qual = new Qualification("test");
+		quals.add(qual);
+		double salary = 100.0;
+		String name1 = "name1";
+		String name2 = "name2";
+		Worker worker1 = new Worker(name1, quals, salary);
+		Worker worker2 = new Worker(name2, quals, salary);
+		qual.addWorker(worker1);
+		qual.addWorker(worker2);
+		qual.removeWorker(worker2);
+		Set<Worker> workers_compare = new HashSet<>();
+		workers_compare.add(worker1);
+		assertTrue(qual.getWorkers().equals(workers_compare));
+	}
 }

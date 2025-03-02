@@ -50,6 +50,7 @@ public class Qualification {
 	}
 
 	public void removeWorker(Worker worker) {
+		this.workers.remove(worker);
 	}
 
 	public QualificationDTO toDTO() {
