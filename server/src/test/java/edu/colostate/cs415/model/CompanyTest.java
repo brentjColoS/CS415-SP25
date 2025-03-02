@@ -2,7 +2,6 @@ package edu.colostate.cs415.model;
 
 import java.util.*;
 
-import org.junit.Test;
 import org.junit.*;
 
 public class CompanyTest {
@@ -202,6 +201,17 @@ public class CompanyTest {
 		company.createQualification("test");
 		company.createWorker("Tom", company.getQualifications(), 1000);
 		company.createWorker("Bob", company.getQualifications(), 1000);
+		Set<Worker> empty_workers = new HashSet<>();
+		Assert.assertTrue(company.getUnavailableWorkers().equals(empty_workers));
+	}
+
+	@Test
+	
+	public void getAssignedWorkers() {
+		Company company = new Company("test");
+		company.createQualification("test");
+		company.createWorker("Jack", company.getQualifications(), 20);
+		company.createWorker("Jackmar", company.getQualifications(), 10);
 		Set<Worker> empty_workers = new HashSet<>();
 		Assert.assertTrue(company.getUnavailableWorkers().equals(empty_workers));
 	}
