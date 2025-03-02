@@ -112,10 +112,29 @@ public class Company {
 	}
 
 	public Project createProject(String name, Set<Qualification> qualifications, ProjectSize size) {
-		return null;
+		if (name == null || qualifications == null || size == null || name.equals("")) {
+			throw new IllegalArgumentException("Invalid argument for project");
+		}
+		for ( Qualification qual : qualifications ) {
+			if (!this.getQualifications().contains(qual)) {
+				throw new IllegalArgumentException("Qualification not found in company");
+			}
+		}
+		Project project = new Project(name, qualifications, size);
+		this.projects.add(project);
+		return project;
 	}
 
 	public void start(Project project) {
+
+		if (!this.projects.contains(project)) {
+			throw new IllegalArgumentException("Project not found");
+		} else if (project.getStatus() == ProjectStatus.FINISHED ||
+							 project.getStatus() == ProjectStatus.ACTIVE) {
+			throw new IllegalArgumentException("Project already active or completed");
+		} else {
+			project.setStatus(ProjectStatus.ACTIVE);
+		}
 	}
 
 	public void finish(Project project) {
