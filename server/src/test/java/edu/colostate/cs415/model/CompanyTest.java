@@ -195,7 +195,48 @@ public class CompanyTest {
 	}
 
 	@Test
-	//DisplayName("tmcr: getAvailableWorkers test A1: pass")
+	//DisplayName(tmcr: start test A1: pass)
+	public void testStart1() {
+		// company contains project and project is suspended or planned
+		Company company = new Company("test");
+		Qualification qual = company.createQualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		company.createProject("test", quals, ProjectSize.MEDIUM);
+		for ( Project project : company.getProjects()) {
+			project.setStatus(ProjectStatus.PLANNED);
+			company.start(project);
+			Assert.assertEquals(project.getStatus(), ProjectStatus.ACTIVE);
+		}
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	//DisplayName(tmcr: start test A2: fail)
+	public void testStart2() {
+		Company company = new Company("test");
+		Qualification qual = company.createQualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		company.createProject("test", quals, ProjectSize.MEDIUM);
+		for ( Project project : company.getProjects()) {
+			project.setStatus(ProjectStatus.ACTIVE);
+			company.start(project);
+		}
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	//DisplayName(tmcr: start test A3: fail)
+	public void testStart3() {
+		Company company = new Company("test");
+		Qualification qual = company.createQualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		Project project = new Project("test", quals, ProjectSize.MEDIUM);
+		company.start(project);
+	}
+  
+  @Test
+	//DisplayName("tmcr: getUnavailableWorkers test A1: pass")
 	public void testGetUnavailableWorkers1() {
 		Company company = new Company("test");
 		company.createQualification("test");
@@ -204,6 +245,7 @@ public class CompanyTest {
 		Set<Worker> empty_workers = new HashSet<>();
 		Assert.assertTrue(company.getUnavailableWorkers().equals(empty_workers));
 	}
+
 
 	@Test
 	public void getAssignedWorkers() {
@@ -267,5 +309,4 @@ public class CompanyTest {
         	Assert.fail();
     	} catch (IllegalArgumentException e) {}
 	}
-
 }
