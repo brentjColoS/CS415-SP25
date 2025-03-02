@@ -236,7 +236,7 @@ public class CompanyTest {
 		company.start(project);
 	}
   
-  @Test(expected = IllegalArgumentException.class)
+  @Test
 	//DisplayName("tmcr: getUnavailableWorkers test A1: pass")
 	public void testGetUnavailableWorkers1() {
 		Company company = new Company("test");
