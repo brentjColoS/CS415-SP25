@@ -254,7 +254,7 @@ public class CompanyTest {
 	}
 
 	@Test
-	public void testAssignWorkerToProjectAlreadyAssigned() {
+	public void testAlreadyAssigned1() {
     	Company company = new Company("test");
     	company.createQualification("Java");
     	Worker jack2 = company.createWorker("Jacky Love", company.getQualifications(), 10);
