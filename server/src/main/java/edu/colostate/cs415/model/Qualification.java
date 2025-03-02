@@ -54,6 +54,12 @@ public class Qualification {
 	}
 
 	public QualificationDTO toDTO() {
-		return null;
+		String[] workerNames = new String[this.workers.size()];
+		int i = 0;
+		for ( Worker worker : this.workers ) {
+			workerNames[i++] = worker.getName();
+		}
+		QualificationDTO qualDTO = new QualificationDTO(this.description, workerNames);
+		return qualDTO;
 	}
 }

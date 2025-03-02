@@ -1,5 +1,7 @@
 package edu.colostate.cs415.model;
 
+import edu.colostate.cs415.dto.QualificationDTO;
+
 import static org.junit.Assert.assertTrue;
 
 import java.util.HashSet;
@@ -167,5 +169,26 @@ public class QualificationTest {
 		Set<Worker> workers_compare = new HashSet<>();
 		workers_compare.add(worker1);
 		assertTrue(qual.getWorkers().equals(workers_compare));
+	}
+	
+	@Test
+	//DisplayName("tmcr: toDTO test A1: pass")
+	public void testToDTO1() {
+		Qualification qual = new Qualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		Worker worker = new Worker("Tom", quals, 1000);
+		qual.addWorker(worker);
+		QualificationDTO qualDTO = qual.toDTO();
+		assertTrue(qualDTO.getDescription().equals("test"));
+		assertTrue(qualDTO.getWorkers()[0].equals("Tom"));
+	}
+
+	@Test
+	//DisplayName("tmcr: toDTO test A2: pass")
+	public void testToDTO2() {
+		Qualification qual = new Qualification("test");
+		QualificationDTO qualDTO = qual.toDTO();
+		assertTrue(qualDTO.getWorkers().length == 0);
 	}
 }
