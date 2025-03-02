@@ -130,6 +130,11 @@ public class Company {
 	}
 
 	public void assign(Worker worker, Project project) {
+
+		project.addWorker(worker);
+    	this.assigned.add(worker);
+    	this.available.remove(worker);
+		
 	}
 
 	public void unassign(Worker worker, Project project) {
