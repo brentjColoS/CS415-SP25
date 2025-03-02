@@ -66,7 +66,13 @@ public class Company {
 	}
 
 	public Set<Worker> getUnavailableWorkers() {
-		return null;
+		Set<Worker> unavailable = new HashSet<>();
+		for ( Worker worker : this.employees ) {
+			if (!this.available.contains(worker)) {
+				unavailable.add(worker);
+			}
+		}
+		return unavailable;
 	}
 
 	public Set<Worker> getAssignedWorkers() {
