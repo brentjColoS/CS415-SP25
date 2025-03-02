@@ -267,7 +267,7 @@ public class CompanyTest {
     	Set<Qualification> qualifications = new HashSet<>();
     	qualifications.add(company.getQualifications().iterator().next()); 
     	Project project = new Project("Project 1", qualifications, ProjectSize.MEDIUM);
-    	project.setStatus(ProjectStatus.ACTIVE);
+    	project.setStatus(ProjectStatus.PLANNED);
 
     	Set<Worker> assigned = new HashSet<>();
     	Assert.assertTrue(company.getAssignedWorkers().equals(assigned));
@@ -280,5 +280,33 @@ public class CompanyTest {
     	Assert.assertTrue(company.getAssignedWorkers().equals(expectedAssignedWorkers));
     	Assert.assertFalse(company.getAssignedWorkers().contains(jackmar));
 	}
-}
 
+	@Test
+	public void testAssignWorkerToProject() {
+    	Company company = new Company("test");
+    	company.createQualification("Java");
+    	Worker jackal = company.createWorker("Jacky chan", company.getQualifications(), 10);
+    	Set<Qualification> qualifications = new HashSet<>();
+    	qualifications.add(company.getQualifications().iterator().next());
+    	Project project = new Project("Project 1", qualifications, ProjectSize.MEDIUM);
+    	project.setStatus(ProjectStatus.PLANNED);
+
+    	company.assign(jackal, project);
+    	Assert.assertTrue(company.getAssignedWorkers().contains(jackal));
+	}
+
+	@Test
+	public void testAlreadyAssigned1() {
+    	Company company = new Company("test");
+    	company.createQualification("Java");
+    	Worker jack2 = company.createWorker("Jacky Love", company.getQualifications(), 10);
+    	Project project = new Project("Project 1", company.getQualifications(), ProjectSize.MEDIUM);
+    	project.setStatus(ProjectStatus.PLANNED);
+
+    	company.assign(jack2, project);
+    	try {
+        	company.assign(jack2, project);  // Should throw
+        	Assert.fail();
+    	} catch (IllegalArgumentException e) {}
+	}
+}

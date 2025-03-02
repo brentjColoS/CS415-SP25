@@ -150,11 +150,26 @@ public class Company {
 
 	public void assign(Worker worker, Project project) {
 
-		project.addWorker(worker);
-    	this.assigned.add(worker);
-    	this.available.remove(worker);
+		if (project.getStatus() == ProjectStatus.ACTIVE || project.getStatus() == ProjectStatus.FINISHED) {
+			throw new IllegalStateException("This project is ACTIVE or FINISHED");
+		}
+		if (worker.getProjects().contains(project)) {
+			throw new IllegalArgumentException("Worker is already assigned to this project");
+		}
+		if (!worker.isAvailable()) {
+			throw new IllegalArgumentException("Worker is not available for assignment.");
+		}
+		if (!project.isHelpful(worker)) {
+			throw new IllegalArgumentException("Worker does have the qualifications");
+		}
+		if (worker.willOverload(project)) {
+			throw new IllegalArgumentException("Worker is overload");
+		}
 		
-	}
+    	project.addWorker(worker);
+		this.assigned.add(worker);
+		this.available.remove(worker);
+	}	
 
 	public void unassign(Worker worker, Project project) {
 	}
