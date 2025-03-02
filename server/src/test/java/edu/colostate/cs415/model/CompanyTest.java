@@ -235,5 +235,16 @@ public class CompanyTest {
 		Project project = new Project("test", quals, ProjectSize.MEDIUM);
 		company.start(project);
 	}
-	
+  
+  @Test(expected = IllegalArgumentException.class)
+	//DisplayName("tmcr: getUnavailableWorkers test A1: pass")
+	public void testGetUnavailableWorkers1() {
+		Company company = new Company("test");
+		company.createQualification("test");
+		company.createWorker("Tom", company.getQualifications(), 1000);
+		company.createWorker("Bob", company.getQualifications(), 1000);
+		Set<Worker> empty_workers = new HashSet<>();
+		Assert.assertTrue(company.getUnavailableWorkers().equals(empty_workers));
+	}
+
 }
