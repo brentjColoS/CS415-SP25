@@ -2,7 +2,6 @@ package edu.colostate.cs415.model;
 
 import java.util.*;
 
-import org.junit.Test;
 import org.junit.*;
 
 public class CompanyTest {
@@ -247,4 +246,39 @@ public class CompanyTest {
 		Assert.assertTrue(company.getUnavailableWorkers().equals(empty_workers));
 	}
 
+
+	@Test
+	public void getAssignedWorkers() {
+		Company company = new Company("test");
+		company.createQualification("test");
+		company.createWorker("Jack", company.getQualifications(), 20);
+		company.createWorker("Jackmar", company.getQualifications(), 10);
+		Set<Worker> empty_workers = new HashSet<>();
+		Assert.assertTrue(company.getUnavailableWorkers().equals(empty_workers));
+	}
+
+
+	@Test
+	public void testGetAssignedWorkers2() {
+    	Company company = new Company("test");
+    	company.createQualification("test");
+    	Worker jack = company.createWorker("Jack", company.getQualifications(), 20);
+    	Worker jackmar = company.createWorker("Jackmar", company.getQualifications(), 10); 
+    	Set<Qualification> qualifications = new HashSet<>();
+    	qualifications.add(company.getQualifications().iterator().next()); 
+    	Project project = new Project("Project 1", qualifications, ProjectSize.MEDIUM);
+    	project.setStatus(ProjectStatus.ACTIVE);
+
+    	Set<Worker> assigned = new HashSet<>();
+    	Assert.assertTrue(company.getAssignedWorkers().equals(assigned));
+
+    	company.assign(jack, project);
+    	assigned.add(jack);
+
+    	Set<Worker> expectedAssignedWorkers = new HashSet<>();
+    	expectedAssignedWorkers.add(jack);
+    	Assert.assertTrue(company.getAssignedWorkers().equals(expectedAssignedWorkers));
+    	Assert.assertFalse(company.getAssignedWorkers().contains(jackmar));
+	}
 }
+

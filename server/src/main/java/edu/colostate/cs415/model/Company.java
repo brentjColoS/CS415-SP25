@@ -9,7 +9,9 @@ public class Company {
 	private String name;
 	private Set<Worker> employees;
 	private Set<Worker> available;
+	private Set<Worker> unavailable;
 	private Set<Worker> assigned;
+	private Set<Worker> unassigned;
 	private Set<Project> projects;
 	private Set<Qualification> qualifications;
 
@@ -76,7 +78,7 @@ public class Company {
 	}
 
 	public Set<Worker> getAssignedWorkers() {
-		return null;
+		return this.assigned;
 	}
 
 	public Set<Worker> getUnassignedWorkers() {
@@ -147,6 +149,11 @@ public class Company {
 	}
 
 	public void assign(Worker worker, Project project) {
+
+		project.addWorker(worker);
+    	this.assigned.add(worker);
+    	this.available.remove(worker);
+		
 	}
 
 	public void unassign(Worker worker, Project project) {
