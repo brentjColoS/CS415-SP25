@@ -424,8 +424,25 @@ public class ProjectTest {
 	}
 	
 	//############################### getMissingQualifications() Tests ###############################
-	@Test
-	public void getMissingQualificationsTest() {
+	@Test // Multiple required, no workers
+	public void getMissingQualificationsTestBase() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Qualification testC = new Qualification("Chiseled");
+		Qualification testH = new Qualification("Handsome");
+		Qualification testR = new Qualification("Respectful");
+		qualifications.add(testC);
+		qualifications.add(testH);
+		qualifications.add(testR);
+		Project getMissingQualificationsTestProject = new Project(pName, qualifications, size);
+
+		Set<Qualification> missingQuals = getMissingQualificationsTestProject.getMissingQualifications(); // Returns full set of quals
+		assert(missingQuals.equals(getMissingQualificationsTestProject.getRequiredQualifications()));
+	}
+	
+	@Test // Multiple required, one worker
+	public void getMissingQualificationsTest2() {
 		Set<Qualification> qualSet = new HashSet<>();
 		Qualification testQual = new Qualification("Respectful");
 		qualSet.add(testQual);
@@ -437,6 +454,74 @@ public class ProjectTest {
 		Qualification testH = new Qualification("Handsome");
 		assert(missingQuals.size() == 2 && missingQuals.contains(testC) && missingQuals.contains(testH));
 	}
+
+	@Test // Multiple required, no workers
+	public void getMissingQualificationsTest3() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Qualification testC = new Qualification("Chiseled");
+		Qualification testH = new Qualification("Handsome");
+		Qualification testR = new Qualification("Respectful");
+		qualifications.add(testC);
+		qualifications.add(testH);
+		qualifications.add(testR);
+		Project getRequiredQualificationsTestProject = new Project(pName, qualifications, size);
+		
+		Set<Qualification> qualSet = new HashSet<>();
+		qualSet.add(testC);
+		double salary = 10000.0;
+		Worker worker1 = new Worker("Sacha", qualSet, salary);
+		getRequiredQualificationsTestProject.addWorker(worker1);
+
+		Set<Qualification> qualSet2 = new HashSet<>();
+		qualSet2.add(testH);
+		double salary2 = 10000.0;
+		Worker worker2 = new Worker("Rose", qualSet2, salary2);
+		getRequiredQualificationsTestProject.addWorker(worker2);
+
+		Set<Qualification> missingQuals = getRequiredQualificationsTestProject.getMissingQualifications();
+		assert(missingQuals.size() == 1 && missingQuals.contains(testR));
+	}
+
+	@Test // 1 required, 1 worker
+	public void getMissingQualificationsTest4() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Qualification testC = new Qualification("Chiseled");
+		qualifications.add(testC);
+		Project getRequiredQualificationsTestProject = new Project(pName, qualifications, size);
+		
+		Set<Qualification> qualSet = new HashSet<>();
+		qualSet.add(testC);
+		double salary = 10000.0;
+		Worker worker1 = new Worker("Sacha", qualSet, salary);
+		getRequiredQualificationsTestProject.addWorker(worker1);
+
+		Set<Qualification> missingQuals = getRequiredQualificationsTestProject.getMissingQualifications();
+		assert(missingQuals.size() == 0);
+	}
+
+	@Test // None required, 1 worker
+	public void getMissingQualificationsTest5() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project getRequiredQualificationsTestProject = new Project(pName, qualifications, size);
+		
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testC = new Qualification("Chiseled");
+		qualSet.add(testC);
+		double salary = 10000.0;
+		Worker worker1 = new Worker("Sacha", qualSet, salary);
+		getRequiredQualificationsTestProject.addWorker(worker1);
+
+		Set<Qualification> missingQuals = getRequiredQualificationsTestProject.getMissingQualifications();
+		assert(missingQuals.equals(qualifications));
+	}
+
+
 	
 	//############################### isHelpful() Tests ###############################
 	/*@Test //Multiple required, no worker quals
