@@ -221,10 +221,14 @@ public class WorkerTest {
 
 	@Test
 	public void workerAddQualificationTest0() {
+		String name = "Bob";
+		Set<Qualification> qualSet = new HashSet<>();
+		double salary = 10000.0;
+		Worker testWorker = new Worker(name, qualSet, salary);
+
 		Qualification testQual = new Qualification("test");
-		Set<Qualification> testQualSet = new HashSet<>();
-		testQualSet.add(testQual);
-		assert(basecaseWorker.getQualifications().containsAll(testQualSet));
+		testWorker.addQualification(testQual);
+		assert(basecaseWorker.getQualifications().contains(testQual));
 	}
 
 	@Test(expected = IllegalArgumentException.class)
