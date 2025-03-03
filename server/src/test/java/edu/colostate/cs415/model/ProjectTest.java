@@ -361,11 +361,33 @@ public class ProjectTest {
 
 	//############################### getRequiredQualifications() Tests ###############################
 	@Test // Base case has 2 quals, "chiseled" and "handsome"
-	public void getRequiredQualificationsTest() {
+	public void getRequiredQualificationsTestBase() {
 		Qualification testC = new Qualification("Chiseled");
 		Qualification testH = new Qualification("Handsome");
 		Set<Qualification> testQuals = basecaseProject.getRequiredQualifications();
 		assert(testQuals.size() == 2 && testQuals.contains(testC) && testQuals.contains(testH));
+	}
+
+	@Test // 0 qual, empty set
+	public void getRequiredQualificationsTest2() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project getRequiredQualificationsTestProject = new Project(pName, qualifications, size);
+		Set<Qualification> testQuals = getRequiredQualificationsTestProject.getRequiredQualifications();
+		assert(testQuals.equals(qualifications));
+	}
+
+	@Test // 1 qual, "chiseled"
+	public void getRequiredQualificationsTest3() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Qualification testC = new Qualification("Chiseled");
+		qualifications.add(testC);
+		Project getRequiredQualificationsTestProject = new Project(pName, qualifications, size);
+		Set<Qualification> testQuals = getRequiredQualificationsTestProject.getRequiredQualifications();
+		assert(testQuals.size() == 1 && testQuals.contains(testC));
 	}
 	
 	//############################### addQualification() Tests ###############################
