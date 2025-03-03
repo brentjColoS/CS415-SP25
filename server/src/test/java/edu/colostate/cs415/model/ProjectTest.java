@@ -392,7 +392,29 @@ public class ProjectTest {
 	
 	//############################### addQualification() Tests ###############################
 	@Test // Add a third qual and test
-	public void addQualificationTest() {
+	public void addQualificationTestBase() {
+		basecaseProject.addQualification(new Qualification("Respectful"));
+		Qualification testC = new Qualification("Chiseled");
+		Qualification testH = new Qualification("Handsome");
+		Qualification testR = new Qualification("Respectful");
+		Set<Qualification> testQuals = basecaseProject.getRequiredQualifications();
+		assert(testQuals.size() == 3 && testQuals.contains(testC) && testQuals.contains(testH) && testQuals.contains(testR));
+	}
+
+	@Test // Add a qual to an empty set and test
+	public void addQualificationTest2() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Qualification testC = new Qualification("Chiseled");
+		qualifications.add(testC);
+		Project getRequiredQualificationsTestProject = new Project(pName, qualifications, size);
+		Set<Qualification> testQuals = getRequiredQualificationsTestProject.getRequiredQualifications();
+		assert(testQuals.size() == 1 && testQuals.contains(testC));
+	}
+
+	@Test // Try to add a duplicate qualification
+	public void addQualificationTest3() {
 		basecaseProject.addQualification(new Qualification("Respectful"));
 		Qualification testC = new Qualification("Chiseled");
 		Qualification testH = new Qualification("Handsome");
