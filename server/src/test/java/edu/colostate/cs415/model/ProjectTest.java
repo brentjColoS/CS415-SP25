@@ -520,36 +520,85 @@ public class ProjectTest {
 		Set<Qualification> missingQuals = getRequiredQualificationsTestProject.getMissingQualifications();
 		assert(missingQuals.equals(qualifications));
 	}
-
-
 	
 	//############################### isHelpful() Tests ###############################
-	/*@Test //Multiple required, no worker quals
+	@Test // None required, multiple worker quals
 	public void isHelpfulTestBase() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project isHelpfulTestProject = new Project(pName, qualifications, size);
+
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testC = new Qualification("Chiseled");
+		Qualification testH = new Qualification("Handsome");
+		Qualification testR = new Qualification("Respectful");
+		qualSet.add(testC);
+		qualSet.add(testH);
+		qualSet.add(testR);
+		double salary = 10000.0;
+		Worker worker1 = new Worker("Sacha", qualSet, salary);
+		assert(!isHelpfulTestProject.isHelpful(worker1)); // Should be false
+	}
+
+	@Test // One required, worker multiple quals
+	public void isHelpfulTest2() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Qualification testR = new Qualification("Respectful");
+		qualifications.add(testR);
+		Project isHelpfulTestProject = new Project(pName, qualifications, size);
+
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testC = new Qualification("Chiseled");
+		Qualification testH = new Qualification("Handsome");
+		qualSet.add(testC);
+		qualSet.add(testH);
+		qualSet.add(testR);
+		double salary = 10000.0;
+		Worker worker1 = new Worker("Sacha", qualSet, salary);
+		assert(isHelpfulTestProject.isHelpful(worker1)); // Should be true
+	}
+
+	@Test // Multiple required, worker multiple quals
+	public void isHelpfulTest3() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Qualification testC = new Qualification("Chiseled");
+		Qualification testH = new Qualification("Handsome");
+		Qualification testR = new Qualification("Respectful");
+		qualifications.add(testC);
+		qualifications.add(testH);
+		qualifications.add(testR);
+		Project isHelpfulTestProject = new Project(pName, qualifications, size);
+
+		Set<Qualification> qualSet = new HashSet<>();
+		qualSet.add(testC);
+		qualSet.add(testH);
+		qualSet.add(testR);
+		double salary = 10000.0;
+		Worker worker1 = new Worker("Sacha", qualSet, salary);
+		assert(isHelpfulTestProject.isHelpful(worker1)); // Should be true
+	}
+
+	@Test // Worker 1 qual, multiple required
+	public void isHelpfulTest4() {
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("Handsome");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		Worker worker1 = new Worker("Sacha", qualSet, salary);
+		assert(basecaseProject.isHelpful(worker1)); // Should be true
+	}
+
+	@Test //Multiple required, no worker quals
+	public void isHelpfulTest5() {
 		Set<Qualification> qualSet = new HashSet<>();
 		double salary = 10000.0;
 		Worker worker1 = new Worker("Sacha", qualSet, salary);
 		assert(!basecaseProject.isHelpful(worker1)); // Should be false
-	}
-
-	@Test
-	public void isHelpfulTest2() {
-		Set<Qualification> qualSet = new HashSet<>();
-		Qualification testQual = new Qualification("Handsome");
-		qualSet.add(testQual);
-		double salary = 10000.0;
-		Worker worker1 = new Worker("Sacha", qualSet, salary);
-		assert(basecaseProject.isHelpful(worker1));
-	}*/
-
-	@Test
-	public void isHelpfulTest3() {
-		Set<Qualification> qualSet = new HashSet<>();
-		Qualification testQual = new Qualification("Handsome");
-		qualSet.add(testQual);
-		double salary = 10000.0;
-		Worker worker1 = new Worker("Sacha", qualSet, salary);
-		assert(basecaseProject.isHelpful(worker1));
 	}
 
 	//############################### toDTO() Tests ###############################
