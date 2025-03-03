@@ -16,7 +16,6 @@ public class Worker {
 	private Set<Qualification> qualifications;
 
 	public Worker(String name, Set<Qualification> qualifications, double salary) {
-		//Must add Qualification testing when Company is implemented
 		if (name == null || name.isEmpty() || salary <= 0){
 			throw new IllegalArgumentException("Invalid Worker Parameters.");
 		}
@@ -126,6 +125,26 @@ public class Worker {
 	}
 
 	public WorkerDTO toDTO() {
-		return null;
+		double salary = getSalary();
+		int workload = getWorkload();
+		String name = getName();
+		Set<Project> projects = getProjects();
+		Set<Qualification> qualifications = getQualifications();
+
+		String[] projectsString = new String[projects.size()];
+		String[] qualificationsString = new String[qualifications.size()];
+		int i = 0;
+		int j = 0;
+		for(Project project : projects){
+			projectsString[i] = project.getName();
+			i++;
+		}
+		for(Qualification qualification : qualifications){
+			qualificationsString[j] = qualification.toString();
+			j++;
+		}
+		WorkerDTO workerDTO = new WorkerDTO(name, salary, workload, 
+		projectsString, qualificationsString);
+		return workerDTO;
 	}
 }
