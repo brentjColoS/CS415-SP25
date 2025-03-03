@@ -3,6 +3,9 @@ package edu.colostate.cs415.model;
 import java.util.*;
 
 import org.junit.Test;
+
+import edu.colostate.cs415.dto.WorkerDTO;
+
 import org.junit.*;
 
 public class WorkerTest {
@@ -11,7 +14,6 @@ public class WorkerTest {
 	@Before
 	public void init(){
 		String name = "Bob";
-		// Qualification Set must be updated once Company has been implemented
 		Set<Qualification> qualSet = new HashSet<>();
 		Qualification testQual = new Qualification("test");
 		qualSet.add(testQual);
@@ -23,7 +25,6 @@ public class WorkerTest {
 	@Test
 	public void workerConstructorTest0() {
 		String name = "Bob";
-		// Qualification Set must be updated once Company has been implemented
 		Set<Qualification> qualSet = new HashSet<>();
 		Qualification testQual = new Qualification("test");
 		qualSet.add(testQual);
@@ -37,7 +38,6 @@ public class WorkerTest {
 	@Test(expected = IllegalArgumentException.class)
 	public void workerConstructorTest1() {
 		String name = null;
-		// Qualification Set must be updated once Company has been implemented
 		Set<Qualification> qualSet = new HashSet<>();
 		Qualification testQual = new Qualification("test");
 		qualSet.add(testQual);
@@ -48,7 +48,6 @@ public class WorkerTest {
 	@Test(expected = IllegalArgumentException.class)
 	public void workerConstructorTest2() {
 		String name = "";
-		// Qualification Set must be updated once Company has been implemented
 		Set<Qualification> qualSet = new HashSet<>();
 		Qualification testQual = new Qualification("test");
 		qualSet.add(testQual);
@@ -67,21 +66,9 @@ public class WorkerTest {
 		assert(salary == testWorker.getSalary());
 	}
 
-	/*@Test(expected = IllegalArgumentException.class) //Cannot be implemented until Company has further implementation
+	@Test(expected = IllegalArgumentException.class)
 	public void workerConstructorTest4() {
 		String name = "Bob";
-		// Qualification Set must be updated once Company and Qualification Constructors have been implemented
-		Set<Qualification> qualSet = new HashSet<>();
-		Qualification testQual = new Qualification("testOutsideOfCompany");
-		qualSet.add(testQual);
-		double salary = 10000.0;
-		Worker testWorker = new Worker(name, qualSet, salary);
-	}*/
-
-	@Test(expected = IllegalArgumentException.class)
-	public void workerConstructorTest5() {
-		String name = "Bob";
-		// Qualification Set must be updated once Company has been implemented
 		Set<Qualification> qualSet = new HashSet<>();
 		Qualification testQual = new Qualification("test");
 		qualSet.add(testQual);
@@ -90,9 +77,8 @@ public class WorkerTest {
 	}
 
 	@Test(expected = IllegalArgumentException.class)
-	public void workerConstructorTest6() {
+	public void workerConstructorTest5() {
 		String name = "Bob";
-		// Qualification Set must be updated once Company has been implemented
 		Set<Qualification> qualSet = new HashSet<>();
 		Qualification testQual = new Qualification("test");
 		qualSet.add(testQual);
@@ -129,7 +115,25 @@ public class WorkerTest {
 	}
 	
 	@Test
-	public void getProjectsTest() {
+	public void getProjectsTest0() {
+		Set<Project> projSet = new HashSet<>();
+
+		Qualification testQual = new Qualification("test");
+		Set<Qualification> testQualSet = new HashSet<>();
+		testQualSet.add(testQual);
+
+		ProjectSize testSize = ProjectSize.MEDIUM;
+		Project testProj = new Project("testProj", testQualSet, testSize);
+		basecaseWorker.addProject(testProj);
+
+		Set<Project> testProjSet = new HashSet<>();
+		testProjSet.add(testProj);
+
+		Assert.assertEquals(testProjSet, basecaseWorker.getProjects());
+	}
+
+	@Test
+	public void getProjectsTest1() {
 		Set<Project> projSet = new HashSet<>();
 		Assert.assertEquals(projSet, basecaseWorker.getProjects());
 	}
@@ -432,6 +436,32 @@ public class WorkerTest {
 		basecaseWorker.addProject(testProj3);
 
 		assert(!basecaseWorker.isAvailable());
+	}
+
+	@Test
+	public void workerToDTOTest() {
+		String name = "Bob";
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
+		ProjectSize testSize = ProjectSize.BIG;
+		double salary = 10000.0;
+		int workload = basecaseWorker.getWorkload();
+		String[] testProjSet = {"testProj0"};
+		String[] testQualSet = {"test"};
+
+
+		WorkerDTO targetWorkerDTO = new WorkerDTO();
+		targetWorkerDTO.setName(name);
+		targetWorkerDTO.setSalary(salary);
+		targetWorkerDTO.setWorkload(workload);
+		targetWorkerDTO.setProjects(testProjSet);
+		targetWorkerDTO.setQualifications(testQualSet);
+
+		Project testProj0 = new Project("testProj0", qualSet, testSize);
+		basecaseWorker.addProject(testProj0);
+		WorkerDTO testWorkerDTO = basecaseWorker.toDTO();
+		assert(targetWorkerDTO.equals(testWorkerDTO));
 	}
 
 }
