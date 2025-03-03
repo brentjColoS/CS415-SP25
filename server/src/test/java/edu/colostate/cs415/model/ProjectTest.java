@@ -85,26 +85,143 @@ public class ProjectTest {
 		int nameHash = testName.hashCode();
 		assert(basecaseProject.hashCode() == nameHash);
 	}
+
+	@Test
+	public void ProjectHashcodeTest2() {
+		String testName = "United Nations Space Command";
+		int nameHash = testName.hashCode();
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project hashbasecaseTestProject = new Project(testName, qualifications, size);
+		assert(hashbasecaseTestProject.hashCode() == nameHash);
+	}
+
+	@Test
+	public void ProjectHashcodeTest3() {
+		String testName = "&unsc!";
+		int nameHash = testName.hashCode();
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project hashbasecaseTestProject = new Project(testName, qualifications, size);
+		assert(hashbasecaseTestProject.hashCode() == nameHash);
+	}
 	
 	//############################### toString() Tests ###############################
-	@Test
+	@Test // Base Case, Short alphanumeric name, 7 workers, PLANNED status
 	public void ProjectToStringTestBase() {
-		assert(basecaseProject.toString().equals("UNSC:0:PLANNED")); //Should be True
-	} //there will be more tostring tests
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project tostringTestProject = new Project(pName, qualifications, size);
+
+		for (int i = 1; i <= 7; i++) { // Create a number of diverse workers to populate the project for this test
+			Set<Qualification> qualSet = new HashSet<>();
+			Qualification testQual = new Qualification("test" + i);
+			qualSet.add(testQual);
+			double salary = 10000.0 + (i * 1000);
+			Worker worker = new Worker("Worker" + i, qualSet, salary);
+			tostringTestProject.addWorker(worker);
+		}
+
+		assert(tostringTestProject.toString().equals("UNSC:7:PLANNED")); //Should be True
+	}
+
+	@Test // Long alphanumeric name, 0 workers, SUSPENDED status
+	public void ProjectToStringTest2() {
+		String pName = "United Nations Space Command";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project tostringTestProject = new Project(pName, qualifications, size);
+
+		tostringTestProject.setStatus(ProjectStatus.SUSPENDED);
+
+		assert(tostringTestProject.toString().equals("United Nations Space Command:0:SUSPENDED")); //Should be True
+	}
+
+	@Test // Name with spaces, 35 workers, ACTIVE status
+	public void ProjectToStringTest3() {
+		String pName = "U N S C";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project tostringTestProject = new Project(pName, qualifications, size);
+
+		for (int i = 1; i <= 35; i++) { // Create a number of diverse workers to populate the project for this test
+			Set<Qualification> qualSet = new HashSet<>();
+			Qualification testQual = new Qualification("test" + i);
+			qualSet.add(testQual);
+			double salary = 10000.0 + (i * 1000);
+			Worker worker = new Worker("Worker" + i, qualSet, salary);
+			tostringTestProject.addWorker(worker);
+		}
+
+		tostringTestProject.setStatus(ProjectStatus.ACTIVE);
+
+		assert(tostringTestProject.toString().equals("U N S C:35:ACTIVE")); //Should be True
+	}
+
+	@Test // Short name with special characters, 0 workers, FINISHED status
+	public void ProjectToStringTest4() {
+		String pName = "UNSC!";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project tostringTestProject = new Project(pName, qualifications, size);
+
+		tostringTestProject.setStatus(ProjectStatus.FINISHED);
+
+		assert(tostringTestProject.toString().equals("UNSC!:0:FINISHED")); //Should be True
+	}
 
 	//############################### getName() Tests ###############################
-	@Test
-	public void getNameTest() {
+	@Test // Short, Alphanumeric, All Uppercase
+	public void getNameTestBase() {
 		Assert.assertEquals("UNSC", basecaseProject.getName());
 	}
 
+	@Test // Long, Alphanumeric, All lowercase, Has Spaces
+	public void getNameTest2() {
+		String pName = "united nations space command";
+		ProjectSize size = ProjectSize.SMALL; //SMALL
+		Set<Qualification> qualifications = new HashSet<>();
+		Project getNameTestProject = new Project(pName, qualifications, size);
+		Assert.assertEquals("united nations space command", getNameTestProject.getName());
+	}
+
+	@Test // Short, Has Symbols, Mixed Cases
+	public void getNameTest3() {
+		String pName = "UnSc!!";
+		ProjectSize size = ProjectSize.SMALL; //SMALL
+		Set<Qualification> qualifications = new HashSet<>();
+		Project getNameTestProject = new Project(pName, qualifications, size);
+		Assert.assertEquals("UnSc!!", getNameTestProject.getName());
+	}
+
+
+
 	//############################### getSize() Tests ###############################
-	@Test
+	@Test // MEDIUM
 	public void getSizeTest() {
 		assert(ProjectSize.MEDIUM == basecaseProject.getSize());
 	}
 
-	//############################### getStatus() Tests ###############################
+	@Test // SMALL
+	public void getSizeTest2() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.SMALL; //SMALL
+		Set<Qualification> qualifications = new HashSet<>();
+		Project getSizeTestProject = new Project(pName, qualifications, size);
+		assert(ProjectSize.SMALL == getSizeTestProject.getSize());
+	}
+
+	@Test // BIG
+	public void getSizeTest3() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.BIG; //BIG
+		Set<Qualification> qualifications = new HashSet<>();
+		Project getSizeTestProject = new Project(pName, qualifications, size);
+		assert(ProjectSize.BIG == getSizeTestProject.getSize());
+	}
+
+	//############################### getStatus() and setStatus() Tests ###############################
 	@Test
 	public void getStatusTest() {
 		assert(ProjectStatus.PLANNED == basecaseProject.getStatus());
@@ -154,6 +271,77 @@ public class ProjectTest {
 		basecaseProject.removeWorker(worker1);
 		assert(basecaseProject.getWorkers().size()==0);
 	} // ...removes the only worker.
+
+	//############################### getWorkers() Tests ###############################
+	@Test // 5 workers, all unique
+	public void getWorkersTestBase() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project getWorkersTestProject = new Project(pName, qualifications, size);
+
+		Set<Worker> testWorkers = new HashSet<>();
+		for (int i = 1; i <= 5; i++) { // Create a number of diverse workers to populate the project for this test
+			Set<Qualification> qualSet = new HashSet<>();
+			Qualification testQual = new Qualification("test" + i);
+			qualSet.add(testQual);
+			double salary = 10000.0 + (i * 1000);
+			Worker worker = new Worker("Worker" + i, qualSet, salary);
+			getWorkersTestProject.addWorker(worker);
+			testWorkers.add(worker);
+		}
+		assert(testWorkers.equals(getWorkersTestProject.getWorkers()));
+	}
+
+	@Test // 1 worker
+	public void getWorkersTest2() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project getWorkersTestProject = new Project(pName, qualifications, size);
+
+		Set<Worker> testWorkers = new HashSet<>();
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		Worker worker = new Worker("Worker", qualSet, salary);
+		getWorkersTestProject.addWorker(worker);
+		testWorkers.add(worker);
+
+		assert(testWorkers.equals(getWorkersTestProject.getWorkers()));
+	}
+
+	@Test // 0 workers, empty set
+	public void getWorkersTest3() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project getWorkersTestProject = new Project(pName, qualifications, size);
+
+		Set<Worker> testWorkers = new HashSet<>();
+		assert(testWorkers.equals(getWorkersTestProject.getWorkers()));
+	}
+
+	@Test // 5 workers, all identical qualifications
+	public void getWorkersTest4() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project getWorkersTestProject = new Project(pName, qualifications, size);
+
+		Set<Worker> testWorkers = new HashSet<>();
+		for (int i = 1; i <= 5; i++) { // Create a number of diverse workers to populate the project for this test
+			Set<Qualification> qualSet = new HashSet<>();
+			Qualification testQual = new Qualification("test");
+			qualSet.add(testQual);
+			double salary = 10000.0;
+			Worker worker = new Worker("Worker" + i, qualSet, salary);
+			getWorkersTestProject.addWorker(worker);
+			testWorkers.add(worker);
+		}
+		assert(testWorkers.equals(getWorkersTestProject.getWorkers()));
+	}
 
 	//############################### removeAllWorkers() Tests ###############################
 	@Test // It is up to the caller to determine whether this can occur
