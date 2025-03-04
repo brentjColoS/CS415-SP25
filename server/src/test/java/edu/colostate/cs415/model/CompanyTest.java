@@ -195,7 +195,56 @@ public class CompanyTest {
 	}
 
 	@Test
-	//DisplayName(tmcr: start test A1: pass)
+	public void testCreateProject0() {
+		Qualification qual = new Qualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		Company company = new Company("test");
+		company.createQualification("test");
+		company.createProject("test", quals, ProjectSize.MEDIUM);
+		Set<Project> projects = new HashSet<>();
+		Project project = new Project("test", quals, ProjectSize.MEDIUM);
+		projects.add(project);
+		Assert.assertEquals(company.getProjects(), projects);
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testCreateProject1() {
+		Qualification qual = new Qualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		Company company = new Company("test");
+		company.createProject("test", quals, ProjectSize.MEDIUM);
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testCreateProject2() {
+		Qualification qual = new Qualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		Company company = new Company("test");
+		company.createProject(null, quals, ProjectSize.MEDIUM);
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testCreateProject3() {
+		Qualification qual = new Qualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		Company company = new Company("test");
+		company.createProject("test", null, ProjectSize.MEDIUM);
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testCreateProject4() {
+		Qualification qual = new Qualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		Company company = new Company("test");
+		company.createProject("test", quals, null);
+	}
+
+	@Test
 	public void testStart1() {
 		Company company = new Company("test");
 		Qualification qual = company.createQualification("test");
