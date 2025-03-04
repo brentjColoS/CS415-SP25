@@ -134,18 +134,26 @@ public class Company {
 	}
 
 	public void start(Project project) {
-
 		if (!this.projects.contains(project)) {
 			throw new IllegalArgumentException("Project not found");
 		} else if (project.getStatus() == ProjectStatus.FINISHED ||
 							 project.getStatus() == ProjectStatus.ACTIVE) {
-			throw new IllegalArgumentException("Project already active or completed");
 		} else {
 			project.setStatus(ProjectStatus.ACTIVE);
 		}
 	}
 
 	public void finish(Project project) {
+		if (!this.projects.contains(project)) {
+			throw new IllegalArgumentException("Project not found");
+		} else if (project.getStatus() == ProjectStatus.FINISHED ||
+							 project.getStatus() == ProjectStatus.SUSPENDED) {
+		} else {
+			for ( Worker worker : project.getWorkers()) {
+				this.unassign(worker, project);
+			}
+			project.setStatus(ProjectStatus.FINISHED);
+		}
 	}
 
 	public void assign(Worker worker, Project project) {

@@ -197,7 +197,6 @@ public class CompanyTest {
 	@Test
 	//DisplayName(tmcr: start test A1: pass)
 	public void testStart1() {
-		// company contains project and project is suspended or planned
 		Company company = new Company("test");
 		Qualification qual = company.createQualification("test");
 		Set<Qualification> quals = new HashSet<>();
@@ -210,8 +209,7 @@ public class CompanyTest {
 		}
 	}
 
-	@Test(expected = IllegalArgumentException.class)
-	//DisplayName(tmcr: start test A2: fail)
+	@Test
 	public void testStart2() {
 		Company company = new Company("test");
 		Qualification qual = company.createQualification("test");
@@ -219,11 +217,13 @@ public class CompanyTest {
 		quals.add(qual);
 		company.createProject("test", quals, ProjectSize.MEDIUM);
 		for ( Project project : company.getProjects()) {
-			project.setStatus(ProjectStatus.ACTIVE);
+			project.setStatus(ProjectStatus.FINISHED);
 			company.start(project);
+			Assert.assertEquals(project.getStatus(), ProjectStatus.FINISHED);
 		}
 	}
 
+	// make sure this is working
 	@Test(expected = IllegalArgumentException.class)
 	//DisplayName(tmcr: start test A3: fail)
 	public void testStart3() {
@@ -233,6 +233,44 @@ public class CompanyTest {
 		quals.add(qual);
 		Project project = new Project("test", quals, ProjectSize.MEDIUM);
 		company.start(project);
+	}
+
+	@Test
+	public void testFinish1() {
+		Company company = new Company("test");
+		Qualification qual = company.createQualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		company.createProject("test", quals, ProjectSize.MEDIUM);
+		for ( Project project : company.getProjects()) {
+			project.setStatus(ProjectStatus.ACTIVE);
+			company.finish(project);
+			Assert.assertEquals(project.getStatus(), ProjectStatus.FINISHED);
+		}
+	}
+
+	@Test
+	public void testFinish2() {
+		Company company = new Company("test");
+		Qualification qual = company.createQualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		company.createProject("test", quals, ProjectSize.MEDIUM);
+		for ( Project project : company.getProjects()) {
+			project.setStatus(ProjectStatus.SUSPENDED);
+			company.finish(project);
+			Assert.assertEquals(project.getStatus(), ProjectStatus.SUSPENDED);
+		}
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testFinish3() {
+		Company company = new Company("test");
+		Qualification qual = company.createQualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		Project project = new Project("test", quals, ProjectSize.MEDIUM);
+		company.finish(project);
 	}
   
   @Test
