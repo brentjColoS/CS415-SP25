@@ -264,7 +264,7 @@ public class ProjectTest {
 
 	//############################### getStatus() and setStatus() Tests ###############################
 	@Test
-	public void getStatusTest() {
+	public void getStatusTestBase() {
 		assert(ProjectStatus.PLANNED == basecaseProject.getStatus());
 	}
 
@@ -274,16 +274,34 @@ public class ProjectTest {
 		assert(ProjectStatus.ACTIVE == basecaseProject.getStatus());
 	}
 
-	@Test // Base case: ACTIVE --> SUSPENDED
+	@Test // ACTIVE --> SUSPENDED
 	public void setStatusTest2() {
 		basecaseProject.setStatus(ProjectStatus.SUSPENDED);
 		assert(ProjectStatus.SUSPENDED == basecaseProject.getStatus());
 	}
 
-	@Test // Base case: SUSPENDED --> FINISHED
+	@Test // SUSPENDED --> ACTIVE
 	public void setStatusTest3() {
+		basecaseProject.setStatus(ProjectStatus.ACTIVE);
+		assert(ProjectStatus.ACTIVE == basecaseProject.getStatus());
+	}
+
+	@Test // ACTIVE --> FINISHED
+	public void setStatusTest4() {
 		basecaseProject.setStatus(ProjectStatus.FINISHED);
 		assert(ProjectStatus.FINISHED == basecaseProject.getStatus());
+	}
+
+	@Test // FINISHED --> ACTIVE
+	public void setStatusTest5() {
+		basecaseProject.setStatus(ProjectStatus.ACTIVE);
+		assert(ProjectStatus.ACTIVE == basecaseProject.getStatus());
+	}
+
+	@Test // ACTIVE --> ACTIVE (no change expected)
+	public void setStatusTest6() {
+		basecaseProject.setStatus(ProjectStatus.ACTIVE);
+		assert(ProjectStatus.ACTIVE == basecaseProject.getStatus());
 	}
 
 	//############################### addWorker() Tests ###############################
