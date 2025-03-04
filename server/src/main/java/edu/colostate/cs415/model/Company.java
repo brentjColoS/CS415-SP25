@@ -188,7 +188,6 @@ public class Company {
 
 		project.removeWorker(worker);
 		worker.removeProject(project);
-		this.assigned.remove(worker);
 		
 		Set<Qualification> missingQualifications = project.getMissingQualifications();
     	if (!missingQualifications.isEmpty()) {
