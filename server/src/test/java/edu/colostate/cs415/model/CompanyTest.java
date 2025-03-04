@@ -244,6 +244,15 @@ public class CompanyTest {
 		company.createProject("test", quals, null);
 	}
 
+	@Test(expected = IllegalArgumentException.class)
+	public void testCreateProject5() {
+		Qualification qual = new Qualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		Company company = new Company("test");
+		company.createProject("", quals, ProjectSize.MEDIUM);
+	}
+
 	@Test
 	public void testStart1() {
 		Company company = new Company("test");
