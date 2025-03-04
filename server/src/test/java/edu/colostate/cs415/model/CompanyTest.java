@@ -371,6 +371,24 @@ public class CompanyTest {
 		Assert.assertTrue(company.getUnavailableWorkers().equals(empty_workers));
 	}
 
+	@Test
+	public void testGetUnavailableWorkers2() {
+		Company company = new Company("test");
+		company.createQualification("test");
+		company.createWorker("Tom", company.getQualifications(), 1000);
+		company.createWorker("Bob", company.getQualifications(), 1000);
+		Project project = new Project("test", company.getQualifications(), ProjectSize.MEDIUM);
+		for ( Worker worker : company.getAvailableWorkers()) {
+			if (worker.getName().equals("Bob")) {
+				company.assign(worker, project);
+			}
+		}
+		Worker worker = new Worker("Bob", company.getQualifications(), 1000);
+		Set<Worker> workers = new HashSet<>();
+		workers.add(worker);
+		Assert.assertTrue(company.getUnavailableWorkers().equals(workers));
+	}
+
 
 	@Test
 	public void getAssignedWorkers() {
