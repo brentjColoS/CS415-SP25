@@ -223,9 +223,7 @@ public class CompanyTest {
 		}
 	}
 
-	// make sure this is working
 	@Test(expected = IllegalArgumentException.class)
-	//DisplayName(tmcr: start test A3: fail)
 	public void testStart3() {
 		Company company = new Company("test");
 		Qualification qual = company.createQualification("test");
@@ -233,6 +231,20 @@ public class CompanyTest {
 		quals.add(qual);
 		Project project = new Project("test", quals, ProjectSize.MEDIUM);
 		company.start(project);
+	}
+
+	@Test
+	public void testStart4() {
+		Company company = new Company("test");
+		Qualification qual = company.createQualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		company.createProject("test", quals, ProjectSize.MEDIUM);
+		for ( Project project : company.getProjects()) {
+			project.setStatus(ProjectStatus.ACTIVE);
+			company.start(project);
+			Assert.assertEquals(project.getStatus(), ProjectStatus.ACTIVE);
+		}
 	}
 
 	@Test
