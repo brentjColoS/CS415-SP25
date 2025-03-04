@@ -1,5 +1,8 @@
 package edu.colostate.cs415.model;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
+
 import java.util.*;
 
 import org.junit.*;
@@ -540,4 +543,45 @@ public class CompanyTest {
 		Assert.assertTrue(company.getAvailableWorkers().contains(jack2));
 		
 	}
+
+
+	@Test
+   public void testunassignworkerisnotthere(){
+       Company company = new Company("dimdum");
+       company.createQualification("cutpaper");
+       Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
+       Set<Qualification> qualifications = company.getQualifications();
+       Project project = new Project("Project 1", qualifications, ProjectSize.MEDIUM);
+       project.setStatus(ProjectStatus.PLANNED);
+       project.setStatus(ProjectStatus.ACTIVE);
+       try{
+           company.unassign(jacky, project);
+           fail("Expected IllegalArgumentException was not thrown");
+       }
+       catch (IllegalArgumentException e){
+       assertEquals("Worker is not in this project yet", e.getMessage());
+       }
+   }
+
+
+
+
+   @Test
+   public void testunassignmissingqual(){
+       Company company = new Company("dimdum");
+       company.createQualification("cutpaper");
+       Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
+       Worker jacky2 = company.createWorker("Jacky smurf", company.getQualifications(), 10);
+       Set<Qualification> qualifications = company.getQualifications();
+       Project project = new Project("Project 1", qualifications, ProjectSize.MEDIUM);
+       project.setStatus(ProjectStatus.PLANNED);
+       company.assign(jacky2, project);
+       project.setStatus(ProjectStatus.ACTIVE);
+      
+       assertEquals(ProjectStatus.ACTIVE, project.getStatus());
+       company.unassign(jacky2, project);
+       assertEquals(ProjectStatus.SUSPENDED, project.getStatus());
+      
+   }
+
 }
