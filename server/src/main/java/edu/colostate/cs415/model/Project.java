@@ -15,12 +15,17 @@ public class Project {
 	private Set<Qualification> qualifications;
 
 	public Project(String name, Set<Qualification> qualifications, ProjectSize size) {
-		if (name == null || name == ""){
+		if (name == null || name == "" || qualifications == null || size == null){
 			throw new IllegalArgumentException("Invalid Project Name.");
 		}
 		this.name = name;
 		
-		this.qualifications = qualifications; // Placeholder for when Qualifications class is done
+		for ( Qualification qual : qualifications ) {
+			if (qual == null) {
+				throw new IllegalArgumentException("Qualification is null");
+			}
+		}
+		this.qualifications = qualifications;
 		
 		this.size = size;
 		this.workers = new HashSet<>();

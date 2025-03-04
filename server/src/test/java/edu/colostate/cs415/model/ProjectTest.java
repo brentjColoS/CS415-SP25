@@ -21,17 +21,58 @@ public class ProjectTest {
 	}
 	
 	//############################### Constructor Tests ###############################
-	/*@Test
+	@Test // Valid name, valid non-empty qualifications, any valid size enum
 	public void ProjectConstructorTestBase() {
-		assert(false); // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
-	}*/
-	// public void ProjectConstructorTest2() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
-	// public void ProjectConstructorTest3() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
-	// public void ProjectConstructorTest4() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
-	// public void ProjectConstructorTest5() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
-	// public void ProjectConstructorTest6() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
-	// public void ProjectConstructorTest7() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
-	// public void ProjectConstructorTest8() {} // Placeholder until Qualifications/Company are finished. Test depends on Company set of Qualifications
+		String name = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(new Qualification("Chiseled"));
+		qualifications.add(new Qualification("Handsome")); //Random Quals
+		Project projectConstructorProject = new Project(name, qualifications, size); //Construct test Project
+		assert(basecaseProject.equals(projectConstructorProject));
+	}
+	
+	@Test(expected = IllegalArgumentException.class) // Name is null, rest is valid
+	public void ProjectConstructorTest2() {
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project projectConstructorProject = new Project(null, qualifications, size); //Construct test Project
+		assert(!basecaseProject.equals(projectConstructorProject));
+	}
+
+	@Test(expected = IllegalArgumentException.class) // Name is empty string, rest is valid
+	public void ProjectConstructorTest3() {
+		String name = "";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project projectConstructorProject = new Project(name, qualifications, size); //Construct test Project
+		assert(!basecaseProject.equals(projectConstructorProject));
+	}
+
+	@Test // Valid name, empty qualifications, any valid size enum
+	public void ProjectConstructorTest4() {
+		String name = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project projectConstructorProject = new Project(name, qualifications, size); //Construct test Project
+		assert(basecaseProject.equals(projectConstructorProject)); // Should be false bc it won't equal basecaseproject
+	}
+
+	@Test(expected = IllegalArgumentException.class) // Quals are null, rest is valid
+	public void ProjectConstructorTest5() {
+		String name = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Project projectConstructorProject = new Project(name, null, size); //Construct test Project
+		assert(!basecaseProject.equals(projectConstructorProject));
+	}
+
+	@Test(expected = IllegalArgumentException.class) // Valid name, empty qualifications, any valid size enum
+	public void ProjectConstructorTest6() {
+		String name = "UNSC";
+		Set<Qualification> qualifications = new HashSet<>();
+		Project projectConstructorProject = new Project(name, qualifications, null); //Construct test Project
+		assert(!basecaseProject.equals(projectConstructorProject));
+	}
 	
 	//############################### .equals() Tests ###############################
 	@Test // Valid instance of project with a name compared to an identical name
