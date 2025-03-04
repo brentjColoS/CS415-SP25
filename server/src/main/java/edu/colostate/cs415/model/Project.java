@@ -19,12 +19,7 @@ public class Project {
 			throw new IllegalArgumentException("Invalid Project Name.");
 		}
 		this.name = name;
-		
-		for ( Qualification qual : qualifications ) {
-			if (qual == null) {
-				throw new IllegalArgumentException("Qualification is null");
-			}
-		}
+
 		this.qualifications = qualifications;
 		
 		this.size = size;
