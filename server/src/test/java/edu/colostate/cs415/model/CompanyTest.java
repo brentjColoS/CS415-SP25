@@ -288,9 +288,22 @@ public class CompanyTest {
 		Project project = new Project("test", quals, ProjectSize.MEDIUM);
 		company.finish(project);
 	}
+
+	@Test
+	public void testFinish4() {
+		Company company = new Company("test");
+		Qualification qual = company.createQualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		company.createProject("test", quals, ProjectSize.MEDIUM);
+		for ( Project project : company.getProjects()) {
+			project.setStatus(ProjectStatus.FINISHED);
+			company.finish(project);
+			Assert.assertEquals(project.getStatus(), ProjectStatus.FINISHED);
+		}
+	}
   
   @Test
-	//DisplayName("tmcr: getUnavailableWorkers test A1: pass")
 	public void testGetUnavailableWorkers1() {
 		Company company = new Company("test");
 		company.createQualification("test");
