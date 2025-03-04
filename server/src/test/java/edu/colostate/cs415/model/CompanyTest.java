@@ -351,4 +351,21 @@ public class CompanyTest {
         	Assert.fail();
     	} catch (IllegalArgumentException e) {}
 	}
+	@Test
+    public void testUnassign1() {
+        Company company = new Company("dimdum");
+        company.createQualification("cutpaper");
+        Worker jack2 = company.createWorker("Jacky Love", company.getQualifications(), 10);
+        Set<Qualification> qualifications = company.getQualifications();
+        Project project = new Project("Project 1", qualifications, ProjectSize.MEDIUM);
+        project.setStatus(ProjectStatus.PLANNED);
+        company.assign(jack2, project);
+        Assert.assertTrue(company.getAssignedWorkers().contains(jack2));
+		project.setStatus(ProjectStatus.ACTIVE);
+		Assert.assertTrue(company.getAssignedWorkers().contains(jack2));
+		company.unassign(jack2, project);
+		Assert.assertFalse(company.getAssignedWorkers().contains(jack2));
+		Assert.assertTrue(company.getAvailableWorkers().contains(jack2));
+		
+	}
 }

@@ -11,7 +11,6 @@ public class Company {
 	private Set<Worker> available;
 	private Set<Worker> unavailable;
 	private Set<Worker> assigned;
-	private Set<Worker> unassigned;
 	private Set<Project> projects;
 	private Set<Qualification> qualifications;
 
@@ -175,11 +174,29 @@ public class Company {
 		}
 		
     	project.addWorker(worker);
+		worker.addProject(project);
 		this.assigned.add(worker);
-		this.available.remove(worker);
+		if (this.available.contains(worker)) {
+			this.available.remove(worker);
+		}
 	}	
 
 	public void unassign(Worker worker, Project project) {
+		if(!project.getWorkers().contains(worker)){
+			throw new IllegalArgumentException("Worker is not in this project yet");
+		}
+
+		project.removeWorker(worker);
+		worker.removeProject(project);
+		
+		Set<Qualification> missingQualifications = project.getMissingQualifications();
+    	if (!missingQualifications.isEmpty()) {
+        project.setStatus(ProjectStatus.SUSPENDED);
+    	}
+		if (worker.getProjects().isEmpty()) {
+			available.add(worker);
+			this.assigned.remove(worker);  
+		}
 	}
 
 	public void unassignAll(Worker worker) {
