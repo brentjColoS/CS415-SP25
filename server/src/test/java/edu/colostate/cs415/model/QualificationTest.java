@@ -12,7 +12,6 @@ import org.junit.*;
 public class QualificationTest {
 
 	@Test
-	//@DisplayName("tmcr: Constructor test A1: Pass")
 	public void testConstructorValid() {
 		String description = "test";
 		Qualification qual = new Qualification(description);
@@ -20,21 +19,18 @@ public class QualificationTest {
 	}
 
 	@Test(expected = IllegalArgumentException.class)
-	//@DisplayName("tmcr: Constructor test A2: Fail")
 	public void testContructorNull() {
 		String description = null;
 		Qualification qual = new Qualification(description);
 	}
 
 	@Test(expected = IllegalArgumentException.class)
-	//@DisplayName("tmcr: Constructor test A3: Fail")
 	public void testConstructorEmpty() {
 		String description = "";
 		Qualification qual = new Qualification(description);
 	}
 
 	@Test
-	//@DisplayName("tmcr: Equals test A1: Pass")
 	public void testEqualsBothValid() {
 		String str1 = "test";
 		String str2 = "test";
@@ -46,7 +42,6 @@ public class QualificationTest {
 	}
 
 	@Test(expected = IllegalArgumentException.class)
-	//@DisplayName("tmcr: Equals test A2: Fail")
 	public void testEqualsValidToInvalid() {
 		String str1 = "test";
 		String str2 = "test";
@@ -58,7 +53,6 @@ public class QualificationTest {
 	}
 
 	@Test(expected = IllegalArgumentException.class)
-	//@DisplayName("tmcr: Equals test A3: Fail")
 	public void testEqualsValidToNull() {
 		String str1 = "test";
 
@@ -71,7 +65,6 @@ public class QualificationTest {
 	}
 
 	@Test
-	//@DisplayName("tmcr: Equals test A4: Pass")
 	public void testEqualsValidToValidDifferent() {
 		String str1 = "test1";
 		String str2 = "test2";
@@ -83,7 +76,6 @@ public class QualificationTest {
 	}
 
 	@Test
-	//DisplayName("tmcr: Hashcode test A1: Pass")
 	public void testHashCodeValid() {
 		String str = "test";
 		int str_hash = str.hashCode();
@@ -94,7 +86,6 @@ public class QualificationTest {
 	}
 
 	@Test
-	//DisplayName("tmcr: ToString test A1: Pass")
 	public void testToStringValid() {
 		String str = "test";
 		Qualification	qual = new Qualification(str);
@@ -139,7 +130,6 @@ public class QualificationTest {
 	}
 
 	@Test
-	//DisplayName("tmcr: RemoveWorker test A1: pass")
 	public void testRemoveWorker1() {
 		Set<Qualification> quals = new HashSet<>();
 		Qualification qual = new Qualification("test");
@@ -153,7 +143,6 @@ public class QualificationTest {
 	}
 
 	@Test
-	//DisplayName("tmcr: RemoveWorker test A2: pass")
 	public void testRemoveWorker2() {
 		Set<Qualification> quals = new HashSet<>();
 		Qualification qual = new Qualification("test");
@@ -172,7 +161,6 @@ public class QualificationTest {
 	}
 
 	@Test
-	//DisplayName("tmcr: toDTO test A1: pass")
 	public void testToDTO1() {
 		Qualification qual = new Qualification("test");
 		Set<Qualification> quals = new HashSet<>();
@@ -185,7 +173,6 @@ public class QualificationTest {
 	}
 
 	@Test
-	//DisplayName("tmcr: toDTO test A2: pass")
 	public void testToDTO2() {
 		Qualification qual = new Qualification("test");
 		QualificationDTO qualDTO = qual.toDTO();
