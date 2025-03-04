@@ -206,5 +206,9 @@ public class Company {
 	}
 
 	public void unassignAll(Worker worker) {
+		Set<Project> projects = new HashSet<>(worker.getProjects());
+		for(Project project : projects){
+			unassign(worker, project);
+		}
 	}
 }

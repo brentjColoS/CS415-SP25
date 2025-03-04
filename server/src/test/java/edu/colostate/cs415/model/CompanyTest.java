@@ -396,6 +396,34 @@ public class CompanyTest {
 		project.setStatus(ProjectStatus.ACTIVE);
 		Assert.assertTrue(company.getUnassignedWorkers().isEmpty());
 		//return empty set
+	}
 
+	@Test
+	public void companyHashCodeTest() {
+		String testName = "testCompany";
+		int nameHash = testName.hashCode();
+		assert(basecaseCompany.hashCode() == nameHash);
+	}
+
+	@Test
+    public void testUnassignAll() {
+        Company company = new Company("dimdum");
+        company.createQualification("cutpaper");
+        Worker jack2 = company.createWorker("Jacky Love", company.getQualifications(), 10);
+        Set<Qualification> qualifications = company.getQualifications();
+        Project project0 = new Project("Project 1", qualifications, ProjectSize.MEDIUM);
+		Project project1 = new Project("Project 2", qualifications, ProjectSize.MEDIUM);
+        project0.setStatus(ProjectStatus.PLANNED);
+		project1.setStatus(ProjectStatus.PLANNED);
+        company.assign(jack2, project0);
+		company.assign(jack2, project1);
+        Assert.assertTrue(company.getAssignedWorkers().contains(jack2));
+		project0.setStatus(ProjectStatus.ACTIVE);
+		project1.setStatus(ProjectStatus.ACTIVE);
+		Assert.assertTrue(company.getAssignedWorkers().contains(jack2));
+		company.unassignAll(jack2);
+		Assert.assertFalse(company.getAssignedWorkers().contains(jack2));
+		Assert.assertTrue(company.getAvailableWorkers().contains(jack2));
+		
 	}
 }
