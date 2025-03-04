@@ -467,8 +467,21 @@ public class CompanyTest {
 		company.unassign(jack2, project);
 		Assert.assertFalse(company.getAssignedWorkers().contains(jack2));
 		Assert.assertTrue(company.getAvailableWorkers().contains(jack2));
-		
 	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testUnassign2() {
+		Company company = new Company("test");
+		Qualification qual = new Qualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		Worker worker = new Worker("Tom", quals, 1000);
+		quals.add(qual);
+		company.createProject("test", quals, ProjectSize.MEDIUM);
+		for ( Project project : company.getProjects() ) {
+			company.unassign(worker, project);
+		}
+	}
+	
 	@Test
 	public void testgetunassign1(){
 		Company company = new Company("dimdum");
