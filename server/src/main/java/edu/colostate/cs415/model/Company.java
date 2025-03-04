@@ -9,7 +9,6 @@ public class Company {
 	private String name;
 	private Set<Worker> employees;
 	private Set<Worker> available;
-	private Set<Worker> unavailable;
 	private Set<Worker> assigned;
 	private Set<Project> projects;
 	private Set<Qualification> qualifications;
@@ -81,7 +80,14 @@ public class Company {
 	}
 
 	public Set<Worker> getUnassignedWorkers() {
-		return null;
+		Set<Worker> unassigned = new HashSet<>();
+		for ( Worker worker : this.employees){
+			if(!this.assigned.contains(worker)){
+				unassigned.add(worker);
+			}
+		}
+
+		return unassigned;
 	}
 
 	public Set<Project> getProjects() {
