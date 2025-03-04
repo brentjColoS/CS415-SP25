@@ -368,4 +368,34 @@ public class CompanyTest {
 		Assert.assertTrue(company.getAvailableWorkers().contains(jack2));
 		
 	}
+	@Test
+	public void testgetunassign1(){
+		Company company = new Company("dimdum");
+        company.createQualification("cutpaper");
+        Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
+        Set<Qualification> qualifications = company.getQualifications();
+        Project project = new Project("Project 1", qualifications, ProjectSize.MEDIUM);
+        project.setStatus(ProjectStatus.PLANNED);
+        company.assign(jacky, project);
+		project.setStatus(ProjectStatus.ACTIVE);
+		Set<Worker> sample = new HashSet<>();
+		sample.add(jacky);
+		company.unassign(jacky, project);
+		Assert.assertEquals(sample, company.getUnassignedWorkers());
+
+	}
+	@Test
+	public void testgetunassignnullvalue(){
+		Company company = new Company("dimdum");
+        company.createQualification("cutpaper");
+        Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
+        Set<Qualification> qualifications = company.getQualifications();
+        Project project = new Project("Project 1", qualifications, ProjectSize.MEDIUM);
+        project.setStatus(ProjectStatus.PLANNED);
+        company.assign(jacky, project);
+		project.setStatus(ProjectStatus.ACTIVE);
+		Assert.assertTrue(company.getUnassignedWorkers().isEmpty());
+		//return empty set
+
+	}
 }
