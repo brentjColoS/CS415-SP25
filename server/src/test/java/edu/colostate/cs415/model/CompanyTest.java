@@ -1,6 +1,8 @@
 package edu.colostate.cs415.model;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import java.util.*;
@@ -584,4 +586,160 @@ public class CompanyTest {
       
    }
 
+   @Test
+   public void testAssignNullWorkerOrProject() {
+	   Company company = new Company("dimdum");
+	   Worker worker = null;
+	   Project project = new Project("Project 1", company.getQualifications(), ProjectSize.MEDIUM);
+	   
+	   try {
+		   company.assign(worker, project);
+		   fail("Expected IllegalArgumentException for null worker.");
+	   } catch (IllegalArgumentException e) {
+		   assertEquals("Worker or project cannot be null", e.getMessage());
+	   }
+	   
+	   Worker jacky = company.createWorker("Jacky Smurf", company.getQualifications(), 10);
+	   try {
+		   company.assign(jacky, null);
+		   fail("Expected IllegalArgumentException for null project.");
+	   } catch (IllegalArgumentException e) {
+		   assertEquals("Worker or project cannot be null", e.getMessage());
+	   }
+	   try {
+		company.assign(null, null);
+		fail("Expected IllegalArgumentException for null project.");
+		} catch (IllegalArgumentException e) {
+		assertEquals("Worker or project cannot be null", e.getMessage());
+		}
+   }
+   @Test
+   public void testAssignActiveOrFinishedProject() {
+	Company company = new Company("dimdum");
+	company.createQualification("cutpaper");
+	Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
+	Set<Qualification> qualifications = company.getQualifications();
+	Project project = new Project("Project 1", qualifications, ProjectSize.MEDIUM);
+	   
+	   assertNotNull(jacky);
+	   assertNotNull(project);
+	   project.setStatus(ProjectStatus.ACTIVE);
+	   try {
+		   company.assign(jacky, project);
+		   fail("Expected IllegalStateException for ACTIVE project.");
+	   } catch (IllegalStateException e) {
+		   assertEquals("This project is ACTIVE or FINISHED", e.getMessage());
+	   }
+	   
+	   project.setStatus(ProjectStatus.FINISHED);
+	   try {
+		   company.assign(jacky, project);
+		   fail("Expected IllegalStateException for FINISHED project.");
+	   } catch (IllegalStateException e) {
+		   assertEquals("This project is ACTIVE or FINISHED", e.getMessage());
+	   }
+	   try {
+		   company.assign(jacky, project);
+		   fail("Expected IllegalStateException for ACTIVE project.");
+	   } catch (IllegalStateException e) {
+		   assertEquals("This project is ACTIVE or FINISHED", e.getMessage());
+	   }
+   }
+
+   @Test
+   public void testassignunavaliable(){
+       Company company = new Company("dimdum");
+       company.createQualification("cutpaper");
+       Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
+       
+       Set<Qualification> qualifications = company.getQualifications();
+	   Project project = new Project("Project 1", qualifications, ProjectSize.MEDIUM);
+	   Project project2 = new Project("Project 2", qualifications, ProjectSize.MEDIUM);
+	   Project project3 = new Project("Project 3", qualifications, ProjectSize.MEDIUM);
+	   Project project4 = new Project("Project 4", qualifications, ProjectSize.MEDIUM);
+	   Project project5 = new Project("Project 5", qualifications, ProjectSize.MEDIUM);
+	   Project project6 = new Project("Project 6", qualifications, ProjectSize.MEDIUM);
+	   Project project7 = new Project("Project 7", qualifications, ProjectSize.MEDIUM);
+       project.setStatus(ProjectStatus.PLANNED);
+	   project2.setStatus(ProjectStatus.PLANNED);
+	   project3.setStatus(ProjectStatus.PLANNED);
+	   project4.setStatus(ProjectStatus.PLANNED);
+	   project5.setStatus(ProjectStatus.PLANNED);
+	   project6.setStatus(ProjectStatus.PLANNED);
+	   project7.setStatus(ProjectStatus.PLANNED);
+	   company.assign(jacky, project);
+	   company.assign(jacky, project2);
+	   company.assign(jacky, project3);
+	   company.assign(jacky, project4);
+	   company.assign(jacky, project5);
+	   company.assign(jacky, project6);
+	   
+	   try {
+        company.assign(jacky, project7); 
+        fail("Expected IllegalArgumentException for unavailable worker");
+    } catch (IllegalArgumentException e) {
+        assertEquals("Worker is not available for assignment.", e.getMessage());
+    }	    
+       
+   }
+   
+
+   @Test
+   public void testAssignnothelpful() {
+		Company company = new Company("dimdum");
+    	Qualification qual = company.createQualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		Qualification qual2 = company.createQualification("test2");
+		Set<Qualification> quals2 = new HashSet<>();
+		quals.add(qual);
+		quals2.add(qual2);
+    	Worker jacky = company.createWorker("Jacky smurf", quals, 10);
+    	Project project = new Project("Project 1", quals2, ProjectSize.MEDIUM);
+    	project.setStatus(ProjectStatus.PLANNED);
+		try {
+			company.assign(jacky, project);
+			fail("Expected IllegalArgumentException for worker not helpful.");
+		} catch (IllegalArgumentException e) {
+			assertEquals("Worker does not have the qualifications", e.getMessage());
+		}
+	    
+	   
+   }
+   @Test
+   public void testAssignWorkerOverload() {
+		  Company company = new Company("dimdum");
+	   Qualification qual = company.createQualification("test");
+	   Set<Qualification> workerQualifications = new HashSet<>();
+	   workerQualifications.add(qual);
+	   Worker jacky = company.createWorker("Jacky smurf", workerQualifications, 10);
+	   Project project1 = new Project("Project 1", workerQualifications, ProjectSize.BIG);
+	   Project project2 = new Project("Project 2", workerQualifications, ProjectSize.BIG);
+	   Project project3 = new Project("Project 3", workerQualifications, ProjectSize.BIG);
+	   Project project4 = new Project("Project 4", workerQualifications, ProjectSize.MEDIUM);
+	   Project project5 = new Project("Project 5", workerQualifications, ProjectSize.BIG);
+	   project1.setStatus(ProjectStatus.PLANNED);
+	   project2.setStatus(ProjectStatus.PLANNED);
+	   project3.setStatus(ProjectStatus.PLANNED);
+	   project4.setStatus(ProjectStatus.PLANNED);
+	   project5.setStatus(ProjectStatus.PLANNED);
+	   jacky.addProject(project1);
+	   jacky.addProject(project2);
+	   jacky.addProject(project3);
+	   jacky.addProject(project4);
+	   assertTrue(jacky.getWorkload() < Worker.MAX_WORKLOAD);
+	   try {
+		   company.assign(jacky, project5);
+		   fail("Expected IllegalArgumentException for worker overload.");
+	   } catch (IllegalArgumentException e) {
+		   assertEquals("Worker is overload", e.getMessage());
+	   }
+   }
+
+  
 }
+
+   
+
+   
+   
+   

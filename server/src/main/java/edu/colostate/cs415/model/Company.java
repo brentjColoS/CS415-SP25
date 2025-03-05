@@ -163,6 +163,10 @@ public class Company {
 
 	public void assign(Worker worker, Project project) {
 
+		if (worker == null || project == null) {
+			throw new IllegalArgumentException("Worker or project cannot be null");
+		}
+
 		if (project.getStatus() == ProjectStatus.ACTIVE || project.getStatus() == ProjectStatus.FINISHED) {
 			throw new IllegalStateException("This project is ACTIVE or FINISHED");
 		}
@@ -173,7 +177,7 @@ public class Company {
 			throw new IllegalArgumentException("Worker is not available for assignment.");
 		}
 		if (!project.isHelpful(worker)) {
-			throw new IllegalArgumentException("Worker does have the qualifications");
+			throw new IllegalArgumentException("Worker does not have the qualifications");
 		}
 		if (worker.willOverload(project)) {
 			throw new IllegalArgumentException("Worker is overload");
@@ -181,9 +185,11 @@ public class Company {
 		
     	project.addWorker(worker);
 		worker.addProject(project);
-		this.assigned.add(worker);
 		if (this.available.contains(worker)) {
 			this.available.remove(worker);
+		}
+		if (!this.assigned.contains(worker)) {
+			this.assigned.add(worker);
 		}
 	}	
 
