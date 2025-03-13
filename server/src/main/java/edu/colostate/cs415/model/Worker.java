@@ -15,8 +15,8 @@ public class Worker {
 	private Set<Project> projects;
 	private Set<Qualification> qualifications;
 
-	public Worker(String name, Set<Qualification> qualifications, double salary) {
-		if (name == null || name.isEmpty() || salary <= 0){
+	public Worker(String name, Set<Qualification> qualifications, double salary) { //FIXED: salary
+		if (name == null || name.isEmpty() || salary < 0 || qualifications.isEmpty()){
 			throw new IllegalArgumentException("Invalid Worker Parameters.");
 		}
 		this.name = name;
@@ -60,8 +60,8 @@ public class Worker {
 		return this.salary;
 	}
 
-	public void setSalary(double salary) {
-		if(salary <= 0){
+	public void setSalary(double salary) { //FIXED
+		if(salary < 0.0){
 			throw new IllegalArgumentException("Invalid Salary.");
 		}else{
 			this.salary = salary;
