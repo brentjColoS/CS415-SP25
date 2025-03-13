@@ -655,6 +655,8 @@ public class ProjectTest {
 	@Test //Multiple required, no worker quals
 	public void isHelpfulTest5() {
 		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("test_wrong");
+		qualSet.add(testQual);
 		double salary = 10000.0;
 		Worker worker1 = new Worker("Sacha", qualSet, salary);
 		assert(!basecaseProject.isHelpful(worker1)); // Should be false
