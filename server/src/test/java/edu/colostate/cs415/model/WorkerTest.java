@@ -85,6 +85,32 @@ public class WorkerTest {
 		assert(salary == testWorker.getSalary());
 	}
 
+	@Test(expected = IllegalArgumentException.class)
+	public void workerConstructorTest6() {
+		String name = "Bob";
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = null;
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		Worker testWorker = new Worker(name, qualSet, salary);
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void workerConstructorTest7() {
+		String name = "Bob";
+		Set<Qualification> qualSet = null;
+		double salary = 10000.0;
+		Worker testWorker = new Worker(name, qualSet, salary);
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void workerConstructorTest8() {
+		String name = "Bob";
+		Set<Qualification> qualSet = new HashSet<>();
+		double salary = 10000.0;
+		Worker testWorker = new Worker(name, qualSet, salary);
+	}
+
 	@Test
 	public void getNameTest() {
 		Assert.assertEquals("Bob", basecaseWorker.getName());
@@ -104,7 +130,7 @@ public class WorkerTest {
 	}
 
 	@Test
-	public void getQualificationsTest1() { //Incorrect: issue, empty qual set
+	public void getQualificationsTest1() { //FIXED
 		Qualification testQual = new Qualification("test");
 		Set<Qualification> qualTestSet = new HashSet<>();
 		Set<Qualification> qualSet = new HashSet<>();
@@ -141,7 +167,7 @@ public class WorkerTest {
 	}
 
 	@Test
-	public void workerEqualsTest0() { //Incorrect: issue empty qual set
+	public void workerEqualsTest0() { //FIXED
 		String name = "Bob";
 		Set<Qualification> qualSet = new HashSet<>();
 		Qualification testQual = new Qualification("test");
@@ -152,7 +178,7 @@ public class WorkerTest {
 	}
 
 	@Test
-	public void workerEqualsTest1() { //Incorrect: issue empty qual set
+	public void workerEqualsTest1() { //FIXED
 		String name = "Jim";
 		Set<Qualification> qualSet = new HashSet<>();
 		Qualification testQual = new Qualification("test");
@@ -237,18 +263,24 @@ public class WorkerTest {
 
 		Qualification testQual0 = new Qualification("test0");
 		testWorker.addQualification(testQual0);
-		assert(testWorker.getQualifications().contains(testQual0)); //Line Changed
+		assert(testWorker.getQualifications().contains(testQual0));
 	}
 
-	@Test(expected = IllegalArgumentException.class) //Incorrect
+	@Test(expected = IllegalArgumentException.class) //Incorrect ??
 	public void workerAddQualificationTest1() {
 		Qualification testQual = new Qualification("test");
 		basecaseWorker.addQualification(testQual);
 		basecaseWorker.addQualification(testQual);
 	}
 
+	@Test(expected = IllegalArgumentException.class)
+	public void workerAddQualificationTest2() {
+		Qualification testQual = null;
+		basecaseWorker.addQualification(testQual);
+	}
+
 	@Test
-	public void workerAddProjectTest() {
+	public void workerAddProjectTest0() {
 		Qualification testQual = new Qualification("test");
 		Set<Qualification> testQualSet = new HashSet<>();
 		testQualSet.add(testQual);
@@ -263,8 +295,14 @@ public class WorkerTest {
 		assert(basecaseWorker.getProjects().containsAll(testProjSet));
 	}
 
+	@Test(expected = IllegalArgumentException.class)
+	public void workerAddProjectTest1() {
+		Project testProj = null;
+		basecaseWorker.addProject(testProj);
+	}
+
 	@Test
-	public void workerRemoveProjectTest() {
+	public void workerRemoveProjectTest0() {
 		Qualification testQual = new Qualification("test");
 		Set<Qualification> testQualSet = new HashSet<>();
 		testQualSet.add(testQual);
@@ -280,6 +318,12 @@ public class WorkerTest {
 		basecaseWorker.removeProject(testProj);
 
 		assert(basecaseWorker.getProjects().isEmpty());
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void workerRemoveProjectTest1() {
+		Project testProj = null;
+		basecaseWorker.removeProject(testProj);
 	}
 
 	@Test
@@ -374,7 +418,7 @@ public class WorkerTest {
 		assert(!basecaseWorker.willOverload(testProj2));
 	}
 
-	@Test(expected = IllegalArgumentException.class)
+	@Test(expected = IllegalArgumentException.class) //Maybe FIXED ??
 	public void workerWillOverloadTest1() { //Incorrect issue: Maybe double adding testProj2?
 		Qualification testQual = new Qualification("test");
 		Set<Qualification> testQualSet = new HashSet<>();
@@ -411,6 +455,12 @@ public class WorkerTest {
 		basecaseWorker.addProject(testProj3);
 
 		assert(basecaseWorker.willOverload(testProj4));
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void workerWillOverloadTest3() { //FIXED
+		Project testProj0 = null;
+		basecaseWorker.willOverload(testProj0);
 	}
 
 	@Test
