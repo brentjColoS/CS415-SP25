@@ -15,9 +15,15 @@ public class Worker {
 	private Set<Project> projects;
 	private Set<Qualification> qualifications;
 
-	public Worker(String name, Set<Qualification> qualifications, double salary) { //FIXED: salary
-		if (name == null || name.isEmpty() || salary < 0 || qualifications.isEmpty()){
+	public Worker(String name, Set<Qualification> qualifications, double salary) { //FIXED: salary/qual size/qual null
+		if (name == null || name.isEmpty() || salary < 0 || 
+		qualifications == null || qualifications.isEmpty()){
 			throw new IllegalArgumentException("Invalid Worker Parameters.");
+		}
+		for(Qualification qualification : qualifications){
+			if (qualification == null){
+				throw new IllegalArgumentException("Invalid Worker Parameters.");
+			}
 		}
 		this.name = name;
 		this.qualifications = qualifications;
@@ -68,12 +74,12 @@ public class Worker {
 		}
 	}
 
-	public Set<Qualification> getQualifications() {
+	public Set<Qualification> getQualifications() { //issue?
 		return this.qualifications;
 	}
 
-	public void addQualification(Qualification qualification) {
-		if(qualifications.contains(qualification)){
+	public void addQualification(Qualification qualification) { //FIXED
+		if(qualification == null || qualifications.contains(qualification)){
 			throw new IllegalArgumentException("Duplicate Qualification.");
 		}
 		else{
@@ -85,12 +91,22 @@ public class Worker {
 		return this.projects;
 	}
 
-	public void addProject(Project project) {
+	public void addProject(Project project) { //FIXED
+		if(project == null){
+			throw new IllegalArgumentException("Given project is null.");
+		}
+		else{
 		projects.add(project);
+		}
 	}
 
-	public void removeProject(Project project) {
+	public void removeProject(Project project) { //FIXED
+		if(project == null){
+			throw new IllegalArgumentException("Given project is null.");
+		}
+		else{
 		projects.remove(project);
+		}
 	}
 
 	public int getWorkload() {
@@ -103,9 +119,9 @@ public class Worker {
 		return workload;
 	}
 
-	public boolean willOverload(Project project) {
-		if(projects.contains(project)){
-			throw new IllegalArgumentException("Duplicate Project.");
+	public boolean willOverload(Project project) { //FIXED
+		if(project == null || projects.contains(project)){
+			throw new IllegalArgumentException("Illegal willOverload Argument.");
 		}
 		int workload = this.getWorkload();
 		if(workload + project.getSize().getValue() > 12){
