@@ -15,8 +15,16 @@ public class Project {
 	private Set<Qualification> qualifications;
 
 	public Project(String name, Set<Qualification> qualifications, ProjectSize size) {
-		if (name == null || name == "" || qualifications == null || size == null){
-			throw new IllegalArgumentException("Invalid Project Name.");
+		if (name == null || name == "" || qualifications == null || name.trim().isEmpty()){ // Check name and quals
+			throw new IllegalArgumentException("Invalid Project Name, or Qualification set is null.");
+		}
+		if (qualifications.size() > 0) { // If qual set isn't empty
+			for (Qualification q : qualifications) { // If qualifications aren't null, check if it contains null
+				if (q == null) throw new IllegalArgumentException("A qualification is null.");
+			}
+		}
+		if (size == null || (size != ProjectSize.SMALL && size != ProjectSize.MEDIUM && size != ProjectSize.BIG)) { // Check ProjectSize
+			throw new IllegalArgumentException("Invalid Project Size.");
 		}
 		this.name = name;
 
@@ -99,8 +107,10 @@ public class Project {
 	}
 
 	public boolean isHelpful(Worker worker) {
+		if (worker == null) return false; // Check if the worker is null
 		for(Qualification q : this.getMissingQualifications()) {
-			if(worker.getQualifications().contains(q)) return true;
+			if (q == null) return false; // Check if the qualifications are null
+			if (worker.getQualifications().contains(q)) return true;
 		}
 		return false;
 	}
