@@ -73,6 +73,41 @@ public class ProjectTest {
 		Project projectConstructorProject = new Project(name, qualifications, null); //Construct test Project
 		assert(!basecaseProject.equals(projectConstructorProject));
 	}
+
+	@Test(expected = IllegalArgumentException.class) // Name is blank space, rest is valid
+	public void ProjectConstructorTest7() {
+		String name = "     ";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		Project projectConstructorProject = new Project(name, qualifications, size); //Construct test Project
+		assert(!basecaseProject.equals(projectConstructorProject));
+	}
+
+	@Test(expected = IllegalArgumentException.class) // Size is null, rest is valid
+	public void ProjectConstructorTest8() {
+		String name = "UNSC";
+		Set<Qualification> qualifications = new HashSet<>();
+		Project projectConstructorProject = new Project(name, qualifications, null); //Construct test Project
+		assert(!basecaseProject.equals(projectConstructorProject));
+	}
+
+	/*@Test(expected = IllegalArgumentException.class) // Size is invalid, rest is valid
+	public void ProjectConstructorTest9() {
+		String name = "";
+		Set<Qualification> qualifications = new HashSet<>();
+		Project projectConstructorProject = new Project(name, qualifications, ProjectSize.INVALID); //Construct test Project
+		assert(!basecaseProject.equals(projectConstructorProject));
+	}*/
+
+	@Test(expected = IllegalArgumentException.class) // Quals contain null, rest is valid
+	public void ProjectConstructorTest10() {
+		String name = "";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(null);
+		Project projectConstructorProject = new Project(name, qualifications, size); //Construct test Project
+		assert(!basecaseProject.equals(projectConstructorProject));
+	}
 	
 	//############################### .equals() Tests ###############################
 	@Test // Valid instance of project with a name compared to an identical name
@@ -660,6 +695,11 @@ public class ProjectTest {
 		double salary = 10000.0;
 		Worker worker1 = new Worker("Sacha", qualSet, salary);
 		assert(!basecaseProject.isHelpful(worker1)); // Should be false
+	}
+
+	@Test // Null Worker
+	public void isHelpfulTest6() {
+		assert(!basecaseProject.isHelpful(null)); // Should be false
 	}
 
 	//############################### toDTO() Tests ###############################
