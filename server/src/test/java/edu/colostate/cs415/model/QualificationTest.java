@@ -30,6 +30,12 @@ public class QualificationTest {
 		Qualification qual = new Qualification(description);
 	}
 
+	@Test(expected = IllegalArgumentException.class)
+	public void testConstructorWhiteSpace() {
+		String description = "         ";
+		Qualification qual = new Qualification(description);
+	}
+
 	@Test
 	public void testEqualsBothValid() {
 		String str1 = "test";
@@ -41,27 +47,24 @@ public class QualificationTest {
 		assertTrue(qual1.equals(qual2));
 	}
 
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void testEqualsValidToInvalid() {
 		String str1 = "test";
 		String str2 = "test";
 
 		Qualification qual = new Qualification(str1);
-		if (qual.equals(str2)) {
-		}
-		Assert.fail();
+		
+		assert(!qual.equals(str2));
 	}
 
-	@Test(expected = IllegalArgumentException.class)
+	@Test
 	public void testEqualsValidToNull() {
 		String str1 = "test";
 
 		Qualification qual1 = new Qualification(str1);
 		Qualification qual2 = null;
 
-		if (qual1.equals(qual2)) {
-		}
-		Assert.fail();
+		assert(!qual1.equals(qual2));
 	}
 
 	@Test
@@ -94,7 +97,7 @@ public class QualificationTest {
 	}
 
 	@Test
-	public void testAddWorker() {
+	public void testAddWorker0() {
 		String name = "Bob";
 		Set<Qualification> qualSet = new HashSet<>();
 		Qualification testQual = new Qualification("test");
@@ -105,6 +108,14 @@ public class QualificationTest {
 		Qualification qual = new Qualification(description);
 		qual.addWorker(testWorker);
 		assertTrue(qual.getWorkers().contains(testWorker));
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testAddWorker1() {
+		Worker testWorker = null;
+		String description = "test";
+		Qualification qual = new Qualification(description);
+		qual.addWorker(testWorker);
 	}
 
 	@Test
@@ -142,8 +153,15 @@ public class QualificationTest {
 		assertTrue(!(qual.getWorkers().contains(worker)));
 	}
 
-	@Test
+	@Test(expected = IllegalArgumentException.class)
 	public void testRemoveWorker2() {
+		Qualification qual = new Qualification("test");
+		Worker worker = null;
+		qual.removeWorker(worker);
+	}
+
+	@Test
+	public void testRemoveWorker3() {
 		Set<Qualification> quals = new HashSet<>();
 		Qualification qual = new Qualification("test");
 		quals.add(qual);

@@ -12,7 +12,7 @@ public class Qualification {
 	private Set<Worker> workers;
 
 	public Qualification(String description) {
-		if (description == null || description == ""){
+		if (description == null || description.trim().isEmpty()){
 			throw new IllegalArgumentException("Invalid Qualification Parameters.");
 		}
 		this.description = description;
@@ -22,10 +22,10 @@ public class Qualification {
 	@Override
 	public boolean equals(Object other) {
 		if (other == null || other.getClass() != Qualification.class) {
-			throw new IllegalArgumentException("Invalid Object Not Comparable");
+			return false;
 		}
 		Qualification otherObj = (Qualification) other;
-		if (!(this.description.equals(otherObj.description))) {
+		if (!(this.description.equals(otherObj.toString()))) {
 			return false;
 		}
 		return true;
@@ -46,10 +46,16 @@ public class Qualification {
 	}
 
 	public void addWorker(Worker worker) {
+		if(worker == null){
+			throw new IllegalArgumentException("Worker is null.");
+		}
 		this.workers.add(worker);
 	}
 
 	public void removeWorker(Worker worker) {
+		if(worker == null){
+			throw new IllegalArgumentException("Worker is null.");
+		}
 		this.workers.remove(worker);
 	}
 
