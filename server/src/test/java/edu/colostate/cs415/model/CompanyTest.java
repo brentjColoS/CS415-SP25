@@ -141,7 +141,8 @@ public class CompanyTest {
 		String name = "Bob";
 		Set<Qualification> qualSet = null;
 		double salary = 10000.0;
-		assert(basecaseCompany.createWorker(name, qualSet, salary) == null);
+		basecaseCompany.createWorker(name, qualSet, salary); // should throw
+		assert(false); // shouldn't reach this
 	}
 
 	@Test(expected = IllegalArgumentException.class)
@@ -151,7 +152,8 @@ public class CompanyTest {
 		Qualification testQual = new Qualification("test");
 		qualSet.add(testQual);
 		double salary = 0.0;
-		assert(basecaseCompany.createWorker(name, qualSet, salary) == null);
+		basecaseCompany.createWorker(name, qualSet, salary); // should throw
+		assert(false); // shouldn't reach this
 	}
 
 	@Test(expected = IllegalArgumentException.class)
@@ -161,7 +163,8 @@ public class CompanyTest {
 		Qualification testQual = new Qualification("test");
 		qualSet.add(testQual);
 		double salary = 10000.0;
-		assert(basecaseCompany.createWorker(name, qualSet, salary) == null);
+		basecaseCompany.createWorker(name, qualSet, salary); // should throw
+		assert(false); // shouldn't reach this
 	}
 
 	@Test(expected = IllegalArgumentException.class)
@@ -171,7 +174,8 @@ public class CompanyTest {
 		Qualification testQual = new Qualification("test");
 		qualSet.add(testQual);
 		double salary = 10000.0;
-		assert(basecaseCompany.createWorker(name, qualSet, salary) == null);
+		basecaseCompany.createWorker(name, qualSet, salary); // should throw
+		assert(false); // shouldn't reach this
 	}
 
 	@Test
