@@ -91,16 +91,8 @@ public class ProjectTest {
 		assert(!basecaseProject.equals(projectConstructorProject));
 	}
 
-	/*@Test(expected = IllegalArgumentException.class) // Size is invalid, rest is valid
-	public void ProjectConstructorTest9() {
-		String name = "";
-		Set<Qualification> qualifications = new HashSet<>();
-		Project projectConstructorProject = new Project(name, qualifications, ProjectSize.INVALID); //Construct test Project
-		assert(!basecaseProject.equals(projectConstructorProject));
-	}*/
-
 	@Test(expected = IllegalArgumentException.class) // Quals contain null, rest is valid
-	public void ProjectConstructorTest10() {
+	public void ProjectConstructorTest9() {
 		String name = "";
 		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
 		Set<Qualification> qualifications = new HashSet<>();

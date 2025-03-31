@@ -99,18 +99,18 @@ public class Company {
 	}
 
 	public Worker createWorker(String name, Set<Qualification> qualifications, double salary) {
-		Worker worker = null;
-		if(name == null || qualifications == null || salary == 0.0 || qualifications.size() < 1){
-			return worker;
-		}else if(getQualifications().containsAll(qualifications)){
-			worker = new Worker(name, qualifications, salary);
+		if(name == null || qualifications == null || salary == 0.0 || qualifications.size() < 1) {
+			throw new IllegalArgumentException("Invalid Worker Parameters.");
+		}
+		if(getQualifications().containsAll(qualifications)) {
+			Worker worker = new Worker(name, qualifications, salary);
 			employees.add(worker);
 			available.add(worker);
 			for(Qualification qual : qualifications){
 				qual.addWorker(worker);
 			}
-		}
-		return worker;
+			return worker;
+		} else throw new IllegalArgumentException("Worker quals are not a subset of company quals.");
 	}
 
 	public Qualification createQualification(String description) {
@@ -167,26 +167,30 @@ public class Company {
 			throw new IllegalArgumentException("Worker or project cannot be null");
 		}
 
-		if (project.getStatus() == ProjectStatus.ACTIVE || project.getStatus() == ProjectStatus.FINISHED) {
-			throw new IllegalStateException("This project is ACTIVE or FINISHED");
+		if (!projects.contains(project) || !employees.contains(worker)) { // Fixed: Added check that project/worker are in company
+			throw new IllegalArgumentException("Project and Worker must be in company list of projects/workers");
 		}
+		if (project.getStatus() == ProjectStatus.ACTIVE || project.getStatus() == ProjectStatus.FINISHED) {
+			throw new IllegalStateException("This project must not be ACTIVE or FINISHED");
+		}
+
 		if (worker.getProjects().contains(project)) {
 			throw new IllegalArgumentException("Worker is already assigned to this project");
 		}
-		if (!worker.isAvailable()) {
-			throw new IllegalArgumentException("Worker is not available for assignment.");
+		if (!worker.isAvailable() || !available.contains(worker)) { // Fixed: Added a check to make sure the worker is in the company's...
+			throw new IllegalArgumentException("Worker is not available for assignment."); // ...pool of available workers
 		}
 		if (!project.isHelpful(worker)) {
 			throw new IllegalArgumentException("Worker does not have the qualifications");
 		}
-		if (worker.willOverload(project)) {
-			throw new IllegalArgumentException("Worker is overload");
+		if (worker.willOverload(project) || worker.getWorkload() >= 12) { // Fixed: Added check to see if worker is already overloaded
+			throw new IllegalArgumentException("Worker will overload or is already overloaded");
 		}
 		
     	project.addWorker(worker);
 		worker.addProject(project);
-		if (this.available.contains(worker)) {
-			this.available.remove(worker);
+		if (this.available.contains(worker) && worker.getWorkload() == 12) { // Fixed = worker is only removed from...
+			this.available.remove(worker); // ...pool of available workers if they are at their workload limit
 		}
 		if (!this.assigned.contains(worker)) {
 			this.assigned.add(worker);
