@@ -3,7 +3,6 @@ package edu.colostate.cs415.model;
 import java.util.Set;
 import java.util.HashSet;
 
-//import edu.colostate.cs415.model.ProjectStatus;
 import edu.colostate.cs415.dto.ProjectDTO;
 
 public class Project {
@@ -75,10 +74,16 @@ public class Project {
 	}
 
 	public void addWorker(Worker worker) {
+		if(this == null || worker == null) { // Making this function more robust even tho I think I technically don't need to
+			throw new IllegalArgumentException("Added Worker or project is null.");
+		}
 		this.workers.add(worker); // It is up to the caller to determine whether this worker can be added to the project
 	}
 
 	public void removeWorker(Worker worker) {
+		if(this == null || worker == null) { // Making this function more robust even tho I think I technically don't need to
+			throw new IllegalArgumentException("Removed Worker or project is null.");
+		}
 		this.workers.remove(worker); // It is up to the caller to determine whether this worker can be removed from the project
 	}
 
@@ -95,6 +100,9 @@ public class Project {
 	}
 
 	public void addQualification(Qualification qualification) {
+		if(this == null || qualification == null) { // Making this function more robust even tho I think I technically don't need to
+			throw new IllegalArgumentException("Added Qualification or project is null.");
+		}
 		this.qualifications.add(qualification); // It's the caller's responsibility to ensure that this qual is from the company's set of quals
 	}
 

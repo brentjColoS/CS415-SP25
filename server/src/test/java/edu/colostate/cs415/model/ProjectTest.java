@@ -344,6 +344,12 @@ public class ProjectTest {
 		assert(basecaseProject.getWorkers().size()==1);
 	} // Adds 1 worker then...
 
+	@Test(expected = IllegalArgumentException.class) // Added robustness to the tests tho I don't think it should be necessary
+	public void addWorkerTest2() { // Adding null worker to valid project
+		basecaseProject.addWorker(null); // Should throw
+		assert(basecaseProject.getWorkers().size()==1); // won't reach
+	}
+
 	//############################### removeWorker() Tests ###############################
 	@Test // It is up to the caller to determine whether this worker can be removed from the project
 	public void removeWorkerTest() {
@@ -357,6 +363,12 @@ public class ProjectTest {
 		basecaseProject.removeWorker(worker1);
 		assert(basecaseProject.getWorkers().size()==0);
 	} // ...removes the only worker.
+
+	@Test(expected = IllegalArgumentException.class) // Added robustness to the tests tho I don't think it should be necessary
+	public void removeWorkerTest2() { // Removing a null worker from a valid project
+		basecaseProject.removeWorker(null); // should throw
+		assert(basecaseProject.getWorkers().size()==0); // shouldn't reach
+	}
 
 	//############################### getWorkers() Tests ###############################
 	@Test // 5 workers, all unique
@@ -507,6 +519,12 @@ public class ProjectTest {
 		Qualification testR = new Qualification("Respectful");
 		Set<Qualification> testQuals = basecaseProject.getRequiredQualifications();
 		assert(testQuals.size() == 3 && testQuals.contains(testC) && testQuals.contains(testH) && testQuals.contains(testR));
+	}
+
+	@Test(expected = IllegalArgumentException.class) // Added robustness to the tests tho I don't think it should be necessary
+	public void addQualificationTest4() { // Adding null qualification
+		basecaseProject.addQualification(null); // should throw
+		assert(false); // shouldn't reach
 	}
 	
 	//############################### getMissingQualifications() Tests ###############################
