@@ -99,18 +99,18 @@ public class Company {
 	}
 
 	public Worker createWorker(String name, Set<Qualification> qualifications, double salary) {
-		Worker worker = null;
-		if(name == null || qualifications == null || salary == 0.0 || qualifications.size() < 1){
-			return worker;
-		}else if(getQualifications().containsAll(qualifications)){
-			worker = new Worker(name, qualifications, salary);
+		if(name == null || qualifications == null || salary == 0.0 || qualifications.size() < 1) {
+			throw new IllegalArgumentException("Invalid Worker Parameters.");
+		}
+		if(getQualifications().containsAll(qualifications)) {
+			Worker worker = new Worker(name, qualifications, salary);
 			employees.add(worker);
 			available.add(worker);
 			for(Qualification qual : qualifications){
 				qual.addWorker(worker);
 			}
-		}
-		return worker;
+			return worker;
+		} else throw new IllegalArgumentException("Worker quals are not a subset of company quals.");
 	}
 
 	public Qualification createQualification(String description) {
