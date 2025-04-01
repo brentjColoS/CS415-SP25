@@ -144,6 +144,15 @@ public class Company {
 		} else if (project.getStatus() == ProjectStatus.FINISHED ||
 							 project.getStatus() == ProjectStatus.ACTIVE) {
 		} else {
+			if (project.getRequiredQualifications().size() < 1) {
+				throw new IllegalArgumentException("No project qualifications.");
+			}
+			if (project.getMissingQualifications().size() > 0) {
+				throw new IllegalArgumentException("Project has missing qualifications.");
+			}
+			if (project.getWorkers().size() < 1) {
+				throw new IllegalArgumentException("No assigned workers");
+			}
 			project.setStatus(ProjectStatus.ACTIVE);
 		}
 	}

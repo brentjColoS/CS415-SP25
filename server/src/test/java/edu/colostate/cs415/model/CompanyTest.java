@@ -270,7 +270,9 @@ public class CompanyTest {
 		Qualification qual = company.createQualification("test");
 		Set<Qualification> quals = new HashSet<>();
 		quals.add(qual);
-		company.createProject("test", quals, ProjectSize.MEDIUM);
+		Project project1 = company.createProject("test", quals, ProjectSize.MEDIUM);
+		Worker worker = company.createWorker("test", quals, 1000);
+		company.assign(worker, project1);
 		for ( Project project : company.getProjects()) {
 			project.setStatus(ProjectStatus.PLANNED);
 			company.start(project);
@@ -313,6 +315,28 @@ public class CompanyTest {
 			project.setStatus(ProjectStatus.ACTIVE);
 			company.start(project);
 			Assert.assertEquals(project.getStatus(), ProjectStatus.ACTIVE);
+		}
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testStart5() {
+		Company company = new Company("test");
+		Set<Qualification> quals = new HashSet<>();
+		company.createProject("test", quals, ProjectSize.MEDIUM);
+		for ( Project project : company.getProjects()) {
+			company.start(project);
+		}
+	}
+
+	@Test(expected = IllegalArgumentException.class)
+	public void testStart6() {
+		Company company = new Company("test");
+		Qualification qual = company.createQualification("test");
+		Set<Qualification> quals = new HashSet<>();
+		Project project1 = company.createProject("test", quals, ProjectSize.MEDIUM);
+		Worker worker = company.createWorker("test", quals, 1000);
+		for ( Project project : company.getProjects()) {
+			company.start(project);
 		}
 	}
 
