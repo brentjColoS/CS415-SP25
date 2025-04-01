@@ -351,6 +351,18 @@ public class ProjectTest {
 		assert(ProjectStatus.ACTIVE == basecaseProject.getStatus());
 	}
 
+	@Test(expected = IllegalArgumentException.class) // Setting Status to null
+	public void setStatusTest7() {
+		String pName = "UNSC";
+		ProjectSize size = ProjectSize.BIG; //BIG
+		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(new Qualification("Chiseled"));
+		qualifications.add(new Qualification("Handsome")); //Random Quals
+		Project setStatusTestProject = new Project(pName, qualifications, size);
+		setStatusTestProject.setStatus(null); // should throw
+		assert(null == setStatusTestProject.getStatus()); // won't reach
+	}
+
 	//############################### addWorker() Tests ###############################
 	@Test // It is up to the caller to determine whether this worker can be added to the project
 	public void addWorkerTest() {

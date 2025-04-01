@@ -72,6 +72,7 @@ public class Project {
 	}
 
 	public void setStatus(ProjectStatus status) {
+		if(status == null) throw new IllegalArgumentException("ProjectStatus cannot be null.");
 		this.status = status;
 	}
 
