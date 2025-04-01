@@ -21,6 +21,8 @@ public class Project {
 			for (Qualification q : qualifications) { // If qualifications aren't null, check if it contains null
 				if (q == null) throw new IllegalArgumentException("A qualification is null.");
 			}
+		}else{
+			throw new IllegalArgumentException("Qualifications is empty.");
 		}
 		if (size == null || (size != ProjectSize.SMALL && size != ProjectSize.MEDIUM && size != ProjectSize.BIG)) { // Check ProjectSize
 			throw new IllegalArgumentException("Invalid Project Size.");
