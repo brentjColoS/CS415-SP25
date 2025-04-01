@@ -125,7 +125,7 @@ public class Company {
 	}
 
 	public Project createProject(String name, Set<Qualification> qualifications, ProjectSize size) {
-		if (name == null || qualifications == null || size == null || name.equals("")) {
+		if (name == null || qualifications == null || size == null || qualifications.size() == 0 || name.equals("")) {
 			throw new IllegalArgumentException("Invalid argument for project");
 		}
 		for ( Qualification qual : qualifications ) {
