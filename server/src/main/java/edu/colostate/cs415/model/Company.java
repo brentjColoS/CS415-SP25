@@ -156,14 +156,15 @@ public class Company {
 			project.setStatus(ProjectStatus.ACTIVE);
 		}
 	}
-
+ 
 	public void finish(Project project) {
 		if (!this.projects.contains(project)) {
 			throw new IllegalArgumentException("Project not found");
 		} else if (project.getStatus() == ProjectStatus.FINISHED ||
-							 project.getStatus() == ProjectStatus.SUSPENDED) {
+				   project.getStatus() == ProjectStatus.SUSPENDED) {
 		} else {
-			for ( Worker worker : project.getWorkers()) {
+			project.setStatus(ProjectStatus.SUSPENDED); // Allow unassignment
+			for (Worker worker : project.getWorkers()) {
 				this.unassign(worker, project);
 			}
 			project.setStatus(ProjectStatus.FINISHED);
@@ -207,20 +208,37 @@ public class Company {
 	}	
 
 	public void unassign(Worker worker, Project project) {
-		if(!project.getWorkers().contains(worker)){
+		if (!this.employees.contains(worker)) {
+			throw new IllegalArgumentException("Worker does not belong to this company");
+		}
+		if (!this.projects.contains(project)) {
+			throw new IllegalArgumentException("Project does not belong to this company");
+		}
+	
+		if (project.getStatus() == ProjectStatus.ACTIVE || project.getStatus() == ProjectStatus.FINISHED) {
+			throw new IllegalStateException("Cannot unassign from an ACTIVE or FINISHED project");
+		}
+	
+		if (!project.getWorkers().contains(worker)) {
 			throw new IllegalArgumentException("Worker is not in this project yet");
 		}
-
+	
 		project.removeWorker(worker);
 		worker.removeProject(project);
-		
+	
 		Set<Qualification> missingQualifications = project.getMissingQualifications();
-    	if (!missingQualifications.isEmpty()) {
-        project.setStatus(ProjectStatus.SUSPENDED);
-    	}
+		if (!missingQualifications.isEmpty()) {
+			project.setStatus(ProjectStatus.SUSPENDED);
+		}
+	
+		if (worker.isAvailable()) {
+			this.available.add(worker);
+		} else {
+			this.available.remove(worker);
+		}
+	
 		if (worker.getProjects().isEmpty()) {
-			available.add(worker);
-			this.assigned.remove(worker);  
+			this.assigned.remove(worker);
 		}
 	}
 

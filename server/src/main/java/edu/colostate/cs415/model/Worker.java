@@ -130,14 +130,8 @@ public class Worker {
 			return false;
 		}
 	}
-
 	public boolean isAvailable() {
-		int workload = this.getWorkload();
-		if(workload < MAX_WORKLOAD){
-			return true;
-		}else{
-			return false;
-		}
+		return this.getWorkload() < MAX_WORKLOAD; //simplified the logic
 	}
 
 	public WorkerDTO toDTO() {
