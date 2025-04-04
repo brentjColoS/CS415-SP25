@@ -340,7 +340,7 @@ public class CompanyTest {
 		}
 	}
 
-	@Test
+		@Test
 	public void testFinish1() {
 		Company company = new Company("test");
 		Qualification qual = company.createQualification("test");
@@ -350,8 +350,8 @@ public class CompanyTest {
 		Worker worker = company.createWorker("Tom", quals, 1000); // Add worker to company
 		Set<Worker> empty_workers = new HashSet<>();
 		for (Project project : company.getProjects()) {
-			project.setStatus(ProjectStatus.ACTIVE);
-			company.assign(worker, project); // Use assign() to properly add worker to project
+			company.assign(worker, project); // Assign worker while project is PLANNED
+			project.setStatus(ProjectStatus.ACTIVE); // Set to ACTIVE after assignment
 			company.finish(project);
 			Assert.assertEquals(project.getStatus(), ProjectStatus.FINISHED);
 			Assert.assertEquals(project.getWorkers(), empty_workers);
