@@ -470,21 +470,20 @@ public class CompanyTest {
 	}
 
 	@Test
-    public void testUnassign1() {
-        Company company = new Company("dimdum");
-        company.createQualification("cutpaper");
-        Worker jack2 = company.createWorker("Jacky Love", company.getQualifications(), 10);
-        Set<Qualification> qualifications = company.getQualifications();
-        Project project = company.createProject("Project 1", qualifications, ProjectSize.MEDIUM);
-        company.assign(jack2, project);
-        Assert.assertTrue(company.getAssignedWorkers().contains(jack2));
-		project.setStatus(ProjectStatus.ACTIVE);
+	public void testUnassign1() {
+		Company company = new Company("dimdum");
+		company.createQualification("cutpaper");
+		Worker jack2 = company.createWorker("Jacky Love", company.getQualifications(), 10);
+		Set<Qualification> qualifications = company.getQualifications();
+		Project project = company.createProject("Project 1", qualifications, ProjectSize.MEDIUM);
+		company.assign(jack2, project);
+		Assert.assertTrue(company.getAssignedWorkers().contains(jack2));
+		// For 142 Logic- Removed: project.setStatus(ProjectStatus.ACTIVE);
 		Assert.assertTrue(company.getAssignedWorkers().contains(jack2));
 		company.unassign(jack2, project);
 		Assert.assertFalse(company.getAssignedWorkers().contains(jack2));
 		Assert.assertTrue(company.getAvailableWorkers().contains(jack2));
 	}
-
 		@Test(expected = IllegalArgumentException.class)
 	public void testUnassign2() {
 		Company company = new Company("test");
@@ -499,21 +498,21 @@ public class CompanyTest {
 	}
 		
 	@Test
-	public void testgetunassign1(){
+	public void testgetunassign1() {
 		Company company = new Company("dimdum");
-        company.createQualification("cutpaper");
-        Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
-        Set<Qualification> qualifications = company.getQualifications();
-        Project project = company.createProject("Project 1", qualifications, ProjectSize.MEDIUM);
-        project.setStatus(ProjectStatus.PLANNED);
-        company.assign(jacky, project);
-		project.setStatus(ProjectStatus.ACTIVE);
+		company.createQualification("cutpaper");
+		Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
+		Set<Qualification> qualifications = company.getQualifications();
+		Project project = company.createProject("Project 1", qualifications, ProjectSize.MEDIUM);
+		project.setStatus(ProjectStatus.PLANNED);
+		company.assign(jacky, project);
+		// Removed: project.setStatus(ProjectStatus.ACTIVE);
 		Set<Worker> sample = new HashSet<>();
 		sample.add(jacky);
 		company.unassign(jacky, project);
 		Assert.assertEquals(sample, company.getUnassignedWorkers());
-
 	}
+
 	@Test
 	public void testgetunassignnullvalue(){
 		Company company = new Company("dimdum");
@@ -534,27 +533,30 @@ public class CompanyTest {
 		int nameHash = testName.hashCode();
 		assert(basecaseCompany.hashCode() == nameHash);
 	}
-
 	@Test
-    public void testUnassignAll() {
-        Company company = new Company("dimdum");
-        company.createQualification("cutpaper");
-        Worker jack2 = company.createWorker("Jacky Love", company.getQualifications(), 10);
-        Set<Qualification> qualifications = company.getQualifications();
-        Project project0 = company.createProject("Project 1", qualifications, ProjectSize.MEDIUM);
+	public void testUnassignAll() {
+		Company company = new Company("TechCorp");
+		company.createQualification("SoftwareDev");
+		Worker jack2 = company.createWorker("Jacky Love", company.getQualifications(), 10);
+		Set<Qualification> qualifications = company.getQualifications();
+		Project project0 = company.createProject("Project 1", qualifications, ProjectSize.MEDIUM);
 		Project project1 = company.createProject("Project 2", qualifications, ProjectSize.MEDIUM);
-        project0.setStatus(ProjectStatus.PLANNED);
+		project0.setStatus(ProjectStatus.PLANNED);
 		project1.setStatus(ProjectStatus.PLANNED);
-        company.assign(jack2, project0);
+		company.assign(jack2, project0);
+		Assert.assertTrue(company.getAvailableWorkers().contains(jack2)); // Workload 2
+		Assert.assertEquals(2, jack2.getWorkload()); 
 		company.assign(jack2, project1);
-        Assert.assertTrue(company.getAssignedWorkers().contains(jack2));
-		project0.setStatus(ProjectStatus.ACTIVE);
-		project1.setStatus(ProjectStatus.ACTIVE);
+		Assert.assertTrue(company.getAvailableWorkers().contains(jack2)); // Workload 4
+		Assert.assertEquals(4, jack2.getWorkload()); 
 		Assert.assertTrue(company.getAssignedWorkers().contains(jack2));
+		Assert.assertTrue(company.getAssignedWorkers().contains(jack2));
+		Assert.assertEquals(2, jack2.getProjects().size()); 
 		company.unassignAll(jack2);
 		Assert.assertFalse(company.getAssignedWorkers().contains(jack2));
+		Assert.assertEquals(0, jack2.getProjects().size()); 
+		Assert.assertEquals(0, jack2.getWorkload()); 
 		Assert.assertTrue(company.getAvailableWorkers().contains(jack2));
-		
 	}
 
 
@@ -564,9 +566,9 @@ public class CompanyTest {
 		company.createQualification("cutpaper");
 		Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
 		Set<Qualification> qualifications = company.getQualifications();
-		Project project = company.createProject("Project 1", qualifications, ProjectSize.MEDIUM); // Add project to company
+		Project project = company.createProject("Project 1", qualifications, ProjectSize.MEDIUM);
 		project.setStatus(ProjectStatus.PLANNED);
-		project.setStatus(ProjectStatus.ACTIVE);
+		// Removed: project.setStatus(ProjectStatus.ACTIVE);
 		try {
 			company.unassign(jacky, project);
 			fail("Expected IllegalArgumentException was not thrown");
@@ -578,23 +580,21 @@ public class CompanyTest {
 
 
 
-   @Test
-   public void testunassignmissingqual(){
-       Company company = new Company("dimdum");
-       company.createQualification("cutpaper");
-       Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
-       Worker jacky2 = company.createWorker("Jacky smurf", company.getQualifications(), 10);
-       Set<Qualification> qualifications = company.getQualifications();
-       Project project = company.createProject("Project 1", qualifications, ProjectSize.MEDIUM);
-       project.setStatus(ProjectStatus.PLANNED);
-       company.assign(jacky2, project);
-       project.setStatus(ProjectStatus.ACTIVE);
-      
-       assertEquals(ProjectStatus.ACTIVE, project.getStatus());
-       company.unassign(jacky2, project);
-       assertEquals(ProjectStatus.SUSPENDED, project.getStatus());
-      
-   }
+	@Test
+	public void testunassignmissingqual() {
+		Company company = new Company("dimdum");
+		company.createQualification("cutpaper");
+		// Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
+		Worker jacky2 = company.createWorker("Jacky smurf", company.getQualifications(), 10);
+		Set<Qualification> qualifications = company.getQualifications();
+		Project project = company.createProject("Project 1", qualifications, ProjectSize.MEDIUM);
+		project.setStatus(ProjectStatus.PLANNED);
+		company.assign(jacky2, project);
+		// Removed: project.setStatus(ProjectStatus.ACTIVE);
+		assertEquals(ProjectStatus.PLANNED, project.getStatus());
+		company.unassign(jacky2, project);
+		assertEquals(ProjectStatus.SUSPENDED, project.getStatus());
+	}
 
    	// ******************************** BEGIN ASSIGN TESTS *************************************************************
 
@@ -709,7 +709,40 @@ public class CompanyTest {
 		assert(false); // should never reach
 	}
 
-  
+
+	// For PR 142 Gabi added: Test that unassigns a worker from a project while the worker still has other projects might now add the worker to available prematurely (e.g., if workload drops below 12).
+	@Test
+	public void testUnassignWithRemainingProjects() {
+		Company company = new Company("TechCorp");
+		company.createQualification("SoftwareDev");
+		Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
+		Set<Qualification> qualifications = company.getQualifications();
+		Project project1 = company.createProject("Project 1", qualifications, ProjectSize.MEDIUM);
+		Project project2 = company.createProject("Project 2", qualifications, ProjectSize.MEDIUM);
+		project1.setStatus(ProjectStatus.PLANNED);
+		project2.setStatus(ProjectStatus.PLANNED);
+		company.assign(jacky, project1);
+		company.assign(jacky, project2);
+		Assert.assertTrue(company.getAvailableWorkers().contains(jacky)); // Workload 4
+		company.unassign(jacky, project1);
+		Assert.assertTrue(company.getAvailableWorkers().contains(jacky)); // Workload 2, should be available
+		Assert.assertTrue(company.getAssignedWorkers().contains(jacky)); // Still assigned to project2
+	}
+
+	@Test(expected = IllegalStateException.class)
+	public void testUnassignActiveProject() {
+		Company company = new Company("dimdum");
+		company.createQualification("cutpaper");
+		Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
+		Set<Qualification> qualifications = company.getQualifications();
+		Project project = company.createProject("Project 1", qualifications, ProjectSize.MEDIUM);
+		project.setStatus(ProjectStatus.PLANNED);
+		company.assign(jacky, project);
+		project.setStatus(ProjectStatus.ACTIVE);
+		company.unassign(jacky, project);
+	}
+
+
 }
 
    
