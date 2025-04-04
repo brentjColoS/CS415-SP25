@@ -207,20 +207,31 @@ public class Company {
 	}	
 
 	public void unassign(Worker worker, Project project) {
-		if(!project.getWorkers().contains(worker)){
+		if (!this.employees.contains(worker)) {
+			throw new IllegalArgumentException("Worker does not belong to this company");
+		}
+		if (!this.projects.contains(project)) {
+			throw new IllegalArgumentException("Project does not belong to this company");
+		}
+	
+		if (!project.getWorkers().contains(worker)) {
 			throw new IllegalArgumentException("Worker is not in this project yet");
 		}
-
+	
 		project.removeWorker(worker);
 		worker.removeProject(project);
-		
+	
 		Set<Qualification> missingQualifications = project.getMissingQualifications();
-    	if (!missingQualifications.isEmpty()) {
-        project.setStatus(ProjectStatus.SUSPENDED);
-    	}
+		if (!missingQualifications.isEmpty()) {
+			project.setStatus(ProjectStatus.SUSPENDED);
+		}
+	
+		// Update availability: a worker is available only if they have no projects
 		if (worker.getProjects().isEmpty()) {
-			available.add(worker);
-			this.assigned.remove(worker);  
+			this.available.add(worker);
+			this.assigned.remove(worker);
+		} else {
+			this.available.remove(worker); // Ensure worker isn't available if still assigned
 		}
 	}
 
