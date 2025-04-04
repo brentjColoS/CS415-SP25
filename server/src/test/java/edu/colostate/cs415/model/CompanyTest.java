@@ -347,16 +347,17 @@ public class CompanyTest {
 		Set<Qualification> quals = new HashSet<>();
 		quals.add(qual);
 		company.createProject("test", quals, ProjectSize.MEDIUM);
-		Worker worker = new Worker("Tom", quals, 1000);
+		Worker worker = company.createWorker("Tom", quals, 1000); // Add worker to company
 		Set<Worker> empty_workers = new HashSet<>();
-		for ( Project project : company.getProjects()) {
+		for (Project project : company.getProjects()) {
 			project.setStatus(ProjectStatus.ACTIVE);
-			project.addWorker(worker);
+			company.assign(worker, project); // Use assign() to properly add worker to project
 			company.finish(project);
 			Assert.assertEquals(project.getStatus(), ProjectStatus.FINISHED);
 			Assert.assertEquals(project.getWorkers(), empty_workers);
 		}
 	}
+		
 
 	@Test
 	public void testFinish2() {
@@ -484,7 +485,7 @@ public class CompanyTest {
 		Assert.assertTrue(company.getAvailableWorkers().contains(jack2));
 	}
 
-	@Test(expected = IllegalArgumentException.class)
+		@Test(expected = IllegalArgumentException.class)
 	public void testUnassign2() {
 		Company company = new Company("test");
 		Qualification qual = new Qualification("test");
@@ -492,11 +493,11 @@ public class CompanyTest {
 		Worker worker = new Worker("Tom", quals, 1000);
 		quals.add(qual);
 		company.createProject("test", quals, ProjectSize.MEDIUM);
-		for ( Project project : company.getProjects() ) {
-			company.unassign(worker, project);
+		for (Project project : company.getProjects()) {
+			company.unassign(worker, project); // Should throw "Worker does not belong to this company"
 		}
 	}
-	
+		
 	@Test
 	public void testgetunassign1(){
 		Company company = new Company("dimdum");
@@ -558,22 +559,21 @@ public class CompanyTest {
 
 
 	@Test
-   public void testunassignworkerisnotthere(){
-       Company company = new Company("dimdum");
-       company.createQualification("cutpaper");
-       Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
-       Set<Qualification> qualifications = company.getQualifications();
-       Project project = new Project("Project 1", qualifications, ProjectSize.MEDIUM);
-       project.setStatus(ProjectStatus.PLANNED);
-       project.setStatus(ProjectStatus.ACTIVE);
-       try{
-           company.unassign(jacky, project);
-           fail("Expected IllegalArgumentException was not thrown");
-       }
-       catch (IllegalArgumentException e){
-       assertEquals("Worker is not in this project yet", e.getMessage());
-       }
-   }
+	public void testunassignworkerisnotthere() {
+		Company company = new Company("dimdum");
+		company.createQualification("cutpaper");
+		Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
+		Set<Qualification> qualifications = company.getQualifications();
+		Project project = company.createProject("Project 1", qualifications, ProjectSize.MEDIUM); // Add project to company
+		project.setStatus(ProjectStatus.PLANNED);
+		project.setStatus(ProjectStatus.ACTIVE);
+		try {
+			company.unassign(jacky, project);
+			fail("Expected IllegalArgumentException was not thrown");
+		} catch (IllegalArgumentException e) {
+			assertEquals("Worker is not in this project yet", e.getMessage());
+		}
+	}
 
 
 
