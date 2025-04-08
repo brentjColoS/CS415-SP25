@@ -17,10 +17,17 @@ import com.google.gson.Gson;
 
 import edu.colostate.cs415.db.DBConnector;
 import edu.colostate.cs415.dto.QualificationDTO;
+import edu.colostate.cs415.dto.WorkerDTO;
 import edu.colostate.cs415.model.Company;
+import edu.colostate.cs415.model.Qualification;
+import edu.colostate.cs415.model.Worker;
 import spark.Request;
 import spark.Response;
 import spark.Spark;
+
+import java.util.Set;
+import java.util.HashSet;
+import java.util.Iterator;
 
 public class RestController {
 
@@ -65,6 +72,13 @@ public class RestController {
 						gson::toJson);
 				post("/:description", (req, res) -> createQualification(req));
 			});
+
+			path("/workers", () -> {
+				get("", (req, res) -> getWorkers(), gson::toJson);
+				get("/:name", (req, res) -> getWorker(req.params("name")),
+						gson::toJson);
+				post("/:name", (req, res) -> createWorker(req));
+			});
 		});
 	}
 
@@ -76,22 +90,61 @@ public class RestController {
 		return "Hello World!";
 	}
 
-	private QualificationDTO[] getQualifications() {
+	private QualificationDTO[] getQualifications() { //INCOMPLETE
 		// TODO: write actual implementation
 		return new QualificationDTO[] { new QualificationDTO("JavaScript", new String[] { "John Walker" }) };
 	}
 
-	private QualificationDTO getQualification(String description) {
+	private QualificationDTO getQualification(String description) { //INCOMPLETE
 		// TODO: write actual implementation
 		return new QualificationDTO("JavaScript", new String[] { "John Walker" });
 	}
 
-	private String createQualification(Request request) {
+	private String createQualification(Request request) { //COMPLETE ?
 		QualificationDTO assignmentDTO = gson.fromJson(request.body(), QualificationDTO.class);
 		if (request.params("description").equals(assignmentDTO.getDescription())) {
 			company.createQualification(assignmentDTO.getDescription());
 		} else
 			throw new RuntimeException("Qualification descriptions do not match.");
+		return OK;
+	}
+
+	private WorkerDTO[] getWorkers() { // COMPLETE
+		Set<Worker> workers = company.getEmployedWorkers();
+		WorkerDTO[] assignmentDTOs = new WorkerDTO[workers.size()];
+		Iterator<Worker> iterator = workers.iterator();
+		for (int i = 0; i < workers.size(); i++){
+			assignmentDTOs[i] = iterator.next().toDTO();
+		}
+		return assignmentDTOs;
+	}
+
+	private WorkerDTO getWorker(String name) { //COMPLETE
+		WorkerDTO assignmentDTO = new WorkerDTO();
+		Set<Worker> workers = company.getEmployedWorkers();
+		for(Worker worker : workers){
+			if(worker.getName() == name){
+				assignmentDTO = worker.toDTO();
+			}
+		}
+		return assignmentDTO;
+	}
+
+	private String createWorker(Request request) { //COMPLETE
+		WorkerDTO assignmentDTO = gson.fromJson(request.body(), WorkerDTO.class);
+		if (request.params("name").equals(assignmentDTO.getName())) {
+			String[] qualificationStrings = assignmentDTO.getQualifications();
+			Set<Qualification> qualifications = company.getQualifications();
+			Set<Qualification> workerQualifications = new HashSet<>();
+			for (String qualificationString : qualificationStrings){
+				Qualification temp = new Qualification(qualificationString);
+				if(qualifications.contains(temp)){
+					workerQualifications.add(temp);
+				}
+			}
+			company.createWorker(assignmentDTO.getName(), workerQualifications, assignmentDTO.getSalary());
+		} else
+			throw new RuntimeException("Worker failed to create.");
 		return OK;
 	}
 
