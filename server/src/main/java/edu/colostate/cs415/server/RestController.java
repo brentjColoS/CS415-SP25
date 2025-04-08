@@ -27,7 +27,7 @@ import edu.colostate.cs415.model.Company;
 import edu.colostate.cs415.model.Qualification;
 import edu.colostate.cs415.model.Worker;
 import edu.colostate.cs415.model.Project;
-import edu.colostate.cs415.model.Project;
+import edu.colostate.cs415.model.ProjectSize;
 import spark.Request;
 import spark.Response;
 import spark.Spark;
@@ -222,7 +222,7 @@ public class RestController {
                     projectQualifications.add(temp);
                 }
             }
-            company.createProject(assignmentDTO.getName(), projectQualifications, assignmentDTO.getSalary());
+            company.createProject(assignmentDTO.getName(), projectQualifications, assignmentDTO.getSize());
         } else
             throw new RuntimeException("Worker failed to create.");
         return OK;
