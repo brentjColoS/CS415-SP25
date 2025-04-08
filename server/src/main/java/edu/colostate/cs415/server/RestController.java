@@ -96,8 +96,14 @@ public class RestController {
 	}
 
 	private QualificationDTO getQualification(String description) { //INCOMPLETE
-		// TODO: write actual implementation
-		return new QualificationDTO("JavaScript", new String[] { "John Walker" });
+		QualificationDTO qualDTO = null;
+		for (Qualification qual : company.getQualifications()) {
+			if (qual.toString().equals(description)) {
+				qualDTO = qual.toDTO();
+				break;
+			}
+		}
+		return (qualDTO != null) ? qualDTO : null;
 	}
 
 	private String createQualification(Request request) { //COMPLETE ?
