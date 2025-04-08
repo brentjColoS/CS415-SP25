@@ -40,7 +40,6 @@ import java.util.Iterator;
 
 public class RestController {
 
-
     private static Logger log = Logger.getLogger(RestController.class.getName());
     private static String OK = "OK";
     private static String KO = "KO";
@@ -121,24 +120,28 @@ public class RestController {
 
 
     private QualificationDTO[] getQualifications() { //INCOMPLETE
-        // TODO: write actual implementation
-        return new QualificationDTO[] { new QualificationDTO("JavaScript", new String[] { "John Walker" }) };
+      // TODO: write actual implementation
+      return new QualificationDTO[] { new QualificationDTO("JavaScript", new String[] { "John Walker" }) };
     }
-
 
     private QualificationDTO getQualification(String description) { //INCOMPLETE
-        // TODO: write actual implementation
-        return new QualificationDTO("JavaScript", new String[] { "John Walker" });
+      QualificationDTO qualDTO = null;
+      for (Qualification qual : company.getQualifications()) {
+        if (qual.toString().equals(description)) {
+          qualDTO = qual.toDTO();
+          break;
+        }
+      }
+      return (qualDTO != null) ? qualDTO : null;
     }
 
-
     private String createQualification(Request request) { //COMPLETE ?
-        QualificationDTO assignmentDTO = gson.fromJson(request.body(), QualificationDTO.class);
-        if (request.params("description").equals(assignmentDTO.getDescription())) {
-            company.createQualification(assignmentDTO.getDescription());
-        } else
-            throw new RuntimeException("Qualification descriptions do not match.");
-        return OK;
+      QualificationDTO assignmentDTO = gson.fromJson(request.body(), QualificationDTO.class);
+      if (request.params("description").equals(assignmentDTO.getDescription())) {
+        company.createQualification(assignmentDTO.getDescription());
+      } else
+        throw new RuntimeException("Qualification descriptions do not match.");
+      return OK;
     }
 
 
@@ -264,4 +267,3 @@ public class RestController {
         return OK;
     }
 }
-
