@@ -1,5 +1,6 @@
 package edu.colostate.cs415.server;
 
+
 import static spark.Spark.after;
 import static spark.Spark.exception;
 import static spark.Spark.get;
@@ -9,176 +10,258 @@ import static spark.Spark.port;
 import static spark.Spark.post;
 import static spark.Spark.redirect;
 
+
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.logging.Logger;
 
+
 import com.google.gson.Gson;
 
+
 import edu.colostate.cs415.db.DBConnector;
+import edu.colostate.cs415.dto.ProjectDTO;
 import edu.colostate.cs415.dto.QualificationDTO;
 import edu.colostate.cs415.dto.WorkerDTO;
 import edu.colostate.cs415.model.Company;
 import edu.colostate.cs415.model.Qualification;
 import edu.colostate.cs415.model.Worker;
+import edu.colostate.cs415.model.Project;
+import edu.colostate.cs415.model.Project;
 import spark.Request;
 import spark.Response;
 import spark.Spark;
+
 
 import java.util.Set;
 import java.util.HashSet;
 import java.util.Iterator;
 
+
 public class RestController {
 
-	private static Logger log = Logger.getLogger(RestController.class.getName());
-	private static String OK = "OK";
-	private static String KO = "KO";
 
-	private DBConnector dbConnector;
-	private Company company;
-	private Gson gson;
+    private static Logger log = Logger.getLogger(RestController.class.getName());
+    private static String OK = "OK";
+    private static String KO = "KO";
 
-	public RestController(int port, DBConnector dbConnector) {
-		port(port);
-		this.dbConnector = dbConnector;
-		gson = new Gson();
-	}
 
-	public void start() {
-		// Load data from DB
-		company = dbConnector.loadCompanyData();
+    private DBConnector dbConnector;
+    private Company company;
+    private Gson gson;
 
-		// Redirect
-		redirect.get("/", "/helloworld");
 
-		// Logging
-		after("/*", (req, res) -> logRequest(req, res));
-		exception(Exception.class, (exc, req, res) -> handleException(exc, res));
+    public RestController(int port, DBConnector dbConnector) {
+        port(port);
+        this.dbConnector = dbConnector;
+        gson = new Gson();
+    }
 
-		// Hello World
-		get("/helloworld", (req, res) -> helloWorld());
 
-		// API
-		path("/api", () -> {
-			// Enable CORS
-			options("/*", (req, res) -> optionsCORS(req, res));
-			after("/*", (req, res) -> enableCORS(res));
+    public void start() {
+        // Load data from DB
+        company = dbConnector.loadCompanyData();
 
-			// Qualifications
-			path("/qualifications", () -> {
-				get("", (req, res) -> getQualifications(), gson::toJson);
-				get("/:description", (req, res) -> getQualification(req.params("description")),
-						gson::toJson);
-				post("/:description", (req, res) -> createQualification(req));
-			});
 
-			path("/workers", () -> {
-				get("", (req, res) -> getWorkers(), gson::toJson);
-				get("/:name", (req, res) -> getWorker(req.params("name")),
-						gson::toJson);
-				post("/:name", (req, res) -> createWorker(req));
-			});
-		});
-	}
+        // Redirect
+        redirect.get("/", "/helloworld");
 
-	public void stop() {
-		Spark.stop();
-	}
 
-	private String helloWorld() {
-		return "Hello World!";
-	}
+        // Logging
+        after("/*", (req, res) -> logRequest(req, res));
+        exception(Exception.class, (exc, req, res) -> handleException(exc, res));
 
-	private QualificationDTO[] getQualifications() { //INCOMPLETE
-		// TODO: write actual implementation
-		return new QualificationDTO[] { new QualificationDTO("JavaScript", new String[] { "John Walker" }) };
-	}
 
-	private QualificationDTO getQualification(String description) { //INCOMPLETE
-		// TODO: write actual implementation
-		return new QualificationDTO("JavaScript", new String[] { "John Walker" });
-	}
+        // Hello World
+        get("/helloworld", (req, res) -> helloWorld());
 
-	private String createQualification(Request request) { //COMPLETE ?
-		QualificationDTO assignmentDTO = gson.fromJson(request.body(), QualificationDTO.class);
-		if (request.params("description").equals(assignmentDTO.getDescription())) {
-			company.createQualification(assignmentDTO.getDescription());
-		} else
-			throw new RuntimeException("Qualification descriptions do not match.");
-		return OK;
-	}
 
-	private WorkerDTO[] getWorkers() { // COMPLETE
-		Set<Worker> workers = company.getEmployedWorkers();
-		WorkerDTO[] assignmentDTOs = new WorkerDTO[workers.size()];
-		Iterator<Worker> iterator = workers.iterator();
-		for (int i = 0; i < workers.size(); i++){
-			assignmentDTOs[i] = iterator.next().toDTO();
-		}
-		return assignmentDTOs;
-	}
+        // API
+        path("/api", () -> {
+            // Enable CORS
+            options("/*", (req, res) -> optionsCORS(req, res));
+            after("/*", (req, res) -> enableCORS(res));
 
-	private WorkerDTO getWorker(String name) { //COMPLETE
-		WorkerDTO assignmentDTO = new WorkerDTO();
-		Set<Worker> workers = company.getEmployedWorkers();
-		for(Worker worker : workers){
-			if(worker.getName() == name){
-				assignmentDTO = worker.toDTO();
-			}
-		}
-		return assignmentDTO;
-	}
 
-	private String createWorker(Request request) { //COMPLETE
-		WorkerDTO assignmentDTO = gson.fromJson(request.body(), WorkerDTO.class);
-		if (request.params("name").equals(assignmentDTO.getName())) {
-			String[] qualificationStrings = assignmentDTO.getQualifications();
-			Set<Qualification> qualifications = company.getQualifications();
-			Set<Qualification> workerQualifications = new HashSet<>();
-			for (String qualificationString : qualificationStrings){
-				Qualification temp = new Qualification(qualificationString);
-				if(qualifications.contains(temp)){
-					workerQualifications.add(temp);
-				}
-			}
-			company.createWorker(assignmentDTO.getName(), workerQualifications, assignmentDTO.getSalary());
-		} else
-			throw new RuntimeException("Worker failed to create.");
-		return OK;
-	}
+            // Qualifications
+            path("/qualifications", () -> {
+                get("", (req, res) -> getQualifications(), gson::toJson);
+                get("/:description", (req, res) -> getQualification(req.params("description")),
+                        gson::toJson);
+                post("/:description", (req, res) -> createQualification(req));
+            });
 
-	// Logs every request received
-	private void logRequest(Request request, Response response) {
-		log.info(request.requestMethod() + " " + request.pathInfo() + "\nREQUEST:\n" + request.body() + "\nRESPONSE:\n"
-				+ response.body());
-	}
 
-	// Exception handling
-	private void handleException(Exception exception, Response response) {
-		StringWriter sw = new StringWriter();
-		PrintWriter pw = new PrintWriter(sw);
-		exception.printStackTrace();
-		exception.printStackTrace(pw);
-		log.severe(sw.toString());
-		response.body(KO);
-		response.status(500);
-	}
+            path("/workers", () -> {
+                get("", (req, res) -> getWorkers(), gson::toJson);
+                get("/:name", (req, res) -> getWorker(req.params("name")),
+                        gson::toJson);
+                post("/:name", (req, res) -> createWorker(req));
+            });
 
-	// Enable CORS
-	private void enableCORS(Response response) {
-		response.header("Access-Control-Allow-Origin", "*");
-	}
 
-	// Enable CORS
-	private String optionsCORS(Request request, Response response) {
-		String accessControlRequestHeaders = request.headers("Access-Control-Request-Headers");
-		if (accessControlRequestHeaders != null)
-			response.header("Access-Control-Allow-Headers", accessControlRequestHeaders);
+            path("/projects", () -> {
+                get("", (req, res) -> getProjects(), gson::toJson);
+                get("/:name", (req, res) -> getProject(req.params("name")),
+                        gson::toJson);
+                post("/:name", (req, res) -> createProject(req));
+            });
+        });
+    }
 
-		String accessControlRequestMethod = request.headers("Access-Control-Request-Method");
-		if (accessControlRequestMethod != null)
-			response.header("Access-Control-Allow-Methods", accessControlRequestMethod);
-		return OK;
-	}
+
+    public void stop() {
+        Spark.stop();
+    }
+
+
+    private String helloWorld() {
+        return "Hello World!";
+    }
+
+
+    private QualificationDTO[] getQualifications() { //INCOMPLETE
+        // TODO: write actual implementation
+        return new QualificationDTO[] { new QualificationDTO("JavaScript", new String[] { "John Walker" }) };
+    }
+
+
+    private QualificationDTO getQualification(String description) { //INCOMPLETE
+        // TODO: write actual implementation
+        return new QualificationDTO("JavaScript", new String[] { "John Walker" });
+    }
+
+
+    private String createQualification(Request request) { //COMPLETE ?
+        QualificationDTO assignmentDTO = gson.fromJson(request.body(), QualificationDTO.class);
+        if (request.params("description").equals(assignmentDTO.getDescription())) {
+            company.createQualification(assignmentDTO.getDescription());
+        } else
+            throw new RuntimeException("Qualification descriptions do not match.");
+        return OK;
+    }
+
+
+    private WorkerDTO[] getWorkers() { // COMPLETE
+        Set<Worker> workers = company.getEmployedWorkers();
+        WorkerDTO[] assignmentDTOs = new WorkerDTO[workers.size()];
+        Iterator<Worker> iterator = workers.iterator();
+        for (int i = 0; i < workers.size(); i++){
+            assignmentDTOs[i] = iterator.next().toDTO();
+        }
+        return assignmentDTOs;
+    }
+
+
+    private WorkerDTO getWorker(String name) { //COMPLETE
+        WorkerDTO assignmentDTO = new WorkerDTO();
+        Set<Worker> workers = company.getEmployedWorkers();
+        for(Worker worker : workers){
+            if(worker.getName() == name){
+                assignmentDTO = worker.toDTO();
+            }
+        }
+        return assignmentDTO;
+    }
+
+
+    private String createWorker(Request request) { //COMPLETE
+        WorkerDTO assignmentDTO = gson.fromJson(request.body(), WorkerDTO.class);
+        if (request.params("name").equals(assignmentDTO.getName())) {
+            String[] qualificationStrings = assignmentDTO.getQualifications();
+            Set<Qualification> qualifications = company.getQualifications();
+            Set<Qualification> workerQualifications = new HashSet<>();
+            for (String qualificationString : qualificationStrings){
+                Qualification temp = new Qualification(qualificationString);
+                if(qualifications.contains(temp)){
+                    workerQualifications.add(temp);
+                }
+            }
+            company.createWorker(assignmentDTO.getName(), workerQualifications, assignmentDTO.getSalary());
+        } else
+            throw new RuntimeException("Worker failed to create.");
+        return OK;
+    }
+
+
+    private ProjectDTO[] getProjects() { // COMPLETE
+        Set<Project> projects = company.getProjects();
+        ProjectDTO[] assignmentDTOs = new ProjectDTO[projects.size()];
+        Iterator<Project> iterator = projects.iterator();
+        for (int i = 0; i < projects.size(); i++){
+            assignmentDTOs[i] = iterator.next().toDTO();
+        }
+        return assignmentDTOs;
+    }
+
+
+    private ProjectDTO getProject(String name) { //COMPLETE
+        ProjectDTO assignmentDTO = new ProjectDTO();
+        Set<Project> projects = company.getProjects();
+        for(Project project : projects){
+            if(project.getName() == name){
+                assignmentDTO = project.toDTO();
+            }
+        }
+        return assignmentDTO;
+    }
+
+
+    private String createProject(Request request) { //COMPLETE
+        ProjectDTO assignmentDTO = gson.fromJson(request.body(), ProjectDTO.class);
+        if (request.params("name").equals(assignmentDTO.getName())) {
+            String[] qualificationStrings = assignmentDTO.getQualifications();
+            Set<Qualification> qualifications = company.getQualifications();
+            Set<Qualification> projectQualifications = new HashSet<>();
+            for (String qualificationString : qualificationStrings){
+                Qualification temp = new Qualification(qualificationString);
+                if(qualifications.contains(temp)){
+                    projectQualifications.add(temp);
+                }
+            }
+            company.createProject(assignmentDTO.getName(), projectQualifications, assignmentDTO.getSalary());
+        } else
+            throw new RuntimeException("Worker failed to create.");
+        return OK;
+    }
+
+
+    // Logs every request received
+    private void logRequest(Request request, Response response) {
+        log.info(request.requestMethod() + " " + request.pathInfo() + "\nREQUEST:\n" + request.body() + "\nRESPONSE:\n"
+                + response.body());
+    }
+
+
+    // Exception handling
+    private void handleException(Exception exception, Response response) {
+        StringWriter sw = new StringWriter();
+        PrintWriter pw = new PrintWriter(sw);
+        exception.printStackTrace();
+        exception.printStackTrace(pw);
+        log.severe(sw.toString());
+        response.body(KO);
+        response.status(500);
+    }
+
+
+    // Enable CORS
+    private void enableCORS(Response response) {
+        response.header("Access-Control-Allow-Origin", "*");
+    }
+
+
+    // Enable CORS
+    private String optionsCORS(Request request, Response response) {
+        String accessControlRequestHeaders = request.headers("Access-Control-Request-Headers");
+        if (accessControlRequestHeaders != null)
+            response.header("Access-Control-Allow-Headers", accessControlRequestHeaders);
+
+
+        String accessControlRequestMethod = request.headers("Access-Control-Request-Method");
+        if (accessControlRequestMethod != null)
+            response.header("Access-Control-Allow-Methods", accessControlRequestMethod);
+        return OK;
+    }
 }
+
