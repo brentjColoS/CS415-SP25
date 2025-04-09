@@ -6,7 +6,6 @@ import java.util.HashSet;
 import edu.colostate.cs415.model.Company;
 import edu.colostate.cs415.model.Project;
 import edu.colostate.cs415.model.ProjectSize;
-import edu.colostate.cs415.model.ProjectStatus;
 import edu.colostate.cs415.model.Qualification;
 import edu.colostate.cs415.model.Worker;
 
@@ -137,7 +136,6 @@ public class DBConnector {
                 company.assign(benjaminGuzman, fingerprintBasedATMSystem);
                 company.assign(marcusSchneider, fingerprintBasedATMSystem);
                 company.start(fingerprintBasedATMSystem);
-                fingerprintBasedATMSystem.setStatus(ProjectStatus.SUSPENDED);
                 company.unassign(marcusSchneider, fingerprintBasedATMSystem);
 
                 // Active

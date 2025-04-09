@@ -1,13 +1,13 @@
 package edu.colostate.cs415.model;
 
+import java.util.HashSet;
+import java.util.Set;
+
+import org.junit.Assert;
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
-
-import java.util.*;
-
-import org.junit.*;
+import org.junit.Before;
+import org.junit.Test;
 
 public class CompanyTest {
 	private Company basecaseCompany;
@@ -730,7 +730,7 @@ public class CompanyTest {
 	}
 
 	@Test(expected = IllegalStateException.class)
-	public void testUnassignActiveProject() {
+	public void testUnassignFinishedProject() {
 		Company company = new Company("dimdum");
 		company.createQualification("cutpaper");
 		Worker jacky = company.createWorker("Jacky smurf", company.getQualifications(), 10);
@@ -738,7 +738,7 @@ public class CompanyTest {
 		Project project = company.createProject("Project 1", qualifications, ProjectSize.MEDIUM);
 		project.setStatus(ProjectStatus.PLANNED);
 		company.assign(jacky, project);
-		project.setStatus(ProjectStatus.ACTIVE);
+		project.setStatus(ProjectStatus.FINISHED);
 		company.unassign(jacky, project);
 	}
 
