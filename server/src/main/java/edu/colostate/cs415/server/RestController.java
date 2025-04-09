@@ -8,6 +8,8 @@ import static spark.Spark.options;
 import static spark.Spark.path;
 import static spark.Spark.port;
 import static spark.Spark.post;
+import static spark.Spark.put;
+
 import static spark.Spark.redirect;
 
 
@@ -105,6 +107,12 @@ public class RestController {
                         gson::toJson);
                 post("/:name", (req, res) -> createProject(req));
             });
+
+            put("/start", (req, res) -> startProject(req));
+
+            
+
+            
         });
     }
 
@@ -227,6 +235,31 @@ public class RestController {
             throw new RuntimeException("Worker failed to create.");
         return OK;
     }
+
+
+    private String startProject(Request request) {
+        ProjectDTO dto = gson.fromJson(request.body(), ProjectDTO.class);
+    
+        if (dto.getName() == null || dto.getName().isEmpty()) {
+            throw new RuntimeException("Missing Project name");
+        }
+    
+        Project target = null;
+        for (Project p : company.getProjects()) {
+            if (p.getName().equals(dto.getName())) {
+                target = p;
+                break;
+            }
+        }
+    
+        if (target == null) {
+            throw new RuntimeException("Project not found.");
+        }
+    
+        company.start(target);
+        return OK;
+    }
+    
 
 
     // Logs every request received
