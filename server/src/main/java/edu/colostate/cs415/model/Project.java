@@ -24,7 +24,7 @@ public class Project {
 		}else{
 			throw new IllegalArgumentException("Qualifications is empty.");
 		}
-		if (size == null || (size != ProjectSize.SMALL && size != ProjectSize.MEDIUM && size != ProjectSize.BIG)) { // Check ProjectSize
+		if (size == null) { // Check ProjectSize
 			throw new IllegalArgumentException("Invalid Project Size.");
 		}
 		this.name = name;
@@ -77,14 +77,14 @@ public class Project {
 	}
 
 	public void addWorker(Worker worker) {
-		if(this == null || worker == null) { // Making this function more robust even tho I think I technically don't need to
+		if(worker == null) { // Making this function more robust even tho I think I technically don't need to
 			throw new IllegalArgumentException("Added Worker or project is null.");
 		}
 		this.workers.add(worker); // It is up to the caller to determine whether this worker can be added to the project
 	}
 
 	public void removeWorker(Worker worker) {
-		if(this == null || worker == null) { // Making this function more robust even tho I think I technically don't need to
+		if(worker == null) { // Making this function more robust even tho I think I technically don't need to
 			throw new IllegalArgumentException("Removed Worker or project is null.");
 		}
 		this.workers.remove(worker); // It is up to the caller to determine whether this worker can be removed from the project
@@ -103,7 +103,7 @@ public class Project {
 	}
 
 	public void addQualification(Qualification qualification) {
-		if(this == null || qualification == null) { // Making this function more robust even tho I think I technically don't need to
+		if(qualification == null) { // Making this function more robust even tho I think I technically don't need to
 			throw new IllegalArgumentException("Added Qualification or project is null.");
 		}
 		this.qualifications.add(qualification); // It's the caller's responsibility to ensure that this qual is from the company's set of quals
@@ -120,7 +120,7 @@ public class Project {
 	public boolean isHelpful(Worker worker) {
 		if (worker == null) return false; // Check if the worker is null
 		for(Qualification q : this.getMissingQualifications()) {
-			if (q == null) return false; // Check if the qualifications are null
+			//if (q == null) return false; // Check if the qualifications are null
 			if (worker.getQualifications().contains(q)) return true;
 		}
 		return false;
