@@ -196,4 +196,23 @@ public class QualificationTest {
 		QualificationDTO qualDTO = qual.toDTO();
 		assertTrue(qualDTO.getWorkers().length == 0);
 	}
+
+	@Test
+	public void testToDTO3() {
+		Qualification qual = new Qualification("test");
+		HashSet<Qualification> quals = new HashSet<>();
+		quals.add(qual);
+		Worker bob = new Worker("Bob", quals, 1000);
+		Worker cindy = new Worker("Cindy", quals, 1000);
+		Worker jane = new Worker("Jane", quals, 1000);
+		qual.addWorker(bob);
+		qual.addWorker(cindy);
+		qual.addWorker(jane);
+		String[] workerNames = {"Bob", "Cindy", "Jane"};
+		QualificationDTO qualDTO = qual.toDTO();
+		int i = 0;
+		for (String worker : qualDTO.getWorkers()) {
+			assert(worker.equals(workerNames[i++]));
+		}
+	}
 }

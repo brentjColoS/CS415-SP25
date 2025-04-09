@@ -36,6 +36,8 @@ public class ProjectTest {
 	public void ProjectConstructorTest2() {
 		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
 		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(new Qualification("Chiseled"));
+		qualifications.add(new Qualification("Handsome")); //Random Quals
 		Project projectConstructorProject = new Project(null, qualifications, size); //Construct test Project
 		assert(!basecaseProject.equals(projectConstructorProject));
 	}
@@ -45,6 +47,8 @@ public class ProjectTest {
 		String name = "";
 		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
 		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(new Qualification("Chiseled"));
+		qualifications.add(new Qualification("Handsome")); //Random Quals
 		Project projectConstructorProject = new Project(name, qualifications, size); //Construct test Project
 		assert(!basecaseProject.equals(projectConstructorProject));
 	}
@@ -66,10 +70,12 @@ public class ProjectTest {
 		assert(!basecaseProject.equals(projectConstructorProject));
 	}
 
-	@Test(expected = IllegalArgumentException.class) // Valid name, empty qualifications, any valid size enum
+	@Test(expected = IllegalArgumentException.class) // Valid name, valid qualifications, invalid size
 	public void ProjectConstructorTest6() {
 		String name = "UNSC";
 		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(new Qualification("Chiseled"));
+		qualifications.add(new Qualification("Handsome")); //Random Quals
 		Project projectConstructorProject = new Project(name, qualifications, null); //Construct test Project
 		assert(!basecaseProject.equals(projectConstructorProject));
 	}
@@ -79,6 +85,8 @@ public class ProjectTest {
 		String name = "     ";
 		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
 		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(new Qualification("Chiseled"));
+		qualifications.add(new Qualification("Handsome")); //Random Quals
 		Project projectConstructorProject = new Project(name, qualifications, size); //Construct test Project
 		assert(!basecaseProject.equals(projectConstructorProject));
 	}
@@ -87,13 +95,15 @@ public class ProjectTest {
 	public void ProjectConstructorTest8() {
 		String name = "UNSC";
 		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(new Qualification("Chiseled"));
+		qualifications.add(new Qualification("Handsome")); //Random Quals
 		Project projectConstructorProject = new Project(name, qualifications, null); //Construct test Project
 		assert(!basecaseProject.equals(projectConstructorProject));
 	}
 
 	@Test(expected = IllegalArgumentException.class) // Quals contain null, rest is valid
 	public void ProjectConstructorTest9() {
-		String name = "";
+		String name = "UNSC";
 		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
 		Set<Qualification> qualifications = new HashSet<>();
 		qualifications.add(null);
@@ -150,32 +160,29 @@ public class ProjectTest {
 	@Test
 	public void ProjectHashcodeTestBase() {
 		String testName = "UNSC";
-		int nameHash = testName.hashCode();
-		assert(basecaseProject.hashCode() == nameHash);
+		assert(basecaseProject.hashCode() == 2609833);
 	}
 
 	@Test
 	public void ProjectHashcodeTest2() {
 		String testName = "United Nations Space Command";
-		int nameHash = testName.hashCode();
 		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
 		Set<Qualification> qualifications = new HashSet<>();
 		qualifications.add(new Qualification("Chiseled"));
 		qualifications.add(new Qualification("Handsome")); //Random Quals
 		Project hashbasecaseTestProject = new Project(testName, qualifications, size);
-		assert(hashbasecaseTestProject.hashCode() == nameHash);
+		assert(hashbasecaseTestProject.hashCode() == 248682400);
 	}
 
 	@Test
 	public void ProjectHashcodeTest3() {
 		String testName = "&unsc!";
-		int nameHash = testName.hashCode();
 		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
 		Set<Qualification> qualifications = new HashSet<>();
 		qualifications.add(new Qualification("Chiseled"));
 		qualifications.add(new Qualification("Handsome")); //Random Quals
 		Project hashbasecaseTestProject = new Project(testName, qualifications, size);
-		assert(hashbasecaseTestProject.hashCode() == nameHash);
+		assert(hashbasecaseTestProject.hashCode() == 1199350322);
 	}
 	
 	//############################### toString() Tests ###############################
@@ -750,7 +757,22 @@ public class ProjectTest {
 
 	@Test // Null Worker
 	public void isHelpfulTest6() {
-		assert(!basecaseProject.isHelpful(null)); // Should be false
+		assert(!basecaseProject.isHelpful(null)); // Expect false (should fail on true)
+	}
+
+	@Test(expected = IllegalArgumentException.class) // Null Qual in Project
+	public void isHelpfulTest7() {
+		String name = "UNSC";
+		ProjectSize size = ProjectSize.MEDIUM; //MEDIUM
+		Set<Qualification> qualifications = new HashSet<>();
+		qualifications.add(null);
+		Project projectConstructorProject = new Project(name, qualifications, size); //Construct test Project
+		Set<Qualification> qualSet = new HashSet<>();
+		Qualification testQual = new Qualification("Handsome");
+		qualSet.add(testQual);
+		double salary = 10000.0;
+		Worker worker1 = new Worker("Sacha", qualSet, salary);
+		assert(!basecaseProject.isHelpful(null)); // Expect false (should fail on true)
 	}
 
 	//############################### toDTO() Tests ###############################
