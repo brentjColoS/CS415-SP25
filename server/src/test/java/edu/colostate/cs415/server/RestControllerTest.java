@@ -141,4 +141,28 @@ public class RestControllerTest {
         assertTrue(names.contains("game"));
         assertTrue(names.contains("accounting"));
     }
+
+    @Test
+    public void testGetProjectMockedCompany() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        Qualification Cplus = company.createQualification("C++");
+        Qualification ood = company.createQualification("OOD");
+        Set<Qualification> qualifications = new HashSet<>();
+        qualifications.add(java);
+        qualifications.add(Cplus);
+        qualifications.add(ood);
+        Project game = company.createProject("game", qualifications, ProjectSize.MEDIUM);
+        Project accounting = company.createProject("accounting", qualifications, ProjectSize.MEDIUM);
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+        
+        String json = Request.get("http://localhost:" + PORT + "/api/projects/accounting").execute().returnContent().asString();
+
+        
+        ProjectDTO projDTO = gson.fromJson(json, ProjectDTO.class);
+
+        assertTrue(projDTO.getName().equals("accounting"));
+    }
 }

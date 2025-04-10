@@ -218,7 +218,7 @@ public class RestController {
         ProjectDTO assignmentDTO = new ProjectDTO();
         Set<Project> projects = company.getProjects();
         for(Project project : projects){
-            if(project.getName() == name){
+            if(project.getName().equals(name)){
                 assignmentDTO = project.toDTO();
             }
         }
