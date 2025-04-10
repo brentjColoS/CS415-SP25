@@ -22,6 +22,7 @@ import com.google.gson.Gson;
 
 
 import edu.colostate.cs415.db.DBConnector;
+import edu.colostate.cs415.dto.AssignmentDTO;
 import edu.colostate.cs415.dto.ProjectDTO;
 import edu.colostate.cs415.dto.QualificationDTO;
 import edu.colostate.cs415.dto.WorkerDTO;
@@ -109,6 +110,7 @@ public class RestController {
             });
 
             put("/start", (req, res) -> startProject(req));
+            put("/unassign", (req, res) -> unassignWorker(req));
 
             
 
@@ -237,7 +239,7 @@ public class RestController {
     }
 
 
-    private String startProject(Request request) {
+    private String startProject(Request request) {//COMPLETE
         ProjectDTO dto = gson.fromJson(request.body(), ProjectDTO.class);
     
         if (dto.getName() == null || dto.getName().isEmpty()) {
@@ -258,6 +260,33 @@ public class RestController {
     
         company.start(target);
         return OK;
+    }
+    private String unassignWorker(Request request){
+        AssignmentDTO dto = gson.fromJson(request.body(), AssignmentDTO.class);
+        Worker worker = null;
+        for (Worker w : company.getEmployedWorkers()){
+            if ( w.getName().equals(dto.getWorker())){
+                worker = w;
+                break;
+            }
+        }
+        if (worker == null){
+            throw new RuntimeException("Can't find worker");
+        }
+        
+        Project project = null;
+        for( Project p : company.getProjects()){
+            if(p.getName().equals(dto.getProject())){
+                project = p;
+                break;
+            }
+        }
+        if (project == null){
+            throw new RuntimeException("Project not found");
+        }
+        company.unassign(worker, project);
+        return OK;
+
     }
     
 
