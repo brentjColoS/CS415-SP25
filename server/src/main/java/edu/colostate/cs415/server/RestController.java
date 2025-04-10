@@ -37,6 +37,8 @@ import spark.Spark;
 
 
 import java.util.Set;
+import java.util.List;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
 
@@ -130,8 +132,14 @@ public class RestController {
 
 
     private QualificationDTO[] getQualifications() { //INCOMPLETE
-      // TODO: write actual implementation
-      return new QualificationDTO[] { new QualificationDTO("JavaScript", new String[] { "John Walker" }) };
+			List<QualificationDTO> dtoList = new ArrayList<>();
+			for (Qualification qual : company.getQualifications()) {
+				QualificationDTO dto = qual.toDTO();
+				if (dto != null) {
+					dtoList.add(dto);
+				}
+			}
+			return dtoList.toArray(new QualificationDTO[0]);
     }
 
     private QualificationDTO getQualification(String description) { //INCOMPLETE
