@@ -2,6 +2,7 @@ package edu.colostate.cs415.server;
 
 import com.google.gson.Gson;
 import edu.colostate.cs415.db.DBConnector;
+import edu.colostate.cs415.dto.AssignmentDTO;
 import edu.colostate.cs415.dto.ProjectDTO;
 import edu.colostate.cs415.dto.QualificationDTO;
 import edu.colostate.cs415.dto.WorkerDTO;
@@ -215,6 +216,38 @@ public class RestControllerTest {
         assertEquals("OK", response);
         Qualification expected = new Qualification("test");
         assertTrue(company.getQualifications().contains(expected));
+    }
+
+    @Test
+    public void testUnassignWorkerMockedCompany() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        Set<Qualification> qualifications = new HashSet<>();
+        qualifications.add(java);
+        Project project = company.createProject("Codebase Cleanup Project", qualifications, ProjectSize.BIG);
+        Worker worker = company.createWorker("Ralph", qualifications, 99999);
+        company.assign(worker, project);
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+
+        assertTrue(project.getWorkers().contains(worker));
+        assertTrue(worker.getProjects().contains(project));
+        
+        AssignmentDTO dto = new AssignmentDTO("Ralph", "Codebase Cleanup Project");
+        String body = gson.toJson(dto);
+
+        String response = Request.put("http://localhost:" + PORT + "/api/unassign")
+        .bodyString(body, ContentType.APPLICATION_JSON)
+        .execute()
+        .returnContent()
+        .asString();
+
+        assertEquals("OK", response);
+        assertFalse(project.getWorkers().contains(worker));
+        assertFalse(worker.getProjects().contains(project));
+        assertTrue(company.getAvailableWorkers().contains(worker));
+        assertFalse(company.getAssignedWorkers().contains(worker));
     }
 
 }
