@@ -219,6 +219,38 @@ public class RestControllerTest {
     }
 
     @Test
+    public void testUnassignWorkerMockedCompany() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        Set<Qualification> qualifications = new HashSet<>();
+        qualifications.add(java);
+        Project project = company.createProject("Codebase Cleanup Project", qualifications, ProjectSize.BIG);
+        Worker worker = company.createWorker("Ralph", qualifications, 99999);
+        company.assign(worker, project);
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+
+        assertTrue(project.getWorkers().contains(worker));
+        assertTrue(worker.getProjects().contains(project));
+        
+        AssignmentDTO dto = new AssignmentDTO("Ralph", "Codebase Cleanup Project");
+        String body = gson.toJson(dto);
+
+        String response = Request.put("http://localhost:" + PORT + "/api/unassign")
+        .bodyString(body, ContentType.APPLICATION_JSON)
+        .execute()
+        .returnContent()
+        .asString();
+
+        assertEquals("OK", response);
+        assertFalse(project.getWorkers().contains(worker));
+        assertFalse(worker.getProjects().contains(project));
+        assertTrue(company.getAvailableWorkers().contains(worker));
+        assertFalse(company.getAssignedWorkers().contains(worker));
+    }
+
+    @Test
     public void testAssignWorkerMockedCompany() throws Exception {
         Company company = new Company("MockedCompany");
         Qualification java = company.createQualification("Java");
