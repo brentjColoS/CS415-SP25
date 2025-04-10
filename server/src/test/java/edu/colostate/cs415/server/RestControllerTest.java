@@ -195,4 +195,26 @@ public class RestControllerTest {
          assertTrue(createdWorker.getQualifications().contains(java));
      }
 
+    @Test
+    public void testCreateQualification() throws Exception {
+        Company company = new Company("MockedCompany");
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+
+        String[] workers = {"bob"};
+        QualificationDTO qualDTO = new QualificationDTO("test", workers);
+        String requestBody = gson.toJson(qualDTO);
+
+        String response = Request.post("http://localhost:" + PORT + "/api/qualifications/test")
+        .bodyString(requestBody, ContentType.APPLICATION_JSON)
+        .execute()
+        .returnContent()
+        .asString();
+
+        assertEquals("OK", response);
+        Qualification expected = new Qualification("test");
+        assertTrue(company.getQualifications().contains(expected));
+    }
+
 }
