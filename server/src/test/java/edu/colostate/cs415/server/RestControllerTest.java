@@ -2,11 +2,14 @@ package edu.colostate.cs415.server;
 
 import com.google.gson.Gson;
 import edu.colostate.cs415.db.DBConnector;
+import edu.colostate.cs415.dto.ProjectDTO;
 import edu.colostate.cs415.dto.QualificationDTO;
 import edu.colostate.cs415.dto.WorkerDTO;
 import edu.colostate.cs415.model.Company;
 import edu.colostate.cs415.model.Qualification;
 import edu.colostate.cs415.model.Worker;
+import edu.colostate.cs415.model.Project;
+import edu.colostate.cs415.model.ProjectSize;
 
 import org.apache.hc.client5.http.fluent.Request;
 import org.junit.*;
@@ -108,5 +111,34 @@ public class RestControllerTest {
         QualificationDTO qualDTOs = gson.fromJson(json, QualificationDTO.class);
 
         assertTrue(qualDTOs.getDescription().equals("Java"));
+    }
+
+    @Test
+    public void testGetProjectsMockedCompany() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        Qualification Cplus = company.createQualification("C++");
+        Qualification ood = company.createQualification("OOD");
+        Set<Qualification> qualifications = new HashSet<>();
+        qualifications.add(java);
+        qualifications.add(Cplus);
+        qualifications.add(ood);
+        Project game = company.createProject("game", qualifications, ProjectSize.MEDIUM);
+        Project accounting = company.createProject("accounting", qualifications, ProjectSize.MEDIUM);
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+        
+        String json = Request.get("http://localhost:" + PORT + "/api/projects").execute().returnContent().asString();
+
+        
+        ProjectDTO[] projDTOs = gson.fromJson(json, ProjectDTO[].class);
+
+        assertEquals(2, projDTOs.length);
+        Set<String> names = new HashSet<>();
+        for (ProjectDTO dto : projDTOs) names.add(dto.getName());
+
+        assertTrue(names.contains("game"));
+        assertTrue(names.contains("accounting"));
     }
 }
