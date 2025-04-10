@@ -215,8 +215,8 @@ public class Company {
 			throw new IllegalArgumentException("Project does not belong to this company");
 		}
 	
-		if (project.getStatus() == ProjectStatus.ACTIVE || project.getStatus() == ProjectStatus.FINISHED) {
-			throw new IllegalStateException("Cannot unassign from an ACTIVE or FINISHED project");
+		if (project.getStatus() == ProjectStatus.FINISHED) {
+			throw new IllegalStateException("Cannot unassign from a FINISHED project");
 		}
 	
 		if (!project.getWorkers().contains(worker)) {

@@ -8,6 +8,8 @@ import static spark.Spark.options;
 import static spark.Spark.path;
 import static spark.Spark.port;
 import static spark.Spark.post;
+import static spark.Spark.put;
+
 import static spark.Spark.redirect;
 
 
@@ -20,6 +22,7 @@ import com.google.gson.Gson;
 
 
 import edu.colostate.cs415.db.DBConnector;
+import edu.colostate.cs415.dto.AssignmentDTO;
 import edu.colostate.cs415.dto.ProjectDTO;
 import edu.colostate.cs415.dto.QualificationDTO;
 import edu.colostate.cs415.dto.WorkerDTO;
@@ -105,6 +108,13 @@ public class RestController {
                         gson::toJson);
                 post("/:name", (req, res) -> createProject(req));
             });
+
+            put("/start", (req, res) -> startProject(req));
+            put("/unassign", (req, res) -> unassignWorker(req));
+
+            
+
+            
         });
     }
 
@@ -227,6 +237,58 @@ public class RestController {
             throw new RuntimeException("Worker failed to create.");
         return OK;
     }
+
+
+    private String startProject(Request request) {//COMPLETE
+        ProjectDTO dto = gson.fromJson(request.body(), ProjectDTO.class);
+    
+        if (dto.getName() == null || dto.getName().isEmpty()) {
+            throw new RuntimeException("Missing Project name");
+        }
+    
+        Project target = null;
+        for (Project p : company.getProjects()) {
+            if (p.getName().equals(dto.getName())) {
+                target = p;
+                break;
+            }
+        }
+    
+        if (target == null) {
+            throw new RuntimeException("Project not found.");
+        }
+    
+        company.start(target);
+        return OK;
+    }
+    private String unassignWorker(Request request){
+        AssignmentDTO dto = gson.fromJson(request.body(), AssignmentDTO.class);
+        Worker worker = null;
+        for (Worker w : company.getEmployedWorkers()){
+            if ( w.getName().equals(dto.getWorker())){
+                worker = w;
+                break;
+            }
+        }
+        if (worker == null){
+            throw new RuntimeException("Can't find worker");
+        }
+        
+        Project project = null;
+        for( Project p : company.getProjects()){
+            if(p.getName().equals(dto.getProject())){
+                project = p;
+                break;
+            }
+        }
+        if (project == null){
+            throw new RuntimeException("Project not found");
+        }
+        company.unassign(worker, project);
+        return OK;
+
+    }
+    
 
 
     // Logs every request received
