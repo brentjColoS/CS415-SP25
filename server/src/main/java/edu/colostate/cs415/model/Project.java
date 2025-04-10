@@ -14,7 +14,7 @@ public class Project {
 	private Set<Qualification> qualifications;
 
 	public Project(String name, Set<Qualification> qualifications, ProjectSize size) {
-		if (name == null || name == "" || qualifications == null || name.trim().isEmpty()){ // Check name and quals
+		if (name == null || qualifications == null || name.trim().isEmpty()){ // Check name and quals
 			throw new IllegalArgumentException("Invalid Project Name, or Qualification set is null.");
 		}
 		if (qualifications.size() > 0) { // If qual set isn't empty
@@ -42,10 +42,10 @@ public class Project {
 			return false;
 		}
 		Project oth = (Project)other;
-		if(oth.getName() != this.name){
-			return false;
-		} else {
+		if(oth.getName().equals(this.name)){
 			return true;
+		} else {
+			return false;
 		}
 	}
 
