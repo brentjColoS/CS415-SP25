@@ -31,11 +31,11 @@ public class Company {
 			return false;
 		}
 		Company tmp = (Company)other;
-		if(tmp.getName() != this.name){
-			return false;
+		if(tmp.getName().equals(this.name)){
+			return true;
 		}
 		else{
-			return true;
+			return false;
 		}
 	}
 
