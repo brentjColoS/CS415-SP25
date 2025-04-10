@@ -114,6 +114,7 @@ public class RestController {
             put("/start", (req, res) -> startProject(req));
             put("/unassign", (req, res) -> unassignWorker(req));
             put("/assign", (req, res) -> assignWorker(req));
+            put("/finish", (req, res) -> finishProject(req));
 
             
 
@@ -326,6 +327,30 @@ public class RestController {
         return OK;
 
     }
+    
+    private String finishProject(Request request) {
+        ProjectDTO dto = gson.fromJson(request.body(), ProjectDTO.class);
+    
+        if (dto.getName() == null) {
+            throw new RuntimeException("Missing project name");
+        }
+    
+        Project project = null;
+        for (Project p : company.getProjects()) {
+            if (p.getName().equals(dto.getName())) {
+                project = p;
+                break;
+            }
+        }
+    
+        if (project == null) {
+            throw new RuntimeException("Project not found");
+        }
+    
+        company.finish(project);
+        return OK;
+    }
+    
     
 
 
