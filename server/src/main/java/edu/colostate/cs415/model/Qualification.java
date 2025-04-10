@@ -2,7 +2,6 @@ package edu.colostate.cs415.model;
 
 import java.util.Set;
 import java.util.HashSet;
-import java.lang.IllegalArgumentException;
 
 import edu.colostate.cs415.dto.QualificationDTO;
 
@@ -25,7 +24,7 @@ public class Qualification {
 			return false;
 		}
 		Qualification otherObj = (Qualification) other;
-		if (!(this.description.equals(otherObj.toString()))) {
+		if (!this.description.equals(otherObj.toString())) {
 			return false;
 		}
 		return true;
