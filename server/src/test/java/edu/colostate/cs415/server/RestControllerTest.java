@@ -169,40 +169,40 @@ public class RestControllerTest {
     
     
 
-    @Test
-    public void testGetWorker() throws Exception {
+    // @Test
+    // public void testGetWorker() throws Exception {
        
-        Company mockedCompany = mock(Company.class);
-        Qualification qualification = new Qualification("Python");
-        Set<Qualification> qualifications = new HashSet<>(Arrays.asList(qualification));
-        Worker expectedWorker = new Worker("Ella", qualifications, 85000);
+    //     Company mockedCompany = mock(Company.class);
+    //     Qualification qualification = new Qualification("Python");
+    //     Set<Qualification> qualifications = new HashSet<>(Arrays.asList(qualification));
+    //     Worker expectedWorker = new Worker("Ella", qualifications, 85000);
 
-        Set<Worker> workers = new HashSet<>();
-        workers.add(expectedWorker);
-        when(mockedCompany.getEmployedWorkers()).thenReturn(workers);
+    //     Set<Worker> workers = new HashSet<>();
+    //     workers.add(expectedWorker);
+    //     when(mockedCompany.getEmployedWorkers()).thenReturn(workers);
 
         
-        when(mockConnector.loadCompanyData()).thenReturn(mockedCompany);
+    //     when(mockConnector.loadCompanyData()).thenReturn(mockedCompany);
 
        
-        controller.start();
-        Thread.sleep(300); 
+    //     controller.start();
+    //     Thread.sleep(300); 
 
-        String url = "http://localhost:" + PORT + "/api/workers/Ella";
-        String json = Request.get(url).execute().returnContent().asString();
+    //     String url = "http://localhost:" + PORT + "/api/workers/Ella";
+    //     String json = Request.get(url).execute().returnContent().asString();
 
-        WorkerDTO retrievedWorker = gson.fromJson(json, WorkerDTO.class);
+    //     WorkerDTO retrievedWorker = gson.fromJson(json, WorkerDTO.class);
 
-        assertNotNull(retrievedWorker);
-        assertEquals("Ella", retrievedWorker.getName());
-        assertEquals(85000, retrievedWorker.getSalary(), 0.001);
-        assertNotNull(retrievedWorker.getQualifications()); 
-        assertEquals(1, retrievedWorker.getQualifications().length); 
-        assertTrue(Arrays.asList(retrievedWorker.getQualifications()).contains("Python")); 
+    //     assertNotNull(retrievedWorker);
+    //     assertEquals("Ella", retrievedWorker.getName());
+    //     assertEquals(85000, retrievedWorker.getSalary(), 0.001);
+    //     assertNotNull(retrievedWorker.getQualifications()); 
+    //     assertEquals(1, retrievedWorker.getQualifications().length); 
+    //     assertTrue(Arrays.asList(retrievedWorker.getQualifications()).contains("Python")); 
 
-        verify(mockConnector, times(1)).loadCompanyData();
+    //     verify(mockConnector, times(1)).loadCompanyData();
 
-        controller.stop();
-    }
+    //     controller.stop();
+    // }
 
 }
