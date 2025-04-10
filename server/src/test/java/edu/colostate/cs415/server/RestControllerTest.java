@@ -34,7 +34,7 @@ public class RestControllerTest {
     }
 
     @Test
-    public void testGetWorkers_withMockedCompany() throws Exception {
+    public void testGetWorkersMockedCompany() throws Exception {
         Company company = new Company("MockedCompany");
         Qualification java = company.createQualification("Java");
         Set<Qualification> qualifications = new HashSet<>();
