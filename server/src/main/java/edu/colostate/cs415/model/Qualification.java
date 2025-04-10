@@ -24,7 +24,7 @@ public class Qualification {
 			return false;
 		}
 		Qualification otherObj = (Qualification) other;
-		if (!(this.description.equals(otherObj.toString()))) {
+		if (!this.description.equals(otherObj.toString())) {
 			return false;
 		}
 		return true;
