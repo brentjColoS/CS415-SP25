@@ -12,6 +12,7 @@ import edu.colostate.cs415.model.Project;
 import edu.colostate.cs415.model.ProjectSize;
 
 import org.apache.hc.client5.http.fluent.Request;
+import org.apache.hc.core5.http.ContentType;
 import org.junit.*;
 
 import java.util.HashSet;
@@ -165,4 +166,33 @@ public class RestControllerTest {
 
         assertTrue(projDTO.getName().equals("accounting"));
     }
+
+    @Test
+     public void testCreateWorker_Success() throws Exception {
+         Company company = new Company("MockedCompany");
+         Qualification java = company.createQualification("Java");
+         when(mockConnector.loadCompanyData()).thenReturn(company);
+         controller.start();
+         Thread.sleep(300);
+ 
+         WorkerDTO workerDTO = new WorkerDTO("Alice", 75000, 0, new String[]{}, new String[]{"Java"});
+         String requestBody = gson.toJson(workerDTO);
+ 
+         String response = Request.post("http://localhost:" + PORT + "/api/workers/Alice")
+                 .bodyString(requestBody, ContentType.APPLICATION_JSON)
+                 .execute()
+                 .returnContent()
+                 .asString();
+ 
+         assertEquals("OK", response);
+ 
+         Set<Worker> workers = company.getEmployedWorkers();
+         assertEquals(1, workers.size());
+         Worker createdWorker = workers.iterator().next();
+         assertEquals("Alice", createdWorker.getName());
+         assertEquals(75000, createdWorker.getSalary(), 0.01);
+         assertEquals(1, createdWorker.getQualifications().size());
+         assertTrue(createdWorker.getQualifications().contains(java));
+     }
+
 }
