@@ -32,16 +32,18 @@ public class Qualification {
 
 	@Override
 	public int hashCode() {
-		return this.description.hashCode();
+		int descriptionHash = this.description.hashCode();
+		return descriptionHash;
 	}
 
 	@Override
 	public String toString() {
-		return this.description;
+		String transfer = this.description;
+		return transfer;
 	}
 
 	public Set<Worker> getWorkers() {
-		return this.workers;
+		return (new HashSet<>(this.workers));
 	}
 
 	public void addWorker(Worker worker) {
