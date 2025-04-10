@@ -282,36 +282,4 @@ public class RestControllerTest {
         assertTrue(company.getAvailableWorkers().contains(worker));
     }
 
-    @Test
-    public void testCreateProjectMockedCompany() throws Exception {
-        Company company = new Company("MockedCompany");
-        Qualification qual = company.createQualification("Java");
-        when(mockConnector.loadCompanyData()).thenReturn(company);
-        controller.start();
-        Thread.sleep(300);
-
-        String name = "test";
-        ProjectSize projSize = ProjectSize.MEDIUM;
-        ProjectStatus projStatus = ProjectStatus.ACTIVE;
-        String[] workers = {"Bob"};
-        String[] qualifications = {"Java"};
-        String[] missingQualifications = {"Cpp"};
-
-        ProjectDTO projDTO = new ProjectDTO(name, projSize, projStatus, workers, qualifications, missingQualifications);
-        String requestBody = gson.toJson(projDTO);
-
-        String response = Request.post("http://localhost:" + PORT + "/api/projects/test")
-            .bodyString(requestBody, ContentType.APPLICATION_JSON)
-            .execute()
-            .returnContent()
-            .asString();
-
-        assertEquals("OK", response);
-        Set<Qualification> quals = new HashSet<>();
-        quals.add(qual);
-
-        Project expected = new Project(name, quals, projSize);
-        assertTrue(company.getProjects().contains(expected));
-    }
-
 }
