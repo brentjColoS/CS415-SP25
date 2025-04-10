@@ -1,55 +1,60 @@
 package edu.colostate.cs415.server;
 
+import com.google.gson.Gson;
 import edu.colostate.cs415.db.DBConnector;
-import edu.colostate.cs415.dto.ProjectDTO;
-import edu.colostate.cs415.dto.QualificationDTO;
 import edu.colostate.cs415.dto.WorkerDTO;
 import edu.colostate.cs415.model.Company;
 import edu.colostate.cs415.model.Qualification;
 import edu.colostate.cs415.model.Worker;
-import edu.colostate.cs415.model.Project;
-import edu.colostate.cs415.model.ProjectSize;
 
-import java.util.*;
-
+import org.apache.hc.client5.http.fluent.Request;
 import org.junit.*;
+
+import java.util.HashSet;
+import java.util.Set;
+
 import static org.junit.Assert.*;
+import static org.mockito.Mockito.*;
 
 public class RestControllerTest {
-    @Test
-    public void test() {
-        assert (true);
-    }
 
     private RestController controller;
-
-    private static class StubDBConnector extends DBConnector {
-        @Override
-        public Company loadCompanyData() {
-            return new DBConnector().loadCompanyData();
-        }
-    }
+    private DBConnector mockConnector;
+    private static final int PORT = 4568;
+    private static final Gson gson = new Gson();
 
     @Before
     public void setup() {
-        DBConnector stubConnector = new stubConnector(company);
-        controller = new RestController(0, stubConnector);
-        controller.start();
+        mockConnector = mock(DBConnector.class);
+        controller = new RestController(PORT, mockConnector);
+    }
+
+    @After public void tearDown() {
+        controller.stop();
     }
 
     @Test
-    public void testGetWorkersReturnsCorrectDTOs() {
-        WorkerDTO[] workers = controller.getWorkers();
+    public void testGetWorkers_withMockedCompany() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        Set<Qualification> quals = new HashSet<>();
+        quals.add(java);
+        company.createWorker("Allison", quals, 100000);
+        company.createWorker("Graham", quals, 99999);
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+        
+        String json = Request.get("http://localhost:" + PORT + "/api/workers").execute().returnContent().asString();
 
-        assertEquals(12, workers.length);
+        
+        WorkerDTO[] workers = gson.fromJson(json, WorkerDTO[].class);
 
+        assertEquals(2, workers.length);
         Set<String> names = new HashSet<>();
-        for (WorkerDTO dto : workers) {
-            names.add(dto.getName());
-        }
+        for (WorkerDTO dto : workers) names.add(dto.getName());
 
-        assertTrue(names.contains("Gene Robertson"));
-        assertTrue(names.contains("Nina Banks"));
-        assertTrue(names.contains("Ron Logan"));
+        assertTrue(names.contains("Allison"));
+        assertTrue(names.contains("Graham"));
     }
 }
