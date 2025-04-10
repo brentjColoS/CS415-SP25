@@ -167,22 +167,16 @@ public class RestControllerTest {
         assertTrue(projDTO.getName().equals("accounting"));
     }
     
-    @Test
-    public void testGetWorker() throws Exception {
-       
-        Company mockedCompany = mock(Company.class);
-        Qualification qualification = new Qualification("Python");
-        Set<Qualification> qualifications = new HashSet<>(Arrays.asList(qualification));
-        Worker expectedWorker = new Worker("Ella", qualifications, 85000);
+        @Test
+    public void testGetWorkerMockedCompany() throws Exception {
+        Company mockedCompany = new Company("MockedCompany");
+        mockedCompany.createQualification("Python");
+        mockedCompany.createWorker("Ella", new HashSet<>(Arrays.asList(new Qualification("Python"))), 85000.0);
 
-        Set<Worker> workers = new HashSet<>();
-        workers.add(expectedWorker);
-        when(mockedCompany.getEmployedWorkers()).thenReturn(workers);
-        
         when(mockConnector.loadCompanyData()).thenReturn(mockedCompany);
 
         controller.start();
-        Thread.sleep(300); 
+        Thread.sleep(300);  
 
         String url = "http://localhost:" + PORT + "/api/workers/Ella";
         String json = Request.get(url).execute().returnContent().asString();
@@ -190,12 +184,8 @@ public class RestControllerTest {
         WorkerDTO retrievedWorker = gson.fromJson(json, WorkerDTO.class);
 
         assertNotNull(retrievedWorker);
-        // failing for now? unsure if getWorker is correct
-        // assertEquals("Ella", retrievedWorker.getName()); 
-        // assertEquals(85000, retrievedWorker.getSalary(), 0.001);
-        // assertNotNull(retrievedWorker.getQualifications()); 
-        // assertEquals(1, retrievedWorker.getQualifications().length); 
-        // assertTrue(Arrays.asList(retrievedWorker.getQualifications()).contains("Python")); 
+        assertEquals("Ella", retrievedWorker.getName());
+        assertEquals(85000.0, retrievedWorker.getSalary(), 0.001);  // Use double for salary
 
         verify(mockConnector, times(1)).loadCompanyData();
 
