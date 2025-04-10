@@ -1,10 +1,60 @@
 package edu.colostate.cs415.server;
 
-import org.junit.Test;
+import com.google.gson.Gson;
+import edu.colostate.cs415.db.DBConnector;
+import edu.colostate.cs415.dto.WorkerDTO;
+import edu.colostate.cs415.model.Company;
+import edu.colostate.cs415.model.Qualification;
+import edu.colostate.cs415.model.Worker;
+
+import org.apache.hc.client5.http.fluent.Request;
+import org.junit.*;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import static org.junit.Assert.*;
+import static org.mockito.Mockito.*;
 
 public class RestControllerTest {
+
+    private RestController controller;
+    private DBConnector mockConnector;
+    private static final int PORT = 4568;
+    private static final Gson gson = new Gson();
+
+    @Before
+    public void setup() {
+        mockConnector = mock(DBConnector.class);
+        controller = new RestController(PORT, mockConnector);
+    }
+
+    @After public void tearDown() {
+        controller.stop();
+    }
+
     @Test
-    public void test() {
-        assert (true);
+    public void testGetWorkersMockedCompany() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        Set<Qualification> qualifications = new HashSet<>();
+        qualifications.add(java);
+        company.createWorker("Allison", qualifications, 100000);
+        company.createWorker("Graham", qualifications, 99999);
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+        
+        String json = Request.get("http://localhost:" + PORT + "/api/workers").execute().returnContent().asString();
+
+        
+        WorkerDTO[] workers = gson.fromJson(json, WorkerDTO[].class);
+
+        assertEquals(2, workers.length);
+        Set<String> names = new HashSet<>();
+        for (WorkerDTO dto : workers) names.add(dto.getName());
+
+        assertTrue(names.contains("Allison"));
+        assertTrue(names.contains("Graham"));
     }
 }
