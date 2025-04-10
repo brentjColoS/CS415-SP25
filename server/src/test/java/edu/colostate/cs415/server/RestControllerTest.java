@@ -37,10 +37,10 @@ public class RestControllerTest {
     public void testGetWorkers_withMockedCompany() throws Exception {
         Company company = new Company("MockedCompany");
         Qualification java = company.createQualification("Java");
-        Set<Qualification> quals = new HashSet<>();
-        quals.add(java);
-        company.createWorker("Allison", quals, 100000);
-        company.createWorker("Graham", quals, 99999);
+        Set<Qualification> qualifications = new HashSet<>();
+        qualifications.add(java);
+        company.createWorker("Allison", qualifications, 100000);
+        company.createWorker("Graham", qualifications, 99999);
         when(mockConnector.loadCompanyData()).thenReturn(company);
         controller.start();
         Thread.sleep(300);
