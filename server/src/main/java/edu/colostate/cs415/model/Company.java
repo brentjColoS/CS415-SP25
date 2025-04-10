@@ -2,7 +2,6 @@ package edu.colostate.cs415.model;
 
 import java.util.Set;
 import java.util.HashSet;
-import java.lang.IllegalArgumentException;
 
 public class Company {
 
