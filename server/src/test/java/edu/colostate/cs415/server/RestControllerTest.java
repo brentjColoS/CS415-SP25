@@ -87,4 +87,26 @@ public class RestControllerTest {
         assertTrue(desc.contains("C++"));
         assertTrue(desc.contains("OOD"));
     }
+
+    @Test
+    public void testGetQualificationMockedCompany() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        Qualification Cplus = company.createQualification("C++");
+        Qualification ood = company.createQualification("OOD");
+        Set<Qualification> qualifications = new HashSet<>();
+        qualifications.add(java);
+        qualifications.add(Cplus);
+        qualifications.add(ood);
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+        
+        String json = Request.get("http://localhost:" + PORT + "/api/qualifications/Java").execute().returnContent().asString();
+
+        
+        QualificationDTO qualDTOs = gson.fromJson(json, QualificationDTO.class);
+
+        assertTrue(qualDTOs.getDescription().equals("Java"));
+    }
 }
