@@ -113,6 +113,7 @@ public class RestController {
 
             put("/start", (req, res) -> startProject(req));
             put("/unassign", (req, res) -> unassignWorker(req));
+            put("/assign", (req, res) -> assignWorker(req));
 
             
 
@@ -293,6 +294,35 @@ public class RestController {
             throw new RuntimeException("Project not found");
         }
         company.unassign(worker, project);
+        return OK;
+
+    }
+    
+    private String assignWorker(Request request){
+
+        AssignmentDTO dto = gson.fromJson(request.body(), AssignmentDTO.class);
+        Worker worker = null;
+        for (Worker w : company.getEmployedWorkers()){
+            if ( w.getName().equals(dto.getWorker())){
+                worker = w;
+                break;
+            }
+        }
+        if (worker == null){
+            throw new RuntimeException("Can't find worker");
+        }
+        
+        Project project = null;
+        for( Project p : company.getProjects()){
+            if(p.getName().equals(dto.getProject())){
+                project = p;
+                break;
+            }
+        }
+        if (project == null){
+            throw new RuntimeException("Project not found");
+        }
+        company.assign(worker, project);
         return OK;
 
     }
