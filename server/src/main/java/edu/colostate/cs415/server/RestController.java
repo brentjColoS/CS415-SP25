@@ -174,7 +174,7 @@ public class RestController {
         WorkerDTO assignmentDTO = new WorkerDTO();
         Set<Worker> workers = company.getEmployedWorkers();
         for(Worker worker : workers){
-            if(worker.getName() == name){
+            if(worker.getName().equals(name)){
                 assignmentDTO = worker.toDTO();
             }
         }
