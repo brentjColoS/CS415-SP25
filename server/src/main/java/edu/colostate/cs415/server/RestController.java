@@ -111,7 +111,7 @@ public class RestController {
                 post("/:name", (req, res) -> createProject(req));
             });
 
-            put("/start", (req, res) -> startProject(req)); // Do these need to be put into their own paths?
+            put("/start", (req, res) -> startProject(req)); // Do these need to be put into their own paths?, no read the assignment page api/start not api/company/start
             put("/unassign", (req, res) -> unassignWorker(req));
             put("/assign", (req, res) -> assignWorker(req));
             put("/finish", (req, res) -> finishProject(req));    
@@ -129,7 +129,7 @@ public class RestController {
     }
 
 
-    private QualificationDTO[] getQualifications() { //INCOMPLETE
+    private QualificationDTO[] getQualifications() { //COMPLETE
 			List<QualificationDTO> dtoList = new ArrayList<>();
 			for (Qualification qual : company.getQualifications()) {
 				QualificationDTO dto = qual.toDTO();
@@ -139,19 +139,19 @@ public class RestController {
 			}
 			return dtoList.toArray(new QualificationDTO[0]);
     }
+    
 
-    private QualificationDTO getQualification(String description) { //INCOMPLETE
-      QualificationDTO qualDTO = null;
-      for (Qualification qual : company.getQualifications()) {
-        if (qual.toString().equals(description)) {
-          qualDTO = qual.toDTO();
-          break;
+    private QualificationDTO getQualification(String description) { //COMPLETE
+        for (Qualification qual : company.getQualifications()) {
+            if (qual.toString().equals(description)) {
+                return qual.toDTO();
+            }
         }
-      }
-      return (qualDTO != null) ? qualDTO : null;
+        return null;
     }
 
-    private String createQualification(Request request) { //COMPLETE ?
+
+    private String createQualification(Request request) { //COMPLETE
       QualificationDTO assignmentDTO = gson.fromJson(request.body(), QualificationDTO.class);
       if (request.params("description").equals(assignmentDTO.getDescription())) {
         company.createQualification(assignmentDTO.getDescription());
@@ -267,6 +267,8 @@ public class RestController {
         company.start(target);
         return OK;
     }
+
+
     private String unassignWorker(Request request){
         AssignmentDTO dto = gson.fromJson(request.body(), AssignmentDTO.class);
         Worker worker = null;
@@ -292,11 +294,10 @@ public class RestController {
         }
         company.unassign(worker, project);
         return OK;
-
     }
     
-    private String assignWorker(Request request){
 
+    private String assignWorker(Request request){
         AssignmentDTO dto = gson.fromJson(request.body(), AssignmentDTO.class);
         Worker worker = null;
         for (Worker w : company.getEmployedWorkers()){
@@ -321,8 +322,8 @@ public class RestController {
         }
         company.assign(worker, project);
         return OK;
-
     }
+
     
     private String finishProject(Request request) {
         ProjectDTO dto = gson.fromJson(request.body(), ProjectDTO.class);
@@ -347,8 +348,6 @@ public class RestController {
         return OK;
     }
     
-    
-
 
     // Logs every request received
     private void logRequest(Request request, Response response) {

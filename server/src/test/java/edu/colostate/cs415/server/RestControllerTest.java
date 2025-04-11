@@ -2,6 +2,7 @@ package edu.colostate.cs415.server;
 
 import com.google.gson.Gson;
 import edu.colostate.cs415.db.DBConnector;
+import edu.colostate.cs415.dto.AssignmentDTO;
 import edu.colostate.cs415.dto.ProjectDTO;
 import edu.colostate.cs415.dto.QualificationDTO;
 import edu.colostate.cs415.dto.WorkerDTO;
@@ -10,8 +11,10 @@ import edu.colostate.cs415.model.Qualification;
 import edu.colostate.cs415.model.Worker;
 import edu.colostate.cs415.model.Project;
 import edu.colostate.cs415.model.ProjectSize;
+import edu.colostate.cs415.model.ProjectStatus;
 
 import org.apache.hc.client5.http.fluent.Request;
+import org.apache.hc.core5.http.ContentType;
 import org.junit.*;
 
 import java.util.Arrays;
@@ -202,7 +205,228 @@ public class RestControllerTest {
 
         verify(mockConnector, times(3)).loadCompanyData();
 
-       
+    @Test
+     public void testCreateWorker_Success() throws Exception {
+         Company company = new Company("MockedCompany");
+         Qualification java = company.createQualification("Java");
+         when(mockConnector.loadCompanyData()).thenReturn(company);
+         controller.start();
+         Thread.sleep(300);
+ 
+         WorkerDTO workerDTO = new WorkerDTO("Alice", 75000, 0, new String[]{}, new String[]{"Java"});
+         String requestBody = gson.toJson(workerDTO);
+ 
+         String response = Request.post("http://localhost:" + PORT + "/api/workers/Alice")
+                 .bodyString(requestBody, ContentType.APPLICATION_JSON)
+                 .execute()
+                 .returnContent()
+                 .asString();
+ 
+         assertEquals("OK", response);
+ 
+         Set<Worker> workers = company.getEmployedWorkers();
+         assertEquals(1, workers.size());
+         Worker createdWorker = workers.iterator().next();
+         assertEquals("Alice", createdWorker.getName());
+         assertEquals(75000, createdWorker.getSalary(), 0.01);
+         assertEquals(1, createdWorker.getQualifications().size());
+         assertTrue(createdWorker.getQualifications().contains(java));
+     }
+
+    @Test
+    public void testCreateQualification() throws Exception {
+        Company company = new Company("MockedCompany");
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+
+        String[] workers = {"bob"};
+        QualificationDTO qualDTO = new QualificationDTO("test", workers);
+        String requestBody = gson.toJson(qualDTO);
+
+        String response = Request.post("http://localhost:" + PORT + "/api/qualifications/test")
+        .bodyString(requestBody, ContentType.APPLICATION_JSON)
+        .execute()
+        .returnContent()
+        .asString();
+
+        assertEquals("OK", response);
+        Qualification expected = new Qualification("test");
+        assertTrue(company.getQualifications().contains(expected));
+    }
+
+    @Test
+    public void testUnassignWorkerMockedCompany() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        Set<Qualification> qualifications = new HashSet<>();
+        qualifications.add(java);
+        Project project = company.createProject("Codebase Cleanup Project", qualifications, ProjectSize.BIG);
+        Worker worker = company.createWorker("Ralph", qualifications, 99999);
+        company.assign(worker, project);
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+
+        assertTrue(project.getWorkers().contains(worker));
+        assertTrue(worker.getProjects().contains(project));
+        
+        AssignmentDTO dto = new AssignmentDTO("Ralph", "Codebase Cleanup Project");
+        String body = gson.toJson(dto);
+
+        String response = Request.put("http://localhost:" + PORT + "/api/unassign")
+        .bodyString(body, ContentType.APPLICATION_JSON)
+        .execute()
+        .returnContent()
+        .asString();
+
+        assertEquals("OK", response);
+        assertFalse(project.getWorkers().contains(worker));
+        assertFalse(worker.getProjects().contains(project));
+        assertTrue(company.getAvailableWorkers().contains(worker));
+        assertFalse(company.getAssignedWorkers().contains(worker));
+    }
+
+    @Test
+    public void testAssignWorkerMockedCompany() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        Set<Qualification> qualifications = new HashSet<>();
+        qualifications.add(java);
+        Project project = company.createProject("NASA Artemis Mission", qualifications, ProjectSize.SMALL);
+        Worker worker = company.createWorker("Buzz", qualifications, 99999);
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+
+        assertFalse(project.getWorkers().contains(worker));
+        assertTrue(company.getAvailableWorkers().contains(worker));
+        
+        AssignmentDTO dto = new AssignmentDTO("Buzz", "NASA Artemis Mission");
+        String body = gson.toJson(dto);
+
+        String response = Request.put("http://localhost:" + PORT + "/api/assign")
+        .bodyString(body, ContentType.APPLICATION_JSON)
+        .execute()
+        .returnContent()
+        .asString();
+
+        assertEquals("OK", response);
+        assertTrue(project.getWorkers().contains(worker));
+        assertTrue(worker.getProjects().contains(project));
+        assertTrue(company.getAssignedWorkers().contains(worker));
+        assertTrue(company.getAvailableWorkers().contains(worker));
+    }
+
+    @Test
+    public void testCreateProjectMockedCompany() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification qual = company.createQualification("Java");
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+
+        String name = "test";
+        ProjectSize projSize = ProjectSize.MEDIUM;
+        ProjectStatus projStatus = ProjectStatus.ACTIVE;
+        String[] workers = {"Bob"};
+        String[] qualifications = {"Java"};
+        String[] missingQualifications = {"Cpp"};
+
+        ProjectDTO projDTO = new ProjectDTO(name, projSize, projStatus, workers, qualifications, missingQualifications);
+        String requestBody = gson.toJson(projDTO);
+
+        String response = Request.post("http://localhost:" + PORT + "/api/projects/test")
+            .bodyString(requestBody, ContentType.APPLICATION_JSON)
+            .execute()
+            .returnContent()
+            .asString();
+
+        assertEquals("OK", response);
+        Set<Qualification> quals = new HashSet<>();
+        quals.add(qual);
+
+        Project expected = new Project(name, quals, projSize);
+        assertTrue(company.getProjects().contains(expected));
+    }
+
+    @Test
+    public void testFinishProjectMockedCompany() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        Set<Qualification> qualifications = new HashSet<>();
+        qualifications.add(java);
+
+        Project project = company.createProject("NASA Orion Mission", qualifications, ProjectSize.BIG);
+        Worker worker = company.createWorker("Neil", qualifications, 200000);
+
+        company.assign(worker, project);
+        company.start(project);
+
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+
+        assertEquals(ProjectStatus.ACTIVE, project.getStatus());
+        assertTrue(project.getWorkers().contains(worker));
+
+        String name = "NASA Orion Mission";
+        ProjectSize projSize = ProjectSize.BIG;
+        ProjectStatus projStatus = ProjectStatus.ACTIVE;
+        String[] quals = {"Java"};
+        String[] workers = {"Neil"};
+        String[] missingQualifications = {};
+
+        ProjectDTO dto = new ProjectDTO(name, projSize, projStatus, workers, quals, missingQualifications);
+        String body = gson.toJson(dto);
+
+        String response = Request.put("http://localhost:" + PORT + "/api/finish")
+            .bodyString(body, ContentType.APPLICATION_JSON)
+            .execute()
+            .returnContent()
+            .asString();
+
+        assertEquals("OK", response);
+        assertEquals(ProjectStatus.FINISHED, project.getStatus());
+        assertFalse(project.getWorkers().contains(worker));
+        assertFalse(company.getAssignedWorkers().contains(worker));
+        assertTrue(company.getAvailableWorkers().contains(worker));
+    }
+
+    @Test
+    public void testStartProjectMockedCompany() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        Set<Qualification> qualifications = new HashSet<>();
+        qualifications.add(java);
+
+        Project project = company.createProject("NASA Orion Mission", qualifications, ProjectSize.BIG);
+        Worker worker = company.createWorker("Neil", qualifications, 200000.0);
+
+        company.assign(worker, project);
+
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+
+        String name = "NASA Orion Mission";
+        ProjectSize projSize = ProjectSize.BIG;
+        ProjectStatus projStatus = ProjectStatus.PLANNED;
+        String[] quals = {"Java"};
+        String[] workers = {"Neil"};
+        String[] missingQualifications = {};
+
+        ProjectDTO dto = new ProjectDTO(name, projSize, projStatus, workers, quals, missingQualifications);
+        String body = gson.toJson(dto);
+
+        String response = Request.put("http://localhost:" + PORT + "/api/start")
+            .bodyString(body, ContentType.APPLICATION_JSON)
+            .execute()
+            .returnContent()
+            .asString();
+
+        assertEquals("OK", response);
+        assertEquals(ProjectStatus.ACTIVE, project.getStatus());
     }
 
 }

@@ -2,7 +2,6 @@ package edu.colostate.cs415.model;
 
 import java.util.Set;
 import java.util.HashSet;
-import java.lang.IllegalArgumentException;
 
 public class Company {
 
@@ -32,11 +31,11 @@ public class Company {
 			return false;
 		}
 		Company tmp = (Company)other;
-		if(tmp.getName() != this.name){
-			return false;
+		if(tmp.getName().equals(this.name)){
+			return true;
 		}
 		else{
-			return true;
+			return false;
 		}
 	}
 
@@ -54,15 +53,16 @@ public class Company {
 	}
 
 	public String getName() {
-		return this.name;
+		String transfer = this.name;
+		return transfer;
 	}
 
 	public Set<Worker> getEmployedWorkers() {
-		return this.employees;
+		return (new HashSet<>(this.employees));
 	}
 
 	public Set<Worker> getAvailableWorkers() {
-		return this.available;
+		return (new HashSet<>(this.available));
 	}
 
 	public Set<Worker> getUnavailableWorkers() {
@@ -76,7 +76,7 @@ public class Company {
 	}
 
 	public Set<Worker> getAssignedWorkers() {
-		return this.assigned;
+		return (new HashSet<>(this.assigned));
 	}
 
 	public Set<Worker> getUnassignedWorkers() {
@@ -91,11 +91,11 @@ public class Company {
 	}
 
 	public Set<Project> getProjects() {
-		return this.projects;
+		return (new HashSet<>(this.projects));
 	}
 
 	public Set<Qualification> getQualifications() {
-		return this.qualifications;
+		return (new HashSet<>(this.qualifications));
 	}
 
 	public Worker createWorker(String name, Set<Qualification> qualifications, double salary) {

@@ -2,7 +2,6 @@ package edu.colostate.cs415.model;
 
 import java.util.Set;
 import java.util.HashSet;
-import java.lang.IllegalArgumentException;
 
 import edu.colostate.cs415.dto.WorkerDTO;
 
@@ -26,7 +25,7 @@ public class Worker {
 			}
 		}
 		this.name = name;
-		this.qualifications = qualifications;
+		this.qualifications = new HashSet<>(qualifications);
 		this.salary = salary;
 		this.projects = new HashSet<>();
 	}
@@ -37,11 +36,11 @@ public class Worker {
 			return false;
 		}
 		Worker tmp = (Worker)other;
-		if(tmp.getName() != this.name){
-			return false;
+		if(tmp.getName().equals(this.name)){
+			return true;
 		}
 		else{
-			return true;
+			return false;
 		}
 	}
 
@@ -59,11 +58,13 @@ public class Worker {
 	}
 
 	public String getName() {
-		return this.name;
+		String transfer = this.name;
+		return transfer;
 	}
 
 	public double getSalary() {
-		return this.salary;
+		double transfer = this.salary;
+		return transfer;
 	}
 
 	public void setSalary(double salary) { //FIXED
@@ -75,7 +76,7 @@ public class Worker {
 	}
 
 	public Set<Qualification> getQualifications() { //issue?
-		return this.qualifications;
+		return (new HashSet<>(this.qualifications));
 	}
 
 	public void addQualification(Qualification qualification) { //FIXED
@@ -88,7 +89,7 @@ public class Worker {
 	}
 
 	public Set<Project> getProjects() {
-		return this.projects;
+		return (new HashSet<>(this.projects));
 	}
 
 	public void addProject(Project project) { //FIXED
@@ -131,7 +132,7 @@ public class Worker {
 		}
 	}
 	public boolean isAvailable() {
-		return this.getWorkload() < MAX_WORKLOAD; //simplified the logic
+		return (this.getWorkload() < MAX_WORKLOAD); //simplified the logic
 	}
 
 	public WorkerDTO toDTO() {

@@ -14,7 +14,7 @@ public class Project {
 	private Set<Qualification> qualifications;
 
 	public Project(String name, Set<Qualification> qualifications, ProjectSize size) {
-		if (name == null || name == "" || qualifications == null || name.trim().isEmpty()){ // Check name and quals
+		if (name == null || qualifications == null || name.trim().isEmpty()){ // Check name and quals
 			throw new IllegalArgumentException("Invalid Project Name, or Qualification set is null.");
 		}
 		if (qualifications.size() > 0) { // If qual set isn't empty
@@ -29,7 +29,7 @@ public class Project {
 		}
 		this.name = name;
 
-		this.qualifications = qualifications;
+		this.qualifications = new HashSet<>(qualifications);
 		
 		this.size = size;
 		this.workers = new HashSet<>();
@@ -42,16 +42,17 @@ public class Project {
 			return false;
 		}
 		Project oth = (Project)other;
-		if(oth.getName() != this.name){
-			return false;
-		} else {
+		if(oth.getName().equals(this.name)){
 			return true;
+		} else {
+			return false;
 		}
 	}
 
 	@Override
 	public int hashCode() {
-		return this.name.hashCode();
+		int nameHash = this.name.hashCode();
+		return nameHash;
 	}
 
 	@Override
@@ -60,15 +61,18 @@ public class Project {
 	}
 
 	public String getName() {
-		return this.name;
+		String transfer = this.name;
+		return transfer;
 	}
 
 	public ProjectSize getSize() {
-		return this.size;
+		ProjectSize transfer = this.size;
+		return transfer;
 	}
 
 	public ProjectStatus getStatus() {
-		return this.status;
+		ProjectStatus transfer = this.status;
+		return transfer;
 	}
 
 	public void setStatus(ProjectStatus status) {
@@ -91,7 +95,7 @@ public class Project {
 	}
 
 	public Set<Worker> getWorkers() {
-		return this.workers;
+		return (new HashSet<>(this.workers));
 	}
 
 	public void removeAllWorkers() {
@@ -99,7 +103,7 @@ public class Project {
 	}
 
 	public Set<Qualification> getRequiredQualifications() {
-		return this.qualifications;
+		return (new HashSet<>(this.qualifications));
 	}
 
 	public void addQualification(Qualification qualification) {
