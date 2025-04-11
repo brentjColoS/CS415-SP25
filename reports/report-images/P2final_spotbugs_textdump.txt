@@ -1,0 +1,77 @@
+tokyo:~/Documents/CS415/t11/server$ mvn spotbugs:check
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for edu.colostate.cs415:company_management:jar:1.0-SNAPSHOT
+[WARNING] 'dependencies.dependency.systemPath' for evosuite:evosuite:jar should not point at files within the project directory, ${project.basedir}/tools/evosuite-1.0.6.jar will be unresolvable by dependent projects @ line 43, column 16
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] ---------------< edu.colostate.cs415:company_management >---------------
+[INFO] Building company_management 1.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spotbugs-maven-plugin:4.8.3.0:check (default-cli) > :spotbugs @ company_management >>>
+[INFO] 
+[INFO] --- spotbugs-maven-plugin:4.8.3.0:spotbugs (spotbugs) @ company_management ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+[INFO] 
+[INFO] <<< spotbugs-maven-plugin:4.8.3.0:check (default-cli) < :spotbugs @ company_management <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs-maven-plugin:4.8.3.0:check (default-cli) @ company_management ---
+[INFO] BugInstance size is 29
+[INFO] Error size is 0
+[INFO] Total bugs: 29
+[ERROR] High: Found reliance on default encoding in edu.colostate.cs415.Main.main(String[]): new java.util.Scanner(InputStream) [edu.colostate.cs415.Main] At Main.java:[line 13] DM_DEFAULT_ENCODING
+[ERROR] High: Invocation of toString on getMissingQualifications() in edu.colostate.cs415.dto.ProjectDTO.toString() [edu.colostate.cs415.dto.ProjectDTO] At ProjectDTO.java:[line 131] DMI_INVOKING_TOSTRING_ON_ARRAY
+[ERROR] High: Invocation of toString on getQualifications() in edu.colostate.cs415.dto.ProjectDTO.toString() [edu.colostate.cs415.dto.ProjectDTO] At ProjectDTO.java:[line 130] DMI_INVOKING_TOSTRING_ON_ARRAY
+[ERROR] High: Invocation of toString on getWorkers() in edu.colostate.cs415.dto.ProjectDTO.toString() [edu.colostate.cs415.dto.ProjectDTO] At ProjectDTO.java:[line 129] DMI_INVOKING_TOSTRING_ON_ARRAY
+[ERROR] Medium: edu.colostate.cs415.dto.ProjectDTO.getMissingQualifications() may expose internal representation by returning ProjectDTO.missingQualifications [edu.colostate.cs415.dto.ProjectDTO] At ProjectDTO.java:[line 70] EI_EXPOSE_REP
+[ERROR] Medium: edu.colostate.cs415.dto.ProjectDTO.getQualifications() may expose internal representation by returning ProjectDTO.qualifications [edu.colostate.cs415.dto.ProjectDTO] At ProjectDTO.java:[line 62] EI_EXPOSE_REP
+[ERROR] Medium: edu.colostate.cs415.dto.ProjectDTO.getWorkers() may expose internal representation by returning ProjectDTO.workers [edu.colostate.cs415.dto.ProjectDTO] At ProjectDTO.java:[line 54] EI_EXPOSE_REP
+[ERROR] Medium: new edu.colostate.cs415.dto.ProjectDTO(String, ProjectSize, ProjectStatus, String[], String[], String[]) may expose internal representation by storing an externally mutable object into ProjectDTO.missingQualifications [edu.colostate.cs415.dto.ProjectDTO] At ProjectDTO.java:[line 26] EI_EXPOSE_REP2
+[ERROR] Medium: new edu.colostate.cs415.dto.ProjectDTO(String, ProjectSize, ProjectStatus, String[], String[], String[]) may expose internal representation by storing an externally mutable object into ProjectDTO.qualifications [edu.colostate.cs415.dto.ProjectDTO] At ProjectDTO.java:[line 25] EI_EXPOSE_REP2
+[ERROR] Medium: new edu.colostate.cs415.dto.ProjectDTO(String, ProjectSize, ProjectStatus, String[], String[], String[]) may expose internal representation by storing an externally mutable object into ProjectDTO.workers [edu.colostate.cs415.dto.ProjectDTO] At ProjectDTO.java:[line 24] EI_EXPOSE_REP2
+[ERROR] Medium: edu.colostate.cs415.dto.ProjectDTO.setMissingQualifications(String[]) may expose internal representation by storing an externally mutable object into ProjectDTO.missingQualifications [edu.colostate.cs415.dto.ProjectDTO] At ProjectDTO.java:[line 74] EI_EXPOSE_REP2
+[ERROR] Medium: edu.colostate.cs415.dto.ProjectDTO.setQualifications(String[]) may expose internal representation by storing an externally mutable object into ProjectDTO.qualifications [edu.colostate.cs415.dto.ProjectDTO] At ProjectDTO.java:[line 66] EI_EXPOSE_REP2
+[ERROR] Medium: edu.colostate.cs415.dto.ProjectDTO.setWorkers(String[]) may expose internal representation by storing an externally mutable object into ProjectDTO.workers [edu.colostate.cs415.dto.ProjectDTO] At ProjectDTO.java:[line 58] EI_EXPOSE_REP2
+[ERROR] High: Invocation of toString on getWorkers() in edu.colostate.cs415.dto.QualificationDTO.toString() [edu.colostate.cs415.dto.QualificationDTO] At QualificationDTO.java:[line 63] DMI_INVOKING_TOSTRING_ON_ARRAY
+[ERROR] Medium: edu.colostate.cs415.dto.QualificationDTO.getWorkers() may expose internal representation by returning QualificationDTO.workers [edu.colostate.cs415.dto.QualificationDTO] At QualificationDTO.java:[line 26] EI_EXPOSE_REP
+[ERROR] Medium: new edu.colostate.cs415.dto.QualificationDTO(String, String[]) may expose internal representation by storing an externally mutable object into QualificationDTO.workers [edu.colostate.cs415.dto.QualificationDTO] At QualificationDTO.java:[line 14] EI_EXPOSE_REP2
+[ERROR] Medium: edu.colostate.cs415.dto.QualificationDTO.setWorkers(String[]) may expose internal representation by storing an externally mutable object into QualificationDTO.workers [edu.colostate.cs415.dto.QualificationDTO] At QualificationDTO.java:[line 30] EI_EXPOSE_REP2
+[ERROR] High: Invocation of toString on getProjects() in edu.colostate.cs415.dto.WorkerDTO.toString() [edu.colostate.cs415.dto.WorkerDTO] At WorkerDTO.java:[line 110] DMI_INVOKING_TOSTRING_ON_ARRAY
+[ERROR] High: Invocation of toString on getQualifications() in edu.colostate.cs415.dto.WorkerDTO.toString() [edu.colostate.cs415.dto.WorkerDTO] At WorkerDTO.java:[line 111] DMI_INVOKING_TOSTRING_ON_ARRAY
+[ERROR] Medium: edu.colostate.cs415.dto.WorkerDTO.getProjects() may expose internal representation by returning WorkerDTO.projects [edu.colostate.cs415.dto.WorkerDTO] At WorkerDTO.java:[line 48] EI_EXPOSE_REP
+[ERROR] Medium: edu.colostate.cs415.dto.WorkerDTO.getQualifications() may expose internal representation by returning WorkerDTO.qualifications [edu.colostate.cs415.dto.WorkerDTO] At WorkerDTO.java:[line 56] EI_EXPOSE_REP
+[ERROR] Medium: new edu.colostate.cs415.dto.WorkerDTO(String, double, int, String[], String[]) may expose internal representation by storing an externally mutable object into WorkerDTO.projects [edu.colostate.cs415.dto.WorkerDTO] At WorkerDTO.java:[line 19] EI_EXPOSE_REP2
+[ERROR] Medium: new edu.colostate.cs415.dto.WorkerDTO(String, double, int, String[], String[]) may expose internal representation by storing an externally mutable object into WorkerDTO.qualifications [edu.colostate.cs415.dto.WorkerDTO] At WorkerDTO.java:[line 20] EI_EXPOSE_REP2
+[ERROR] Medium: edu.colostate.cs415.dto.WorkerDTO.setProjects(String[]) may expose internal representation by storing an externally mutable object into WorkerDTO.projects [edu.colostate.cs415.dto.WorkerDTO] At WorkerDTO.java:[line 52] EI_EXPOSE_REP2
+[ERROR] Medium: edu.colostate.cs415.dto.WorkerDTO.setQualifications(String[]) may expose internal representation by storing an externally mutable object into WorkerDTO.qualifications [edu.colostate.cs415.dto.WorkerDTO] At WorkerDTO.java:[line 60] EI_EXPOSE_REP2
+[ERROR] Medium: Exception thrown in class edu.colostate.cs415.model.Company at new edu.colostate.cs415.model.Company(String) will leave the constructor. The object under construction remains partially initialized and may be vulnerable to Finalizer attacks. [edu.colostate.cs415.model.Company, edu.colostate.cs415.model.Company] At Company.java:[line 17]At Company.java:[line 17] CT_CONSTRUCTOR_THROW
+[ERROR] Medium: Exception thrown in class edu.colostate.cs415.model.Project at new edu.colostate.cs415.model.Project(String, Set, ProjectSize) will leave the constructor. The object under construction remains partially initialized and may be vulnerable to Finalizer attacks. [edu.colostate.cs415.model.Project, edu.colostate.cs415.model.Project] At Project.java:[line 18]At Project.java:[line 18] CT_CONSTRUCTOR_THROW
+[ERROR] Medium: Exception thrown in class edu.colostate.cs415.model.Qualification at new edu.colostate.cs415.model.Qualification(String) will leave the constructor. The object under construction remains partially initialized and may be vulnerable to Finalizer attacks. [edu.colostate.cs415.model.Qualification, edu.colostate.cs415.model.Qualification] At Qualification.java:[line 15]At Qualification.java:[line 15] CT_CONSTRUCTOR_THROW
+[ERROR] Medium: Exception thrown in class edu.colostate.cs415.model.Worker at new edu.colostate.cs415.model.Worker(String, Set, double) will leave the constructor. The object under construction remains partially initialized and may be vulnerable to Finalizer attacks. [edu.colostate.cs415.model.Worker, edu.colostate.cs415.model.Worker] At Worker.java:[line 20]At Worker.java:[line 20] CT_CONSTRUCTOR_THROW
+[INFO] 
+
+
+To see bug detail using the Spotbugs GUI, use the following command "mvn spotbugs:gui"
+
+
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.270 s
+[INFO] Finished at: 2025-04-10T21:32:29-06:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal com.github.spotbugs:spotbugs-maven-plugin:4.8.3.0:check (default-cli) on project company_management: failed with 29 bugs and 0 errors  -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
