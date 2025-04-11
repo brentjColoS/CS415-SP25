@@ -167,29 +167,42 @@ public class RestControllerTest {
         assertTrue(projDTO.getName().equals("accounting"));
     }
     
-        @Test
+    @Test
     public void testGetWorkerMockedCompany() throws Exception {
-        Company mockedCompany = new Company("MockedCompany");
-        mockedCompany.createQualification("Python");
-        mockedCompany.createWorker("Ella", new HashSet<>(Arrays.asList(new Qualification("Python"))), 85000.0);
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        Qualification Cplus = company.createQualification("C++");
+        Qualification ood = company.createQualification("OOD");
+        Set<Qualification> qualifications = new HashSet<>();
+        qualifications.add(java);
+        qualifications.add(Cplus);
+        qualifications.add(ood);
+        Project game = company.createProject("game", qualifications, ProjectSize.MEDIUM);
+        Project accounting = company.createProject("accounting", qualifications, ProjectSize.MEDIUM);
+        Worker worker1 = company.createWorker("Ella", qualifications, 100000);
+        Worker worker2 = company.createWorker("Graham", qualifications, 99999);
 
-        when(mockConnector.loadCompanyData()).thenReturn(mockedCompany);
+        // company.assign(worker2, game);
+        // company.assign(worker1,accounting);
+        
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+   
 
         controller.start();
-        Thread.sleep(300);  
-
+    
         String url = "http://localhost:" + PORT + "/api/workers/Ella";
         String json = Request.get(url).execute().returnContent().asString();
 
         WorkerDTO retrievedWorker = gson.fromJson(json, WorkerDTO.class);
 
+
         assertNotNull(retrievedWorker);
         assertEquals("Ella", retrievedWorker.getName());
-        assertEquals(85000.0, retrievedWorker.getSalary(), 0.001);  // Use double for salary
+        assertEquals(100000.0, retrievedWorker.getSalary(), 0.001);  // Use double for salary
 
-        verify(mockConnector, times(1)).loadCompanyData();
+        verify(mockConnector, times(3)).loadCompanyData();
 
-        controller.stop();
+       
     }
 
 }
