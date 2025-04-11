@@ -314,5 +314,47 @@ public class RestControllerTest {
         assertTrue(company.getProjects().contains(expected));
     }
 
+    @Test
+    public void testFinishProjectMockedCompany() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        Set<Qualification> qualifications = new HashSet<>();
+        qualifications.add(java);
+
+        Project project = company.createProject("NASA Orion Mission", qualifications, ProjectSize.BIG);
+        Worker worker = company.createWorker("Neil", qualifications, 200000);
+
+        company.assign(worker, project);
+        company.start(project);
+
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+        controller.start();
+        Thread.sleep(300);
+
+        assertEquals(ProjectStatus.ACTIVE, project.getStatus());
+        assertTrue(project.getWorkers().contains(worker));
+
+        String name = "NASA Orion Mission";
+        ProjectSize projSize = ProjectSize.BIG;
+        ProjectStatus projStatus = ProjectStatus.ACTIVE;
+        String[] quals = {"Java"};
+        String[] workers = {"Neil"};
+        String[] missingQualifications = {};
+
+        ProjectDTO dto = new ProjectDTO(name, projSize, projStatus, workers, quals, missingQualifications);
+        String body = gson.toJson(dto);
+
+        String response = Request.put("http://localhost:" + PORT + "/api/finish")
+            .bodyString(body, ContentType.APPLICATION_JSON)
+            .execute()
+            .returnContent()
+            .asString();
+
+        assertEquals("OK", response);
+        assertEquals(ProjectStatus.FINISHED, project.getStatus());
+        assertFalse(project.getWorkers().contains(worker));
+        assertFalse(company.getAssignedWorkers().contains(worker));
+        assertTrue(company.getAvailableWorkers().contains(worker));
+    }
 
 }
