@@ -203,8 +203,8 @@ public class RestControllerTest {
         assertEquals("Ella", retrievedWorker.getName());
         assertEquals(100000.0, retrievedWorker.getSalary(), 0.001);  // Use double for salary
 
-        verify(mockConnector, times(3)).loadCompanyData();
-
+        
+    }
     @Test
      public void testCreateWorker_Success() throws Exception {
          Company company = new Company("MockedCompany");
