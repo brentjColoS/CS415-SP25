@@ -139,6 +139,7 @@ public class RestController {
 			}
 			return dtoList.toArray(new QualificationDTO[0]);
     }
+    
 
     private QualificationDTO getQualification(String description) { //COMPLETE
         for (Qualification qual : company.getQualifications()) {
@@ -148,6 +149,7 @@ public class RestController {
         }
         return null;
     }
+
 
     private String createQualification(Request request) { //COMPLETE
       QualificationDTO assignmentDTO = gson.fromJson(request.body(), QualificationDTO.class);
@@ -265,6 +267,8 @@ public class RestController {
         company.start(target);
         return OK;
     }
+
+
     private String unassignWorker(Request request){
         AssignmentDTO dto = gson.fromJson(request.body(), AssignmentDTO.class);
         Worker worker = null;
@@ -290,11 +294,10 @@ public class RestController {
         }
         company.unassign(worker, project);
         return OK;
-
     }
     
-    private String assignWorker(Request request){
 
+    private String assignWorker(Request request){
         AssignmentDTO dto = gson.fromJson(request.body(), AssignmentDTO.class);
         Worker worker = null;
         for (Worker w : company.getEmployedWorkers()){
@@ -319,8 +322,8 @@ public class RestController {
         }
         company.assign(worker, project);
         return OK;
-
     }
+
     
     private String finishProject(Request request) {
         ProjectDTO dto = gson.fromJson(request.body(), ProjectDTO.class);
@@ -345,8 +348,6 @@ public class RestController {
         return OK;
     }
     
-    
-
 
     // Logs every request received
     private void logRequest(Request request, Response response) {
