@@ -199,21 +199,26 @@ public class RestController {
     }
 
 
-    private String createProject(Request request) { //COMPLETE
+    private String createProject(Request request) {
         ProjectDTO assignmentDTO = gson.fromJson(request.body(), ProjectDTO.class);
         if (request.params("name").equals(assignmentDTO.getName())) {
             String[] qualificationStrings = assignmentDTO.getQualifications();
             Set<Qualification> qualifications = company.getQualifications();
             Set<Qualification> projectQualifications = new HashSet<>();
-            for (String qualificationString : qualificationStrings){
+            for (String qualificationString : qualificationStrings) {
                 Qualification temp = new Qualification(qualificationString);
-                if(qualifications.contains(temp)){
+                if (qualifications.contains(temp)) {
                     projectQualifications.add(temp);
                 }
             }
+            // Validate project size
+            if (assignmentDTO.getSize() == null) {
+                throw new RuntimeException("Invalid project size");
+            }
             company.createProject(assignmentDTO.getName(), projectQualifications, assignmentDTO.getSize());
-        } else
-            throw new RuntimeException("Worker failed to create.");
+        } else {
+            throw new RuntimeException("Project failed to create."); // Corrected error message "project" instead of "worker"
+        }
         return OK;
     }
 
