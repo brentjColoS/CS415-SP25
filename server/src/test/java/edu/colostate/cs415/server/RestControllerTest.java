@@ -9,13 +9,16 @@ import edu.colostate.cs415.dto.WorkerDTO;
 import edu.colostate.cs415.model.Company;
 import edu.colostate.cs415.model.Qualification;
 import edu.colostate.cs415.model.Worker;
+import spark.Spark;
 import edu.colostate.cs415.model.Project;
 import edu.colostate.cs415.model.ProjectSize;
 import edu.colostate.cs415.model.ProjectStatus;
 
-import org.apache.hc.clients.http.io.ResponseHandler;
+
+
 import org.apache.hc.client5.http.fluent.Request;
 import org.apache.hc.client5.http.fluent.Response;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
 import org.apache.hc.core5.http.ContentType;
 import org.apache.hc.core5.http.HttpStatus;
 import org.apache.hc.core5.http.io.entity.EntityUtils;
@@ -238,48 +241,42 @@ public class RestControllerTest {
          assertTrue(createdWorker.getQualifications().contains(java));
      }
 
-     @Test
-     public void testCreateProject_InvalidSize() throws Exception {
-         Company company = new Company("MockedCompany");
-         Qualification java = company.createQualification("Java");
-         when(mockConnector.loadCompanyData()).thenReturn(company);
-     
-         ProjectDTO projectDTO = new ProjectDTO();
-         projectDTO.setName("InvalidProject");
-         projectDTO.setSize(null); // test invalid size 
-         projectDTO.setQualifications(new String[]{"Java"});
-         projectDTO.setStatus(ProjectStatus.PLANNED);
-         projectDTO.setWorkers(new String[]{});
-         projectDTO.setMissingQualifications(new String[]{});
-         String requestBody = gson.toJson(projectDTO);
-     
-         class TestResult {
-             int statusCode;
-             String body;
-     
-             TestResult(int statusCode, String body) {
-                 this.statusCode = statusCode;
-                 this.body = body;
-             }
-         }
-     
-         controller.start();
-         Thread.sleep(300);
-         TestResult result = Request.post("http://localhost:" + PORT + "/api/projects/InvalidProject")
-                 .bodyString(requestBody, ContentType.APPLICATION_JSON)
-                 .execute(new ResponseHandler<TestResult>() {
-                     @Override
-                     public TestResult handleResponse(org.apache.hc.core5.http.HttpResponse httpResponse) throws IOException {
-                         int statusCode = httpResponse.getCode();
-                         String body = (httpResponse.getEntity() != null) ? EntityUtils.toString(httpResponse.getEntity()) : "";
-                         return new TestResult(statusCode, body);
-                     }
-                 });
-     
-         
-         assertEquals(HttpStatus.SC_INTERNAL_SERVER_ERROR, result.statusCode);
-         assertEquals("KO", result.body);
-     }
+    @Test
+    public void testCreateProject_InvalidSize() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+
+        controller.start();
+        Thread.sleep(300);
+
+        ProjectDTO projectDTO = new ProjectDTO();
+        projectDTO.setName("InvalidProject");
+        projectDTO.setSize(null); // Invalid size
+        projectDTO.setQualifications(new String[]{"Java"});
+        projectDTO.setStatus(ProjectStatus.PLANNED);
+        projectDTO.setWorkers(new String[]{});
+        projectDTO.setMissingQualifications(new String[]{});
+
+        String requestBody = gson.toJson(projectDTO);
+
+        org.apache.hc.client5.http.classic.methods.HttpPost post =
+            new org.apache.hc.client5.http.classic.methods.HttpPost("http://localhost:" + PORT + "/api/projects/InvalidProject");
+        post.setEntity(new org.apache.hc.core5.http.io.entity.StringEntity(requestBody, ContentType.APPLICATION_JSON));
+
+        org.apache.hc.client5.http.impl.classic.CloseableHttpClient client =
+            org.apache.hc.client5.http.impl.classic.HttpClients.createDefault();
+        CloseableHttpResponse response = client.execute(post);
+
+        int statusCode = response.getCode();
+        String body = EntityUtils.toString(response.getEntity());
+
+        client.close();
+
+        assertEquals(HttpStatus.SC_INTERNAL_SERVER_ERROR, statusCode);
+        assertEquals("KO", body);
+    }
+
         
 
     @Test
