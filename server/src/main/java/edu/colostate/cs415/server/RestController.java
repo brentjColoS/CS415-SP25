@@ -151,9 +151,10 @@ public class RestController {
         for(Worker worker : workers){
             if(worker.getName().equals(name)){
                 assignmentDTO = worker.toDTO();
+                return assignmentDTO;
             }
         }
-        return assignmentDTO;
+        throw new RuntimeException("Worker name is not in Company.");
     }
 
 

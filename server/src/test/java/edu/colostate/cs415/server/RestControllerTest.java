@@ -15,7 +15,7 @@ import edu.colostate.cs415.model.ProjectSize;
 import edu.colostate.cs415.model.ProjectStatus;
 
 
-
+import org.apache.hc.client5.http.HttpResponseException;
 import org.apache.hc.client5.http.fluent.Request;
 import org.apache.hc.client5.http.fluent.Response;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
@@ -210,9 +210,42 @@ public class RestControllerTest {
         assertNotNull(retrievedWorker);
         assertEquals("Ella", retrievedWorker.getName());
         assertEquals(100000.0, retrievedWorker.getSalary(), 0.001);  // Use double for salary
-
-        
     }
+
+    @Test(expected = HttpResponseException.class)  // Worker isn't in company
+    public void testGetWorkerNotInMockedCompany() throws Exception {
+        Company company = new Company("MockedCompany");
+        Qualification java = company.createQualification("Java");
+        Qualification Cplus = company.createQualification("C++");
+        Qualification ood = company.createQualification("OOD");
+        Set<Qualification> qualifications = new HashSet<>();
+        qualifications.add(java);
+        qualifications.add(Cplus);
+        qualifications.add(ood);
+        Project game = company.createProject("game", qualifications, ProjectSize.MEDIUM);
+        Project accounting = company.createProject("accounting", qualifications, ProjectSize.MEDIUM);
+        //Worker worker1 = company.createWorker("Ella", qualifications, 100000);
+        Worker worker2 = company.createWorker("Graham", qualifications, 99999);
+
+        // company.assign(worker2, game);
+        // company.assign(worker1,accounting);
+        
+        when(mockConnector.loadCompanyData()).thenReturn(company);
+   
+
+        controller.start();
+    
+        String url = "http://localhost:" + PORT + "/api/workers/Ella";
+        String json = Request.get(url).execute().returnContent().asString();
+
+        WorkerDTO retrievedWorker = gson.fromJson(json, WorkerDTO.class);
+
+
+        assertNotNull(retrievedWorker);
+        assertEquals("Ella", retrievedWorker.getName());
+        assertEquals(100000.0, retrievedWorker.getSalary(), 0.001);  // Use double for salary
+    }
+
     @Test
      public void testCreateWorker_Success() throws Exception {
          Company company = new Company("MockedCompany");
