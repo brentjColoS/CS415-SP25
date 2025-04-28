@@ -31,3 +31,9 @@ export function assignWorker(workerName, projectName) {
       project: projectName
     }).then((res) => JSON.parse(res.request.response));
 }
+
+// project
+export function startProject(projectName) {
+    return axios.put(SERVER_ADDRESS + 'start', { name: projectName })
+      .then((res) => JSON.parse(res.request.response));
+}
