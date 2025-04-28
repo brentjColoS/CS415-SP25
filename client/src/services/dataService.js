@@ -13,3 +13,21 @@ export function getQualifications() {
 export function createQualification(description) {
     return axios.post(SERVER_ADDRESS + 'qualifications/' + description, { description: description })
 }
+
+// WORKERS
+export function getWorkers() {
+    return axios.get(SERVER_ADDRESS + 'workers')
+      .then((res) => JSON.parse(res.request.response));
+}
+  
+export function createWorker(workerData) {
+    return axios.post(SERVER_ADDRESS + 'workers/' + workerData.name, workerData)
+      .then((res) => JSON.parse(res.request.response));
+}
+  
+export function assignWorker(workerName, projectName) {
+    return axios.put(SERVER_ADDRESS + 'assign', {
+      worker: workerName,
+      project: projectName
+    }).then((res) => JSON.parse(res.request.response));
+}
