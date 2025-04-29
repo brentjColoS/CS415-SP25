@@ -37,3 +37,8 @@ export function startProject(projectName) {
     return axios.put(SERVER_ADDRESS + 'start', { name: projectName })
       .then((res) => JSON.parse(res.request.response));
 }
+
+export function getProjects() {
+    return axios.get(SERVER_ADDRESS + 'projects')
+      .then((res) => JSON.parse(res.request.response).sort((a, b) => a.name.localeCompare(b.name)));
+}
