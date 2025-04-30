@@ -13,9 +13,7 @@ import axios from 'axios';
         { name: 'Project B', size: 'MEDIUM', status: 'PLANNED', workers: ['Alice'], qualifications: ['Java'] },
         { name: 'Project A', size: 'BIG', status: 'ACTIVE', workers: ['Bob'], qualifications: ['Python'] },
       ];
-      axios.get.mockResolvedValue({
-        request: { response: JSON.stringify(mockProjects) },
-      });
+      axios.get.mockResolvedValue({ data: mockProjects });
 
       const result = await getProjects();
 
@@ -31,25 +29,5 @@ import axios from 'axios';
 
       await expect(getProjects()).rejects.toThrow('Network error');
       expect(axios.get).toHaveBeenCalledWith('http://localhost:4567/api/projects');
-    });
-
-    test('getProjects with res.data (alternative)', async () => {
-      const mockProjects = [
-        { name: 'Project B', size: 'MEDIUM', status: 'PLANNED', workers: ['Alice'], qualifications: ['Java'] },
-        { name: 'Project A', size: 'BIG', status: 'ACTIVE', workers: ['Bob'], qualifications: ['Python'] },
-      ];
-      axios.get.mockResolvedValue({ data: mockProjects });
-
-      jest.spyOn(axios, 'get').mockImplementationOnce(() =>
-        Promise.resolve({ data: mockProjects })
-      );
-
-      const result = await getProjects();
-
-      expect(axios.get).toHaveBeenCalledWith('http://localhost:4567/api/projects');
-      expect(result).toEqual([
-        { name: 'Project A', size: 'BIG', status: 'ACTIVE', workers: ['Bob'], qualifications: ['Python'] },
-        { name: 'Project B', size: 'MEDIUM', status: 'PLANNED', workers: ['Alice'], qualifications: ['Java'] },
-      ]);
     });
   });
