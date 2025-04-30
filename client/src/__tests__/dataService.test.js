@@ -8,10 +8,10 @@ import axios from 'axios';
       jest.clearAllMocks();
     });
 
-    test('getProjects fetches and sorts projects', async () => {
+    test('getProjects fetches and sorts projects by name', async () => {
       const mockProjects = [
-        { name: 'Project B', size: 'MEDIUM', status: 'PLANNED', workers: ['Alice'], qualifications: ['Java'] },
-        { name: 'Project A', size: 'BIG', status: 'ACTIVE', workers: ['Bob'], qualifications: ['Python'] },
+        { name: 'Website Redesign', size: 'LARGE', status: 'IN_PROGRESS', workers: ['Sarah', 'Mike'], qualifications: ['React', 'CSS'] },
+        { name: 'Inventory System', size: 'MEDIUM', status: 'PLANNED', workers: ['Emma'], qualifications: ['SQL', 'Java'] },
       ];
       axios.get.mockResolvedValue({ data: mockProjects });
 
@@ -19,15 +19,15 @@ import axios from 'axios';
 
       expect(axios.get).toHaveBeenCalledWith('http://localhost:4567/api/projects');
       expect(result).toEqual([
-        { name: 'Project A', size: 'BIG', status: 'ACTIVE', workers: ['Bob'], qualifications: ['Python'] },
-        { name: 'Project B', size: 'MEDIUM', status: 'PLANNED', workers: ['Alice'], qualifications: ['Java'] },
+        { name: 'Inventory System', size: 'MEDIUM', status: 'PLANNED', workers: ['Emma'], qualifications: ['SQL', 'Java'] },
+        { name: 'Website Redesign', size: 'LARGE', status: 'IN_PROGRESS', workers: ['Sarah', 'Mike'], qualifications: ['React', 'CSS'] },
       ]);
     });
 
     test('getProjects handles errors', async () => {
-      axios.get.mockRejectedValue(new Error('Network error'));
+      axios.get.mockRejectedValue(new Error('Failed to connect to server'));
 
-      await expect(getProjects()).rejects.toThrow('Network error');
+      await expect(getProjects()).rejects.toThrow('Failed to connect to server');
       expect(axios.get).toHaveBeenCalledWith('http://localhost:4567/api/projects');
     });
   });
