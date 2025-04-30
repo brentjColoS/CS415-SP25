@@ -1,5 +1,5 @@
 Test Scenarios
-Use Case 3: View Company Projects
+Use Case: View Company Projects
 
 Test: Get all projects
 Description: Fetch the list of company projects and verify they are sorted by name.
@@ -20,6 +20,3 @@ Description: Verify error handling when the server is unreachable.
 Input: API throws an error (e.g., "Failed to connect to server")
 Action: Call getProjects()
 Outcome: Rejects with error message: "Failed to connect to server"
-
-
-
