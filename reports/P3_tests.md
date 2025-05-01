@@ -20,3 +20,54 @@ Description: Verify error handling when the server is unreachable.
 Input: API throws an error (e.g., "Failed to connect to server")
 Action: Call getProjects()
 Outcome: Rejects with error message: "Failed to connect to server"
+
+
+// worker test
+
+Test : Create a new worker
+Description: Successfully create a new worker with name, salary, and qualifications.
+Input: Name: "bobby", Salary: 55000, Qualifications: "React, SQL"
+Action: Submit the create worker form
+Outcome: API returns success; alert shows “Worker created successfully!”; 
+
+Test: Create a new worker with large salary
+Description: Successfully create a new worker with name, very large salary, and qualifications.
+Input: Name: "Bobby", Salary: 9999999, Qualifications: "React, SQL"
+Action: Submit the create worker form
+Outcome: API returns success; alert shows “Worker created successfully!”;
+
+Test : Handle missing name or salary
+Description: Check that the system blocks worker creation if name or salary is missing.
+Input: Leave name or salary empty in the form
+Action: Submit the create worker form
+Outcome: Alert shows “Need name and salary.”; no API call is made.
+
+Test : Assign worker to project
+Description: Assign a worker to a project using project ID.
+Input: Select worker “Alice”; enter Project ID: 123
+Action: Click “Assign to Project”
+Outcome: API returns success; alert shows “Assigned.”
+
+Test : Handle missing project ID on assignment
+Description: Check that assignment fails if no project ID is entered.
+Input: Leave Project ID blank; select worker “Alice”
+Action: Click “Assign to Project”
+Outcome: Alert shows “Need project ID”; no API call is made.
+
+Test : Handle API failure on worker creation
+Description: Verify error handling when API fails during worker creation.
+Input: Name: "Alex", Salary: 200, Qualifications: "React, SQL"; API returns error
+Action: Submit the create worker form
+Outcome: Alert shows “Failed to create worker.”
+
+Test : Assign worker with invalid project
+Description: Check that non-numeric project IDs are caught.
+Input: Select worker “Tommy”; enter Project “ABC”
+Action: Click “Assign to Project”
+Outcome: alert shows “Invalid project ID”;
+
+Test: Assign worker with multiple qualifications to project
+Description: Successfully assign a worker who has multiple qualifications to a project using project ID.
+Input: Select worker “Charlie” (qualifications: React, SQL, Java, Python, Ruby, C++); enter Project ID: 456
+Action: Click “Assign to Project”
+Outcome: API returns success; alert shows “Assigned.”
