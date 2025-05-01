@@ -21,8 +21,7 @@ Input: API throws an error (e.g., "Failed to connect to server")
 Action: Call getProjects()
 Outcome: Rejects with error message: "Failed to connect to server"
 
-
-// worker test
+Worker test
 
 Test : Create a new worker
 Description: Successfully create a new worker with name, salary, and qualifications.
@@ -71,3 +70,23 @@ Description: Successfully assign a worker who has multiple qualifications to a p
 Input: Select worker “Charlie” (qualifications: React, SQL, Java, Python, Ruby, C++); enter Project ID: 456
 Action: Click “Assign to Project”
 Outcome: API returns success; alert shows “Assigned.”
+
+Manage Qualifications
+
+Test: Create a new skill 
+Description: Successfully create a new skill for worker assignments. 
+Input: Skill name: "Java" 
+Action: Submit the create qualification form 
+Outcome: API returns success; alert shows “Skill created successfully!”
+
+Test: Handle duplicate skill 
+Description: Check that the system blocks creating a skill that already exists. 
+Input: Skill name: "Java" (already exists) 
+Action: Submit the create qualification form 
+Outcome: Alert shows “Skill already exists.” and API call fails.
+
+Test: Handle empty skill name 
+Description: Check that the system blocks creating a skill with an empty name. 
+Input: Skill name: "" (empty) 
+Action: Submit the create qualification form 
+Outcome: Alert shows “Skill name cannot be empty.” and no API call is made.
