@@ -95,6 +95,8 @@ Input: Select worker “Bob”; enter Project ID: “ABCabcEFGefgjaasiawdi”
 Action: Click Unassign from Project
 Outcome: Alert shows “Invalid project ID”; no API call is made.
 
+end of unassign
+
 Manage Qualifications
 
 Test: Create a new skill 
