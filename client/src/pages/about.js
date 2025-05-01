@@ -3,7 +3,7 @@ import { pageStyle } from '../utils/styles'
 const About = () => {
     return (
         <div style={pageStyle}>
-            <div style={{ 'text-align': 'center' }}>
+            <div style={{ 'textAlign': 'center' }}>
                 <h1>Company Management</h1>
                 <br />
                 <h3>
