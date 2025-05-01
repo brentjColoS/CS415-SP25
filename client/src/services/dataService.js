@@ -17,26 +17,27 @@ export function createQualification(description) {
 // WORKERS
 export function getWorkers() {
     return axios.get(SERVER_ADDRESS + 'workers')
-      .then((res) => JSON.parse(res.request.response));
+      .then((res) => res.data.sort((a, b) => a.name.localeCompare(b.name)));
+
 }
   
 export function createWorker(workerData) {
     return axios.post(SERVER_ADDRESS + 'workers/' + workerData.name, workerData)
-      .then((res) => JSON.parse(res.request.response));
+      .then((res) => res.data);
 }
   
 export function assignWorker(workerName, projectName) {
     return axios.put(SERVER_ADDRESS + 'assign', {
       worker: workerName,
       project: projectName
-    }).then((res) => JSON.parse(res.request.response));
+    }).then((res) => res.data);
 }
 
 export function unassignWorker(workerName, projectName) {
   return axios.put(SERVER_ADDRESS + 'unassign', {
       worker: workerName,
       project: projectName
-  }).then((res) => JSON.parse(res.request.response));
+  }).then((res) => res.data);
 }
 
 // project
