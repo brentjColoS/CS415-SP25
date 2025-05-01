@@ -11,7 +11,7 @@ export function getQualifications() {
 }
 
 export function createQualification(description) {
-    return axios.post(SERVER_ADDRESS + 'qualifications/' + description, { description: description })
+  return axios.post(SERVER_ADDRESS + 'qualifications/' + description, { description: description }).then((res) => res.data);
 }
 
 // WORKERS
@@ -40,5 +40,5 @@ export function startProject(projectName) {
 
 export function getProjects() {
   return axios.get(SERVER_ADDRESS + 'projects')
-    .then((res) => res.data.sort((a, b) => a.name.localeCompare(b.name)));
+    .then((res) => res.data.sort((a, b) => a.name.localeCompare(b.name))); //edited to parse the response.
 }
