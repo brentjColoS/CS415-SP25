@@ -1,11 +1,12 @@
 import { pageStyle } from '../utils/styles'
 import { useEffect, useState } from 'react';
-import { getWorkers, assignWorker, createWorker  } from '../services/dataService';
+import { getWorkers, assignWorker, createWorker , unassignWorker } from '../services/dataService';
 
 const Workers = () => {
 
     const [workers, setWorkers] = useState([]);
-    const [selectedProjectId, setSelectedProjectId] = useState('');
+    const [selectedAssignProjectId, setSelectedAssignProjectId] = useState('');
+    const [selectedUnassignProjectId, setSelectedUnassignProjectId] = useState('');
     const [name, setName] = useState('');
     const [salary, setSalary] = useState('');
     const [qualifications, setQualifications] = useState('');
@@ -13,18 +14,32 @@ const Workers = () => {
     useEffect(() => { getWorkers().then(setWorkers) }, []);
   
     const handleAssign = async (workerName) => {
-        if (!selectedProjectId) {
+        if (!selectedAssignProjectId) {
           alert('Need project ID');
           return;
         }
         try {
-          await assignWorker(workerName, selectedProjectId);
+          await assignWorker(workerName, selectedAssignProjectId);
           alert('Assigned');
         } catch (error) {
           console.error('Assignment failed:', error);
           alert('Failed to assign');
         }
       };
+      const handleUnassign = async (workerName) => {
+        if (!selectedUnassignProjectId) {
+          alert('Need project ID');
+          return;
+        }
+        try {
+          await unassignWorker(workerName, selectedUnassignProjectId);
+          alert('Unassigned');
+        } catch (error) {
+          console.error('Unassignment failed:', error);
+          alert('Failed to unassign');
+        }
+      };
+        
   
     const handleCreateWorker = async (e) => {
       e.preventDefault();
@@ -84,17 +99,32 @@ const Workers = () => {
           </div>
           <button type="submit">Create Worker</button>
         </form>
-  
+        
         <div style={{ marginTop: '30px' }}>
           <h2>Assign Worker to Project</h2>
           <div style={{ marginBottom: '20px' }}>
             <input
               type="text"
               placeholder="Enter Project ID"
-              value={selectedProjectId}
-              onChange={(e) => setSelectedProjectId(e.target.value)}
+              value={selectedAssignProjectId}
+              onChange={(e) => setSelectedAssignProjectId(e.target.value)}
             />
           </div>
+          </div>
+          
+          <div style={{ marginTop: '30px' }}>
+          <h2>Unassign Worker from Project</h2>
+          
+          <div style={{ marginBottom: '20px' }}>
+            <input
+              type="text"
+              placeholder="Enter Project ID"
+              value={selectedUnassignProjectId}
+              onChange={(e) => setSelectedUnassignProjectId(e.target.value)}
+            />
+          </div>
+          </div>
+          
   
           <table>
             <thead>
@@ -103,6 +133,7 @@ const Workers = () => {
                 <th>Salary</th>
                 <th>Workload</th>
                 <th>Assign</th>
+                <th>Unassign</th>
               </tr>
             </thead>
             <tbody>
@@ -116,12 +147,18 @@ const Workers = () => {
                       Assign to Project
                     </button>
                   </td>
+                  <td>
+                    <button onClick={() => handleUnassign(worker.name)}>
+                      Unassign from Project
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </div>
+      
+      
     );
   };
 

@@ -71,6 +71,32 @@ Input: Select worker “Charlie” (qualifications: React, SQL, Java, Python, Ru
 Action: Click “Assign to Project”
 Outcome: API returns success; alert shows “Assigned.”
 
+Test: Unassign worker from project
+Description: Unassign a worker from a project using project ID.
+Input: Select worker “Aimie”; enter Project ID: 123
+Action: Click “Unassign from Project”
+Outcome: API returns success; alert shows “Unassigned.”
+
+Test : Unassign with missing project ID
+Description: Check behavior when no project ID is entered.
+Input: Leave Project ID blank; select worker “Alice”
+Action: Click Unassign from Project
+Outcome: Alert shows “Need project ID”; 
+
+Test : Unassign from non assigned project
+Description: Try unassigning a worker from a project they’re not assigned to.
+Input: Select worker “Charlie”; enter Project ID: 9998889999888 
+Action: Click Unassign from Project
+Outcome: API returns error; alert shows “Failed to unassign.”
+
+Test : Unassign with invalid project ID
+Description: Verify system blocks non-numeric project IDs.
+Input: Select worker “Bob”; enter Project ID: “ABCabcEFGefgjaasiawdi”
+Action: Click Unassign from Project
+Outcome: Alert shows “Invalid project ID”; no API call is made.
+
+end of unassign
+
 Manage Qualifications
 
 Test: Create a new skill 
@@ -90,3 +116,4 @@ Description: Check that the system blocks creating a skill with an empty name.
 Input: Skill name: "" (empty) 
 Action: Submit the create qualification form 
 Outcome: Alert shows “Skill name cannot be empty.” and no API call is made.
+
