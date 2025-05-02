@@ -20,6 +20,11 @@ export function getWorkers() {
       .then((res) => res.data.sort((a, b) => a.name.localeCompare(b.name)));
 
 }
+
+export function getWorker(workerName) {
+  return axios.get(SERVER_ADDRESS + 'workers/' + workerName)
+    .then((res) => JSON.parse(res.request.response));
+}
   
 export function createWorker(workerData) {
     return axios.post(SERVER_ADDRESS + 'workers/' + workerData.name, workerData)
@@ -49,4 +54,19 @@ export function startProject(projectName) {
 export function getProjects() {
   return axios.get(SERVER_ADDRESS + 'projects')
     .then((res) => res.data.sort((a, b) => a.name.localeCompare(b.name))); //edited to parse the response.
+}
+
+export function getProject(projectName) {
+  return axios.get(SERVER_ADDRESS + 'projects/' + projectName)
+  .then((res) => JSON.parse(res.request.response));
+}
+
+export function createProject(projectData) {
+  return axios.post(SERVER_ADDRESS + 'projects/' + projectData.name, projectData)
+      .then((res) => JSON.parse(res.request.response));
+}
+
+export function finishProject(projectName) {
+  return axios.post(SERVER_ADDRESS + 'finish', { name: projectName })
+      .then((res) => JSON.parse(res.request.response));
 }
