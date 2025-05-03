@@ -7,6 +7,18 @@ Input: API returns projects: [{ name: "Website Redesign", size: "LARGE", status:
 Action: Call getProjects()
 Outcome: Returns projects sorted by name: [{ name: "Inventory System", size: "MEDIUM", status: "PLANNED", workers: ["Emma"], qualifications: ["SQL", "Java"] }, { name: "Website Redesign", size: "LARGE", status: "IN_PROGRESS", workers: ["Sarah", "Mike"], qualifications: ["React", "CSS"] }]
 
+Test: Create New Project
+Description: Input values for a new project (name, required qualifications, and size of project). Then, create that project within the company.
+Input: Form Submits projectData: { name: "Test", qualifications: ["React", "CSS"], size: "SMALL" }
+Action: Call createProject(projectData), Call getProjects()
+Outcome: Returns projects sorted by name: [{ name: "Test", size: "SMALL", status: "PLANNED", workers: [], qualifications: ["React", "CSS"] }]
+
+Test: Handle empty worker list
+Description: Check behavior when no workers are assigned to a project.
+Input: Form Submits projectData: { name: "Test", qualifications: ["React", "CSS"], size: "SMALL" }
+Action: Call createProject(projectData), Call getProjects()
+Outcome: Returns projects sorted by name: [{ name: "Test", size: "SMALL", status: "PLANNED", workers: [], qualifications: ["React", "CSS"] }]
+
 
 Test: Handle empty project list
 Description: Check behavior when no projects exist.

@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react'
 import ClickList from '../components/ClickList'
 import { getProjects } from '../services/dataService'
+import { createProject } from '../services/dataService'
 import { darkGrayContainerStyle, grayContainerStyle, pageStyle } from '../utils/styles'
 import LocationID from '../utils/location'
 
 
 const Projects = () => {
+    const [name, setName] = useState('');
+    const [qualifications, setQualifications] = useState('');
+    const [size, setSize] = useState('');
     const [projects, setProjects] = useState([])
     useEffect(() => { getProjects().then(setProjects) }, [])
     const active = LocationID('projects', projects, 'name')
@@ -24,12 +28,64 @@ const Projects = () => {
             </div>
         )
     }
+
+    const handleCreateProject = async (e) => {
+        e.preventDefault();
+        if (!name) {
+        alert('Need name.');
+        return;
+        }
+        const qualificationArray = qualifications ? qualifications.split(',').map(q => q.trim()) : [];
+        const projectData = {
+        name: name,
+        qualifications: qualificationArray,
+        size: size
+        };
+        try {
+        await createProject(projectData);
+        alert('Project created successfully!');
+        setName('');
+        setQualifications('');
+        setSize('');
+        getProjects().then(setProjects); 
+        } catch (error) {
+        console.error('Failed to create project:', error);
+        alert('Failed to create project.');
+        }
+    };
   
     return (
         <div style={pageStyle}>
             <h1>
                 This page displays a table containing all the projects.
             </h1>
+            <h2>Create New Project</h2>
+            <form onSubmit={handleCreateProject}>
+            <div>
+                <input
+                type="text"
+                placeholder="Project Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                />
+            </div>
+            <div>
+                <input
+                type="text"
+                placeholder="Qualifications (comma-separated)"
+                value={qualifications}
+                onChange={(e) => setQualifications(e.target.value)}
+                />
+            </div>
+            <div>
+            <select value={size} onChange={(e) => setSize(e.target.value)}>
+                <option value="SMALL">SMALL</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="BIG">BIG</option>
+            </select>
+            </div>
+            <button type="submit">Create Project</button>
+            </form>
             <ClickList active={active} list={projects} item={Project} path='/projects' id='name' />
         </div>
     )
