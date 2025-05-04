@@ -53,3 +53,16 @@ Alternatives:
 - If salary is negative or invalid, show error
 - If required fields are blank, show error
 Postcondition: New worker is added to the company’s employed workers list
+
+Use Case Name: View worker detail
+Summary: User views workers information
+Actor: User of company management platform
+Precondition: User on home page of application
+Description:
+- Start on home screen
+- Click on workers tab
+- View Worker information from display table
+Alternatives:
+- If no workers, show empty table
+- If user navigates away from detail view, they can return by click worker page
+Postcondition: User can see all available details of current workers.
