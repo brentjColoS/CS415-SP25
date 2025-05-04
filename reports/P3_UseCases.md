@@ -51,3 +51,5 @@ Description:
 Alternatives:
 - If user cancels the process, no worker is created and they remain on the page
 Postcondition: New worker is added to the company’s employed workers list
+- If salary is negative or invalid, show error
+- If required fields are blank, show error
