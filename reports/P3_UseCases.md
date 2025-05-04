@@ -35,3 +35,19 @@ Alternatives:
 - If no projects, show empty table
 - If user returns to another page after projects tab, can return back to view
 Postcondition: User can see a list of all company projects
+
+Use Case Name: Create new worker
+Summary: User creates a new worker record in the company system
+Actor: User of company management platform
+Precondition: User on home page of application
+Description:
+- Start on home screen
+- Click on workers tab
+- Enter worker name in input box
+- Enter salary in input box
+- Enter qualifications in input box
+- Click “Create Worker” button
+- See confirmation or updated worker list showing new entry
+Alternatives:
+- If user cancels the process, no worker is created and they remain on the page
+Postcondition: New worker is added to the company’s employed workers list
