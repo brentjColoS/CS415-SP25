@@ -1,4 +1,5 @@
-# Frontend Use Case Tables
+<<<<< Use-Case-Base
+<<# Frontend Use Case Tables
 
 ## Use Case 1: View Company Qualifications
 **Precondition:** User is on the home screen of the application.
@@ -217,3 +218,5 @@
 **Alternative Paths:**
 - If no workers are assigned, block action and notify user.
 - If already finished, disable or remove the “Finish” button.
+=======
+
