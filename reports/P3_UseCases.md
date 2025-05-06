@@ -10,6 +10,23 @@ Alternatives:
 - Can return to home after viewing qualifications to restart process
 Postcondition: User can see list of company qualifications
 
+Use Case Name: View company qualification details
+Actor: User of company management platform
+Precondition: User on Qualifications Tab
+Description:
+- Start on Qualifications tab
+- Click on a listed qualification
+- Qualification expands to show workers that have that qualification.
+
+Alternatives:  
+- If the user clicks on another qualification, the previously expanded qualification collapses, and the new one expands.  
+- The user can return to the home page or navigate to another tab without affecting the expanded state.  
+
+Postcondition:  
+- The user can see the details of the selected qualification, including the list of workers associated with it.  
+
+
+
 Use Case Name: View company employed workers
 Summary: User views a list of all employed workers within a given company
 Actor: User of company management platform
