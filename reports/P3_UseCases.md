@@ -220,3 +220,24 @@
 - If already finished, disable or remove the “Finish” button.
 =======
 
+---
+
+## Use Case 14: Create New Qualification
+**Precondition:** User is on the home screen of the application.
+
+| Actor Action                  | System Response                                        |
+|-------------------------------|--------------------------------------------------------|
+| Click on Qualifications tab   | UI displays Qualification form                         |
+| Enter Qualification name      | Data captured in form fields                           |
+| Submit Qualification          | Frontend sends POST request to `/qualifications/:name` |
+| Backend creates qualification | UI updates with new Qualification in list              |
+
+**Postcondition:** New Qualification is created in Company
+
+**Alternative Paths:**
+- If missing or invalid name, submit fails and error message
+- If Qualification already exists, submit fails and error message
+- If backend fails, display error and retain user input in the form.
+=======
+
+---
