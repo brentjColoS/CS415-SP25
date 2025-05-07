@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import ClickList from '../components/ClickList'
 import { getProjects } from '../services/dataService'
 import { createProject } from '../services/dataService'
+import { finishProject } from '../services/dataService'
 import { darkGrayContainerStyle, grayContainerStyle, pageStyle } from '../utils/styles'
 import LocationID from '../utils/location'
 
@@ -51,6 +52,17 @@ const Projects = () => {
         } catch (error) {
         console.error('Failed to create project:', error);
         alert('Failed to create project.');
+        }
+    };
+
+    const handleFinishProject = async (projectName) => {
+        try {
+            await finishProject(projectName);
+            alert('Project marked as finished.');
+            getProjects().then(setProjects);
+        } catch (error) {
+            console.error('Failed to finish project:', error);
+            alert('Failed to finish project.');
         }
     };
   
