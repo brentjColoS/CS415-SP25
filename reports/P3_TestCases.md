@@ -26,6 +26,35 @@ Input: API returns an empty list: []
 Action: Call getProjects()
 Outcome: Returns an empty array: []
 
+Test: Finish project success
+Description: Mark a project as finished and verify the status is updated.
+Input: Project name: "Website Redesign"
+Action: Call finishProject("Website Redesign"), Call getProjects()
+Outcome: Returns projects with updated status: [{ name: "Website Redesign", size: "LARGE", status: "FINISHED", workers: [], qualifications: ["React", "CSS"] }] 
+
+on success unasign all worker from that project.
+
+Test: Finish project not in system
+Description: Try finishing a project that is not in the company’s project list.
+Input:
+Project: { name: "Unknown Project", status: [], workers: [] }
+Action: Call finish(project)
+Outcome:
+Throws IllegalArgumentException with message: "Project not found"
+
+Test: Finish suspended project
+Description: Try finishing a project that is already marked as SUSPENDED (no change happens).
+Input: Project name: "Website Redesign" (status: SUSPENDED, workers: ["Sarah", "Minny"])
+Action: Call finishProject("Website Redesign"), Call getProjects()
+Outcome: Returns projects unchanged: [{ name: "Website Redesign", size: "LARGE", status: "SUSPENDED", workers: ["Sarah", "Minny"], qualifications: ["React", "CSS"] }]
+
+Test: Finish already finished project
+Description: Try finishing a project that is already marked as FINISHED (no change happens).
+Input: Project name: "Website Redesign" (status: FINISHED)
+Action: Call finishProject("Website Redesign"), Call getProjects()
+Outcome: Returns projects unchanged: [{ name: "Website Redesign", size: "LARGE", status: "FINISHED", workers: [], qualifications: ["React", "CSS"] }]
+
+finished project must don't have any worker inside before we call
 
 Test: Handle server error
 Description: Verify error handling when the server is unreachable.
