@@ -1,10 +1,10 @@
 ## What went well?
-placeholder
+This sprint we were able to work as a team more fluidly. We got off to a hot start, and implemented our idea about making all of the tasks at the start of the semester. This streamlined workflow and allowed team members to simply grab a new task instead of checking in with the team every time they completed a task. This also allowed the workload to be more evenly split amongst our team members as well. Most parts of the coding in each sprint were really well connected, and we were able to develop very well together. We also had a wider variety of people reviewing PRs than previous sprints, which was very nice and further improved workflow. The average number of teammates at meetings in this sprint was higher than the last sprints as well.  
 
 
 ## What went poorly?
-placeholder
+We got off to a hot start with fixing issues from P2, but after that there was a large gap before we started actively working on P3 tasks. This was as a result of us deciding to have one person finish some tasks, then have everyone else copy the style for the ui so it looks unified. However, this led to nobody doing anything for a while. We altered out meeting times to try to accomodate online students added to our team last sprint, but this ended up making it more difficult for some of the in person students to consistently attend meetings. We also had multiple instances where nobody went to a meeting at all.  
 
 
 ## What will we improve on next sprint?
-placeholder
+Some improvements we had for a hypothetical fourth sprint were pairing each member with others working in closely related parts of the code so that early workflow can be improved. This would help us spread the workload more consistently over the course of the sprint, which has been an issue for our team all year. We also would revert one of our weekly meetings to the P1 time, instead of changing both to accommodate the online students. That way everyone will always be at a minimum of 1 meeting per week.  
