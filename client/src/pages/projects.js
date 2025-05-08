@@ -3,6 +3,7 @@ import ClickList from '../components/ClickList'
 import { getProjects } from '../services/dataService'
 import { createProject } from '../services/dataService'
 import { finishProject } from '../services/dataService'
+import { startProject } from '../services/dataService'
 import { darkGrayContainerStyle, grayContainerStyle, pageStyle } from '../utils/styles'
 import LocationID from '../utils/location'
 
@@ -24,12 +25,30 @@ const Projects = () => {
     }
     const ProjectBody = (project) => {
         return (
-            <div style={grayContainerStyle}>
-                Workers: <ClickList list={project.workers} styles={darkGrayContainerStyle} path="/workers" />
+            <div>
+                <button onClick={(e) => {
+                    e.stopPropagation();
+                    handleStartProject(project);
+                }}>
+                    Start Project
+                </button>
+                <button onClick={(e) => {
+                    e.stopPropagation();
+                    handleFinishProject(project);
+                }}>
+                    Finish Project
+                </button>
+                <div style={grayContainerStyle}>
+                    Workers: <ClickList list={project.workers} styles={darkGrayContainerStyle} path="/workers" />
+                </div>
             </div>
         )
     }
-
+    const ProjectSize = {
+        SMALL: "SMALL",
+        MEDIUM: "MEDIUM",
+        BIG: "BIG"
+    };
     const handleCreateProject = async (e) => {
         e.preventDefault();
         if (!name) {
@@ -39,8 +58,8 @@ const Projects = () => {
         const qualificationArray = qualifications ? qualifications.split(',').map(q => q.trim()) : [];
         const projectData = {
         name: name,
-        qualifications: qualificationArray,
-        size: size
+        size: size,
+        qualifications: qualificationArray
         };
         try {
         await createProject(projectData);
@@ -55,14 +74,25 @@ const Projects = () => {
         }
     };
 
-    const handleFinishProject = async (projectName) => {
+    const handleFinishProject = async (project) => {
         try {
-            await finishProject(projectName);
+            await finishProject(project);
             alert('Project marked as finished.');
             getProjects().then(setProjects);
         } catch (error) {
             console.error('Failed to finish project:', error);
             alert('Failed to finish project.');
+        }
+    };
+
+    const handleStartProject = async (project) => {
+        try {
+            await startProject(project);
+            alert('Project marked as started.');
+            getProjects().then(setProjects);
+        } catch (error) {
+            console.error('Failed to start project:', error);
+            alert('Failed to start project.');
         }
     };
   
@@ -91,9 +121,10 @@ const Projects = () => {
             </div>
             <div>
             <select value={size} onChange={(e) => setSize(e.target.value)}>
-                <option value="SMALL">SMALL</option>
-                <option value="MEDIUM">MEDIUM</option>
-                <option value="BIG">BIG</option>
+                <option value={null}>----</option>
+                <option value={ProjectSize.SMALL}>SMALL</option>
+                <option value={ProjectSize.MEDIUM}>MEDIUM</option>
+                <option value={ProjectSize.BIG}>BIG</option>
             </select>
             </div>
             <button type="submit">Create Project</button>
