@@ -74,6 +74,7 @@ const Workers = () => {
       return (
         <div style={grayContainerStyle}>
           <ClickList list={[`Salary: ${worker.salary}`]} styles={darkGrayContainerStyle} path="/salary" />
+          <ClickList list={[`Workload: ${worker.workload}`]} styles={darkGrayContainerStyle} path="/workload" />
           <div>Qualifications:</div>
           <ClickList list={worker.qualifications || []} styles={darkGrayContainerStyle} path="/qualifications"/>
           { worker.projects ? <div>Projects: </div> : null }
