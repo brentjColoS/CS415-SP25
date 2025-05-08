@@ -164,18 +164,22 @@ public class RestController {
             String[] qualificationStrings = assignmentDTO.getQualifications();
             Set<Qualification> qualifications = company.getQualifications();
             Set<Qualification> workerQualifications = new HashSet<>();
-            for (String qualificationString : qualificationStrings){
-                Qualification temp = new Qualification(qualificationString);
-                if(qualifications.contains(temp)){
-                    workerQualifications.add(temp);
+    
+            for (String qualificationString : qualificationStrings) {
+                for (Qualification q : qualifications) {
+                    if (q.toString().equals(qualificationString)) {
+                        workerQualifications.add(q);
+                        break;
+                    }
                 }
             }
+    
             company.createWorker(assignmentDTO.getName(), workerQualifications, assignmentDTO.getSalary());
         } else
             throw new RuntimeException("Worker failed to create.");
         return OK;
-    }
-
+    }    
+    
 
     private ProjectDTO[] getProjects() { // COMPLETE
         Set<Project> projects = company.getProjects();
