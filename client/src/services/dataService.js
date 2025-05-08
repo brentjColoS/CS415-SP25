@@ -46,8 +46,8 @@ export function unassignWorker(workerName, projectName) {
 }
 
 // project
-export function startProject(projectName) {
-    return axios.put(SERVER_ADDRESS + 'start', { name: projectName })
+export function startProject(projectData) {
+    return axios.put(SERVER_ADDRESS + 'start', projectData)
       .then((res) => JSON.parse(res.request.response));
 }
 
@@ -63,10 +63,10 @@ export function getProject(projectName) {
 
 export function createProject(projectData) {
   return axios.post(SERVER_ADDRESS + 'projects/' + projectData.name, projectData)
-      .then((res) => JSON.parse(res.request.response));
+      .then((res) => res.data);
 }
 
-export function finishProject(projectName) {
-  return axios.post(SERVER_ADDRESS + 'finish', { name: projectName })
-      .then((res) => JSON.parse(res.request.response));
+export function finishProject(projectData) {
+  return axios.post(SERVER_ADDRESS + 'finish', projectData)
+      .then((res) => res.data);
 }
