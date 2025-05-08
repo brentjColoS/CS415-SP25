@@ -1,5 +1,4 @@
-<<<<< Use-Case-Base
-<<# Frontend Use Case Tables
+# Frontend Use Case Tables
 
 ## Use Case 1: View Company Qualifications
 **Precondition:** User is on the home screen of the application.
@@ -106,16 +105,19 @@
 ## Use Case 7: Create New Qualification
 **Precondition:** User is on the home screen of the application.
 
-| Actor Action                   | System Response                                  |
-|--------------------------------|--------------------------------------------------|
-| Fill form with name and desc   | Frontend sends POST request to `/qualifications` |
-| Backend creates qualification  | UI updates to include new qualification          |
+| Actor Action                  | System Response                                        |
+|-------------------------------|--------------------------------------------------------|
+| Click on Qualifications tab   | UI displays Qualification form                         |
+| Enter Qualification name      | Data captured in form fields                           |
+| Submit Qualification          | Frontend sends POST request to `/qualifications/:name` |
+| Backend creates qualification | UI updates with new Qualification in list              |
 
-**Postcondition:** Qualification is stored and viewable via list.
+**Postcondition:** New Qualification is created in Company
 
 **Alternative Paths:**
-- If the name or description field is empty, UI shows form validation error.
-- If the backend rejects the request, show an error and retry option.
+- If missing or invalid name, submit fails and error message
+- If Qualification already exists, submit fails and error message
+- If backend fails, display error and retain user input in the form.
 
 ---
 
@@ -220,24 +222,85 @@
 - If already finished, disable or remove the “Finish” button.
 =======
 
+
+
+# Company Management App — Sample User Flows
+
+These sample flows demonstrate typical user interactions that collectively cover all 13 use cases and their functionality in the system, including viewing, creating, assigning, and managing qualifications, workers, and projects.
+
 ---
 
-## Use Case 14: Create New Qualification
-**Precondition:** User is on the home screen of the application.
+## 🔹 Flow 1: Browsing Company Data (Covers Use Cases 1–6)
 
-| Actor Action                  | System Response                                        |
-|-------------------------------|--------------------------------------------------------|
-| Click on Qualifications tab   | UI displays Qualification form                         |
-| Enter Qualification name      | Data captured in form fields                           |
-| Submit Qualification          | Frontend sends POST request to `/qualifications/:name` |
-| Backend creates qualification | UI updates with new Qualification in list              |
+1. User lands on the **home screen** of the application.
+2. Clicks the **"Qualifications"** tab:
+   - Sends GET request to `/api/qualifications`.
+   - UI displays the list of qualifications.
+   - If no qualifications exist, shows a message like _"No qualifications available."_  
+   - If the server fails, displays an error.
+3. Clicks the **"Workers"** tab:
+   - Sends GET request to `/api/workers`.
+   - UI displays all employed workers in a table.
+   - If none exist, shows _"No workers found."_
+4. Clicks on a worker name:
+   - Sends GET request to `/api/workers/:name`.
+   - UI shows salary, workload, assigned projects, and qualifications.
+5. Clicks the **"Projects"** tab:
+   - Sends GET request to `/api/projects`.
+   - UI lists all projects.
+   - If empty, displays _"No projects available."_
+6. Clicks on a project name:
+   - Sends GET request to `/api/projects/:name`.
+   - UI shows project name, size, status, team members, required/missing qualifications.
 
-**Postcondition:** New Qualification is created in Company
+---
 
-**Alternative Paths:**
-- If missing or invalid name, submit fails and error message
-- If Qualification already exists, submit fails and error message
-- If backend fails, display error and retain user input in the form.
-=======
+## 🔹 Flow 2: Creating New Records (Covers Use Cases 7–9, 14)
+
+1. On the **Qualifications** page:
+   - Clicks _"Add Qualification"_, enters a name.
+   - Sends POST request to `/api/qualifications/:name`.
+   - On success, qualification appears in the list.
+2. On the **Workers** page:
+   - Fills out form with name, salary, and qualifications.
+   - Clicks _"Create Worker"_.
+   - Sends POST request to `/api/workers/:name`.
+   - Worker is added and shown in the table.
+3. On the **Projects** page:
+   - Clicks _"Create Project"_.
+   - Enters name, size, and qualifications.
+   - Sends POST request to `/api/projects/:name`.
+   - Project is added to the list and visible to user.
+
+---
+
+## 🔹 Flow 3: Assigning and Managing Workers (Covers Use Cases 10–11)
+
+1. On the **Workers** page:
+   - Finds a worker, enters a project name.
+   - Clicks _"Assign to Project"_.
+   - Sends PUT request to `/api/assign` with `{ worker, project }`.
+   - If successful, assignment updates in UI.
+   - If worker lacks required qualifications, UI shows validation error.
+2. To unassign:
+   - Clicks _"Unassign"_ next to the worker.
+   - Sends PUT request to `/api/unassign` with `{ worker, project }`.
+   - UI updates project and worker info.
+   - If worker wasn’t assigned, shows error or disables option.
+
+---
+
+## 🔹 Flow 4: Starting and Finishing Projects (Covers Use Cases 12–13)
+
+1. On a **Project Details** page:
+   - Clicks _"Start Project"_.
+   - Sends PUT request to `/api/start` with `{ name }`.
+   - If project is ready, status updates to _Active_.
+   - If not (e.g., missing qualifications), blocks the action with an error.
+2. After project work is complete:
+   - Clicks _"Finish Project"_.
+   - Sends PUT request to `/api/finish` with `{ name }`.
+   - Status updates to _Finished_.
+   - If no workers are assigned, action is blocked and user is notified.
 
 ---
