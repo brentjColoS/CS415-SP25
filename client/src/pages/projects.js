@@ -24,6 +24,9 @@ const Projects = () => {
         )
     }
     const ProjectBody = (project) => {
+        const allQuals = project.qualifications || [];
+        const missing = new Set(project.missingQualifications || []);
+    
         return (
             <div>
                 <button onClick={(e) => {
@@ -39,8 +42,15 @@ const Projects = () => {
                     Finish Project
                 </button>
                 <div style={grayContainerStyle}>
-                    Workers: <ClickList list={project.workers} styles={darkGrayContainerStyle} path="/workers" />
-                    Qualifications: <ClickList list={project.qualifications} styles={darkGrayContainerStyle} path="/qualifications" />
+                    <div><strong>Size:</strong> {project.size}</div>
+                    <div><strong>Status:</strong> {project.status}</div>
+                    <div><strong>Workers:</strong> <ClickList list={project.workers} styles={darkGrayContainerStyle} path="/workers" /></div>
+                    <div><strong>Qualifications Required:</strong></div>
+                    <ul>
+                        {allQuals.map((q) => (
+                            <li key={q} style={{ color: missing.has(q) ? 'red' : 'green' }}>{q}</li>
+                        ))}
+                    </ul>
                 </div>
             </div>
         )
