@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
 import ClickList from '../components/ClickList'
 import { getQualifications, createQualification } from '../services/dataService' 
 import LocationID from '../utils/location'
@@ -25,31 +24,32 @@ const QualificationBody = (qualification) => {
 
 const Qualifications = () => {
     const [qualifications, setQualifications] = useState([])
+    // State to hold the new qualification input
     const [newQualification, setNewQualification] = useState('')
-    const location = useLocation()
-
-    const refreshQualifications = async () => {
-        const updated = await getQualifications()
-        setQualifications(updated)
-    }
 
     useEffect(() => { 
-        refreshQualifications()
-    }, [location.pathname])
+        getQualifications().then(setQualifications) 
+    }, [])
 
     const active = LocationID('qualifications', qualifications, 'description')
 
     const handleCreate = async (e) => {
-        e.preventDefault()
-        if (newQualification.trim() === '') return
+        e.preventDefault();
+        if (newQualification.trim() === '') return;
 
         try {
-            await createQualification(newQualification)
-            await refreshQualifications()
-            setNewQualification('')
+            const createdQualification = await createQualification(newQualification);
+
+            //  Make sure to show the new qualification in the list
+            const newQualificationObject = createdQualification.description
+                ? createdQualification
+                : { description: newQualification };
+
+            setQualifications([...qualifications, newQualificationObject]);
+            setNewQualification('');
         } catch (error) {
-            console.error('Error creating qualification:', error)
-            alert('Failed to create qualification. Please try again.')
+            console.error('Error creating qualification:', error);
+            alert('Failed to create qualification. Please try again.');
         }
     }
 
