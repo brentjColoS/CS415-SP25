@@ -18,31 +18,33 @@ const Workers = () => {
     useEffect(() => { getWorkers().then(setWorkers) }, []);
   
     const handleAssign = async (workerName) => {
-        if (!selectedAssignProjectId) {
-          alert('Need project ID');
-          return;
-        }
-        try {
-          await assignWorker(workerName, selectedAssignProjectId);
-          alert('Assigned');
-        } catch (error) {
-          console.error('Assignment failed:', error);
-          alert('Failed to assign');
-        }
-      };
-      const handleUnassign = async (workerName) => {
-        if (!selectedUnassignProjectId) {
-          alert('Need project ID');
-          return;
-        }
-        try {
-          await unassignWorker(workerName, selectedUnassignProjectId);
-          alert('Unassigned');
-        } catch (error) {
-          console.error('Unassignment failed:', error);
-          alert('Failed to unassign');
-        }
-      };
+      if (!selectedAssignProjectId) {
+        alert('Need project ID');
+        return;
+      }
+      try {
+        await assignWorker(workerName, selectedAssignProjectId);
+        alert('Assigned');
+        getWorkers().then(setWorkers);
+      } catch (error) {
+        console.error('Assignment failed:', error);
+        alert('Failed to assign');
+      }
+    };
+    const handleUnassign = async (workerName) => {
+      if (!selectedUnassignProjectId) {
+        alert('Need project ID');
+        return;
+      }
+      try {
+        await unassignWorker(workerName, selectedUnassignProjectId);
+        alert('Unassigned');
+        getWorkers().then(setWorkers);
+      } catch (error) {
+        console.error('Unassignment failed:', error);
+        alert('Failed to unassign');
+      }
+    };
         
   
     const handleCreateWorker = async (e) => {
