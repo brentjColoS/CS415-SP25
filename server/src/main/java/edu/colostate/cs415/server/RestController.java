@@ -84,7 +84,7 @@ public class RestController {
                 post("/:name", (req, res) -> createProject(req));
             });
 
-            put("/start", (req, res) -> startProject(req)); // Do these need to be put into their own paths?, no read the assignment page api/start not api/company/start
+            put("/start", (req, res) -> startProject(req));
             put("/unassign", (req, res) -> unassignWorker(req));
             put("/assign", (req, res) -> assignWorker(req));
             put("/finish", (req, res) -> finishProject(req));    
