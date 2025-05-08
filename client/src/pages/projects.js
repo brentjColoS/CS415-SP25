@@ -10,7 +10,7 @@ import LocationID from '../utils/location'
 
 const Projects = () => {
     const [name, setName] = useState('');
-    const [qualifications, setQualifications] = useState('');
+    const [qualifications, setQualifications] = useState([]);
     const [size, setSize] = useState('');
     const [projects, setProjects] = useState([])
     useEffect(() => { getProjects().then(setProjects) }, [])
@@ -40,6 +40,7 @@ const Projects = () => {
                 </button>
                 <div style={grayContainerStyle}>
                     Workers: <ClickList list={project.workers} styles={darkGrayContainerStyle} path="/workers" />
+                    Qualifications: <ClickList list={project.qualifications} styles={darkGrayContainerStyle} path="/qualifications" />
                 </div>
             </div>
         )

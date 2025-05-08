@@ -48,7 +48,7 @@ export function unassignWorker(workerName, projectName) {
 // project
 export function startProject(projectData) {
     return axios.put(SERVER_ADDRESS + 'start', projectData)
-      .then((res) => JSON.parse(res.request.response));
+      .then((res) => res.data);
 }
 
 export function getProjects() {
