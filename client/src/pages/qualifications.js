@@ -16,6 +16,7 @@ const Qualification = (qualification, active) => {
 const QualificationBody = (qualification) => {
     return (
         <div style={grayContainerStyle}>
+            <div>Description: {qualification.description}</div>
             Workers: <ClickList list={qualification.workers} styles={darkGrayContainerStyle} path="/workers" />
         </div>
     )
