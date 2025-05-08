@@ -132,6 +132,8 @@ const Workers = () => {
                 <th>Name</th>
                 <th>Salary</th>
                 <th>Workload</th>
+                <th>Projects</th>
+                <th>Qualifications</th>
                 <th>Assign</th>
                 <th>Unassign</th>
               </tr>
@@ -142,6 +144,8 @@ const Workers = () => {
                   <td>{worker.name}</td>
                   <td>{worker.salary}</td>
                   <td>{worker.workload}</td>
+                  <td>{(worker.projects || []).join(', ')}</td>
+                  <td>{(worker.qualifications || []).join(', ')}</td>
                   <td>
                     <button onClick={() => handleAssign(worker.name)}>
                       Assign to Project

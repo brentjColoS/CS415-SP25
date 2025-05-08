@@ -67,6 +67,6 @@ export function createProject(projectData) {
 }
 
 export function finishProject(projectData) {
-  return axios.post(SERVER_ADDRESS + 'finish', projectData)
+  return axios.put(SERVER_ADDRESS + 'finish', projectData)
       .then((res) => res.data);
 }
