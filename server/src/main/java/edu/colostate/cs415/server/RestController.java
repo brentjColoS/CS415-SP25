@@ -2,36 +2,17 @@ package edu.colostate.cs415.server;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
 import java.util.logging.Logger;
+import java.util.*;
 
 import com.google.gson.Gson;
 
 import edu.colostate.cs415.db.DBConnector;
-import edu.colostate.cs415.dto.AssignmentDTO;
-import edu.colostate.cs415.dto.ProjectDTO;
-import edu.colostate.cs415.dto.QualificationDTO;
-import edu.colostate.cs415.dto.WorkerDTO;
-import edu.colostate.cs415.model.Company;
-import edu.colostate.cs415.model.Project;
-import edu.colostate.cs415.model.Qualification;
-import edu.colostate.cs415.model.Worker;
-import spark.Request;
-import spark.Response;
-import spark.Spark;
-import static spark.Spark.after;
-import static spark.Spark.exception;
-import static spark.Spark.get;
-import static spark.Spark.options;
-import static spark.Spark.path;
-import static spark.Spark.port;
-import static spark.Spark.post;
-import static spark.Spark.put;
-import static spark.Spark.redirect;
+import edu.colostate.cs415.dto.*;
+import edu.colostate.cs415.model.*;
+
+import static spark.Spark.*;
+import spark.*;
 
 
 
