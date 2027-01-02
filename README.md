@@ -1,16 +1,18 @@
 # Project staffing and workload
 
-**[Replay the staffing change →](https://brentjcolos.github.io/CS415-SP25/)** Select **Start**, then **Release**.
-Ari’s workload drops from 12/12 to 9/12, but the project can no longer run.
+**[Release Atlas’s only Java developer →](https://brentjcolos.github.io/CS415-SP25/)** Choose **Release Ari**.
+The API returns `OK`. Why does Atlas stop while Ari stays assigned to three projects?
 
 Our team built a React and Java app to match workers to projects by skill
 and remaining capacity. I worked on the API tests and the flow for removing
-people from active projects. Atlas loses its only Java developer when Ari leaves.
+people from active projects.
 
 [![Five steps from the local HTTP test: Ari is at 12/12 with Atlas active, drops to 9/12 during suspension, returns to 12/12 on restart, and finishes at 9/12.](docs/staffing-trace.svg)](https://brentjcolos.github.io/CS415-SP25/)
 
-This replay shows five checkpoints from an HTTP test against the original
-Java API. The browser view is a later addition, separate from the React app.
+I built the offline replay after the course. It shows five checkpoints from
+an HTTP test against our Java API and two intermediate steps from the model.
+Try **Reassign** before **Restart**: the assignment consumes capacity immediately,
+but Atlas stays suspended until a separate start request.
 
 ## My contribution
 
@@ -21,6 +23,8 @@ and [removing workers](https://github.com/brentjColoS/CS415-SP25/commit/cbc578da
 and [finishing projects](https://github.com/brentjColoS/CS415-SP25/commit/6b4ccdfac8263e0aae32d16d0a98242653730d78).
 I also [allowed removals from active projects](https://github.com/brentjColoS/CS415-SP25/commit/7f5a52a72485fb272f73d9c7c3065e0fc808b4ca)
 and [connected the React finish action to the API’s PUT route](https://github.com/brentjColoS/CS415-SP25/commit/2591f0db3cf737480ee4409bd1b62c2184d47beb).
+I changed the model to [return copies of roster sets](https://github.com/brentjColoS/CS415-SP25/commit/a686127c39bda72057a214e5fa30dfce8d29bed4)
+so callers couldn’t bypass staffing rules by editing a returned set.
 
 The lesson I took from testing this: **assigned and available are different
 questions.** Ari still has three projects after leaving Atlas. Checking the
