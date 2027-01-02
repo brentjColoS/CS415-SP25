@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="440" viewBox="0 0 1024 440" role="img" aria-labelledby="title desc">
+  <title id="title">Ari’s fourth project: Atlas</title>
+  <desc id="desc">Five checkpoints from StaffingTourTest. Three existing projects use nine points.
+    Atlas adds three, reaching capacity. Unassigning Ari suspends Atlas and releases three points.
+    Reassignment and restart restore the full load. Finishing Atlas returns Ari to nine of twelve.</desc>
+  <defs>
+    <g id="baseline" stroke-width="16" stroke-dasharray="13 4">
+      <path stroke="#8DBAFF" d="M0 0 H153"/>
+      <path stroke="#374963" d="M153 0 H204"/>
+    </g>
+    <g id="full">
+      <use xlink:href="#baseline"/>
+      <path stroke="#54E3C1" stroke-width="16" stroke-dasharray="13 4" d="M153 0 H204"/>
+    </g>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; fill: #EDF4FF; font-size: 20px }
+      .heading { font-size: 31px; font-weight: 700 }
+      .legend { font-size: 17px; fill: #C2D1E7 }
+      .columns text { font-size: 15px; font-weight: 700; letter-spacing: 1.5px; fill: #A9B9D0 }
+      .load text { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 19px; text-anchor: end }
+      .active { fill: #54E3C1 }
+      .suspended { fill: #FFCD84; font-weight: 600 }
+    </style>
+  </defs>
+  <rect width="1024" height="440" rx="18" fill="#101D30"/>
+  <text x="36" y="55" class="heading">Ari’s fourth project: Atlas</text>
+  <rect x="543" y="37" width="13" height="16" fill="#8DBAFF"/>
+  <text x="566" y="51" class="legend">Other projects (9)</text>
+  <rect x="721" y="37" width="13" height="16" fill="#54E3C1"/>
+  <text x="744" y="51" class="legend">Atlas (3)</text>
+  <rect x="840" y="37" width="13" height="16" fill="#374963"/>
+  <text x="863" y="51" class="legend">Unused</text>
+  <g class="columns">
+    <text x="60" y="111">ACTION</text>
+    <text x="285" y="111">ATLAS STATUS</text>
+    <text x="480" y="111">ARI’S WORKLOAD</text>
+    <text x="824" y="111">CAPACITY</text>
+  </g>
+  <rect x="18" y="242" width="988" height="55" rx="9" fill="#283246"/>
+  <path d="M30 128 H994 M30 185 H994 M30 241 H994 M30 298 H994 M30 353 H994" stroke="#2D3D55"/>
+  <path d="M38 157 V381" stroke="#526581" stroke-width="2"/>
+  <g fill="#A9B9D0">
+    <circle cx="38" cy="157" r="5"/><circle cx="38" cy="213" r="5"/>
+    <circle cx="38" cy="269" r="7" fill="#FFCD84"/>
+    <circle cx="38" cy="325" r="5"/><circle cx="38" cy="381" r="5"/>
+  </g>
+  <g>
+    <text x="60" y="164">Initial</text><text x="285" y="164">Planned</text>
+    <text x="60" y="220">Assign + start</text><text x="285" y="220" class="active">Active</text>
+    <text x="60" y="276">Unassign</text><text x="285" y="276" class="suspended">Suspended</text>
+    <text x="60" y="332">Reassign + start</text><text x="285" y="332" class="active">Active</text>
+    <text x="60" y="388">Finish</text><text x="285" y="388">Finished</text>
+  </g>
+  <g class="load">
+    <use xlink:href="#baseline" x="480" y="157"/><text x="768" y="164">9/12</text>
+    <use xlink:href="#full" x="480" y="213"/><text x="768" y="220">12/12</text>
+    <use xlink:href="#baseline" x="480" y="269"/><text x="768" y="276">9/12</text>
+    <use xlink:href="#full" x="480" y="325"/><text x="768" y="332">12/12</text>
+    <use xlink:href="#baseline" x="480" y="381"/><text x="768" y="388">9/12</text>
+  </g>
+  <text x="824" y="164">Available</text>
+  <text x="824" y="220">At capacity</text>
+  <text x="824" y="276">Available</text>
+  <text x="824" y="332">At capacity</text>
+  <text x="824" y="388">Available</text>
+</svg>

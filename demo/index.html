@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Project staffing · Atlas replay</title>
+<style>
+  :root { color-scheme: dark; --ink:#f2f6fe; --muted:#abbdd4; --line:#30415a; --mint:#54e3c1; --blue:#8dbaff; --accent:#ffcd84 }
+  * { box-sizing:border-box }
+  body { margin:0; background:#0b1423; color:var(--ink); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+  main { width:min(1040px,92%); margin:clamp(24px,6vh,74px) auto }
+  header, .row, footer { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+  header, footer { color:var(--muted); font-size:14px }
+  .label, h2 { font-size:12px; text-transform:uppercase; letter-spacing:1.7px; font-weight:700; color:var(--muted); margin:0 }
+  header .label { color:var(--mint) }
+  h1 { font-size:clamp(30px,5vw,52px); line-height:1.1; letter-spacing:-.04em; margin:26px 0 12px }
+  p { color:var(--muted); margin:0 }
+  .layout { display:grid; grid-template-columns: 30% 1fr; gap:20px; margin:32px 0 18px }
+  nav, article { border:1px solid var(--line); border-radius:18px; background:#101d30; padding:clamp(16px,3vw,32px) }
+  nav { display:flex; flex-direction:column; gap:8px; padding:20px 14px }
+  nav h2 { margin:6px 14px 10px }
+  button { font:inherit; font-weight:600; text-align:left; background:none; color:var(--ink); border:1px solid transparent; padding:14px; border-radius:10px; cursor:pointer }
+  button:hover:not(:disabled) { background:#263650 }
+  button:focus-visible { outline:3px solid var(--accent) }
+  nav button { display:flex; align-items:center; gap:16px; flex:1 }
+  nav button span { color:var(--muted); font:14px monospace }
+  nav [aria-pressed="true"] { border-color:var(--mint); background:#173b43; color:var(--mint) }
+  article h2 { font-size:13px }
+  strong { font-size:24px; letter-spacing:-.03em }
+  #status { color:var(--mint) }
+  #status[data-state="Suspended"] { color:var(--accent) }
+  #status[data-state="Planned"] { color:var(--blue) }
+  #note { min-height:3em; color:var(--ink); margin-top:14px; max-width:56ch; font-size:17px }
+  #routes { color:var(--blue); font:14px/1.5 monospace; margin-top:12px }
+  .load { margin-top:24px; padding-top:22px; border-top:1px solid var(--line) }
+  #bar { display:flex; gap:5px; margin:16px 0 }
+  #bar i { flex:1; border-radius:4px; height:26px; background:var(--blue) }
+  #bar i:nth-child(n+10) { background:var(--line) }
+  #bar.full i:nth-child(n+10) { background:var(--mint) }
+  .roster { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:18px }
+  .roster span { font-size:14px; color:var(--blue); border-top:2px solid currentColor; padding-top:6px }
+  #atlas { color:var(--mint) }
+  #atlas.off { color:var(--muted); border-top-style:dashed }
+  footer button { padding:8px 14px; border-color:var(--line) }
+  footer button:disabled { cursor:default; opacity:.45 }
+  @media (max-width:760px) {
+    .layout { grid-template-columns:1fr; margin-top:18px; gap:12px }
+    nav { flex-direction:row; padding:8px; gap:4px }
+    nav h2 { display:none }
+    nav button { flex-direction:column; font-size:12px; gap:6px; text-align:center; padding:8px 0; min-width:0 }
+    .roster { gap:6px }
+    .roster span { font-size:12px }
+    #note { font-size:16px }
+    footer .row { width:100% }
+  }
+</style>
+<main>
+  <header><span class="label">CS 415 / Staffing</span><span>Offline replay · Portfolio addition</span></header>
+  <h1>Ari’s fourth project: Atlas</h1>
+  <p>Atlas needs Java. Ari has the skill and just enough room for one more large project.</p>
+  <div class="layout">
+    <nav aria-label="Staffing checkpoints">
+      <h2>Checkpoints</h2>
+      <button><span>01</span>Initial</button>
+      <button><span>02</span>Start</button>
+      <button><span>03</span>Release</button>
+      <button><span>04</span>Restart</button>
+      <button><span>05</span>Finish</button>
+    </nav>
+    <article aria-live="polite" aria-atomic="true">
+      <div class="row"><h2>Atlas / Status</h2><strong id="status"></strong></div>
+      <p id="note"></p>
+      <p id="routes"></p>
+      <div class="load row"><h2>Ari / Workload</h2><strong id="points"></strong></div>
+      <div id="bar" aria-hidden="true"></div>
+      <p id="capacity"></p>
+      <div class="roster" aria-label="Ari’s assignments">
+        <span>Maps</span><span>Search</span><span>Billing</span><span id="atlas"></span>
+      </div>
+    </article>
+  </div>
+  <footer>
+    <span>Recorded results from StaffingTourTest. This is a replay, not the original React app.</span>
+    <div class="row"><button id="prev">← Back</button><button id="next">Next →</button></div>
+  </footer>
+  <noscript>Enable JavaScript for the replay, or open the diagram in docs/staffing-trace.svg.</noscript>
+</main>
+<script>
+  const steps = [
+    ["Planned", 9, "Ari’s three existing projects each use three points. All three remaining points are available to Atlas.", "Initial fixture · no changes"],
+    ["Active", 12, "Ari fills the Java requirement. Atlas can start, and Ari has no capacity left for other projects.", "PUT /api/assign → PUT /api/start"],
+    ["Suspended", 9, "Removing Ari leaves Atlas without a Java developer. The project pauses, and Ari can take on more work.", "PUT /api/unassign"],
+    ["Active", 12, "Reassigning Ari restores the missing skill. A separate start request puts Atlas back into active work.", "PUT /api/assign → PUT /api/start"],
+    ["Finished", 9, "Finishing Atlas frees three points. Ari still works on Maps, Search and Billing, and is available again.", "PUT /api/finish"]
+  ];
+  const el = id => document.getElementById(id);
+  const buttons = document.querySelectorAll("nav button");
+  let current;
+  function show(index) {
+    current = index;
+    const [status, points, note, routes] = steps[index];
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", i === index));
+    el("status").textContent = status;
+    el("status").dataset.state = status;
+    el("routes").textContent = routes;
+    el("note").textContent = note;
+    el("points").textContent = points + " / 12";
+    el("bar").classList.toggle("full", points === 12);
+    el("capacity").textContent = points === 12 ? "At capacity · 4 projects" : "Available · 3 projects";
+    el("atlas").classList.toggle("off", status !== "Active");
+    el("atlas").textContent = status === "Active" ? "Atlas" : "Open";
+    el("prev").disabled = index === 0;
+    el("next").disabled = index === steps.length - 1;
+  }
+  for (let i = 0; i < 12; i++) el("bar").append(document.createElement("i"));
+  buttons.forEach((button, i) => button.addEventListener("click", () => show(i)));
+  el("prev").addEventListener("click", () => show(current - 1));
+  el("next").addEventListener("click", () => show(current + 1));
+  show(0);
+</script>
+</html>
