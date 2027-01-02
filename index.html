@@ -57,8 +57,24 @@
   nav [aria-pressed="true"] { border-color:var(--mint); background:#153942; color:var(--mint) }
   footer { border-top:1px solid var(--line); padding:16px 0 }
   footer strong { font:inherit; color:var(--ink); font-weight:650; letter-spacing:normal }
-  summary { color:var(--ink); font-weight:650; cursor:pointer; padding:12px 0 }
-  .hood p { margin-bottom:8px }
+  .hood { padding:12px 0 0; margin-top:18px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px }
+  .hood h2 { font-size:19px; letter-spacing:-.025em; color:var(--ink); text-transform:none }
+  #checkpoint { color:var(--mint); font-weight:650; margin-left:auto }
+  .trace { width:100%; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:6px 0 }
+  .trace > div { background:#101f33; border:1px solid var(--line); border-radius:12px; overflow:hidden }
+  .trace h3 { margin:0; padding:10px 14px; background:#132840; font:600 13px/1.5 ui-monospace,monospace; color:var(--sky) }
+  .trace dl { margin:6px 14px; font-variant-numeric:tabular-nums }
+  .trace dl div { display:flex; justify-content:space-between; padding:6px 0; gap:4px; flex-wrap:wrap }
+  .trace dl div + div { border-top:1px solid var(--line) }
+  .trace dd { margin:0 0 0 auto }
+  .trace b { color:var(--mint) }
+  .trace [data-change] dt { color:var(--ink) }
+  @media (max-width:970px) {
+    .trace { grid-template-columns:1fr }
+    .trace h3 { padding:7px 12px }
+    .trace dl { margin:3px 12px }
+    .trace dl div { padding:3px 0 }
+  }
   @media (prefers-reduced-motion:no-preference) { #bar i { transition:background .3s } }
   @media (max-width:760px) {
     .actions { margin:16px 0 12px }
@@ -118,10 +134,17 @@
   </nav>
   <footer>
     <p class="contribution"><b>Software Testing - <span>Team Project | My Contributions:</span></b> I enabled mid-project staffing changes in our Java domain model while keeping finished rosters locked. My HTTP integration tests exercised <code>PUT /api/unassign</code> and verified that the project roster, worker assignments and availability stayed in sync.</p>
-    <details class="hood"><summary>Under the hood</summary>
-      <p>The <a href="https://github.com/brentjColoS/CS415-SP25/blob/main/server/src/main/java/edu/colostate/cs415/server/RestController.java#L255">unassign route</a> returns <code>OK</code> even when the project loses coverage. The <a href="https://github.com/brentjColoS/CS415-SP25/blob/main/server/src/main/java/edu/colostate/cs415/model/Company.java#L210">company model</a> checks missing skills and updates the available and assigned worker lists independently.</p>
-      <p>My <a href="https://github.com/brentjColoS/CS415-SP25/blob/main/server/src/test/java/edu/colostate/cs415/server/RestControllerTest.java#L340">original API test</a> checks removal. The later <a href="https://github.com/brentjColoS/CS415-SP25/blob/main/server/src/test/java/edu/colostate/cs415/server/StaffingTourTest.java">walkthrough test</a> checks all seven states: the initial setup and the result of each of six writes. This replay sends no requests.</p>
-    </details>
+    <section class="hood" aria-labelledby="hood-title">
+      <h2 id="hood-title">Under the hood</h2>
+      <span id="checkpoint"></span>
+      <div class="trace" aria-labelledby="checkpoint" role="group">
+        <div><h3>GET /api/projects/Atlas</h3><dl id="projectChecks"></dl></div>
+        <div><h3>GET /api/workers/Ari</h3><dl id="workerChecks"></dl></div>
+        <div><h3>Company · Java model</h3><dl id="poolChecks"></dl></div>
+      </div>
+      <p><strong>What does <code>OK</code> miss?</strong> The <a href="https://github.com/brentjColoS/CS415-SP25/blob/main/server/src/main/java/edu/colostate/cs415/server/RestController.java#L255">unassign route</a> can succeed even when Atlas loses Java coverage. Ari’s projects and Atlas’s roster must agree. After removal, the <a href="https://github.com/brentjColoS/CS415-SP25/blob/main/server/src/main/java/edu/colostate/cs415/model/Company.java#L210">company model</a> still lists Ari as assigned to three other projects. At 9 of 12 points, Ari is also available for new work.</p>
+      <p>My <a href="https://github.com/brentjColoS/CS415-SP25/blob/main/server/src/test/java/edu/colostate/cs415/server/RestControllerTest.java#L340">original API test</a> checks removal. The later <a href="https://github.com/brentjColoS/CS415-SP25/blob/main/server/src/test/java/edu/colostate/cs415/server/StaffingTourTest.java">walkthrough test</a> reads both records and checks both worker pools before and after each of six writes. This offline replay sends no requests.</p>
+    </section>
   </footer>
   <noscript>Enable JavaScript for the replay or see the staffing diagram in the project README.</noscript>
 </main>
@@ -139,8 +162,36 @@
   const el = id => document.getElementById(id);
   const buttons = document.querySelectorAll("nav button");
   let current;
+  function showChecks(index) {
+    // Compare consecutive test checkpoints, even when a visitor jumps across steps.
+    const [, status, onAtlas] = steps[index];
+    const [, previousStatus, wasOnAtlas] = steps[Math.max(0, index - 1)];
+    const change = index ? buttons[index - 1].textContent + " → " : "";
+    el("checkpoint").textContent = (index + 1) + " / " + steps.length + " · " + change + buttons[index].textContent;
+    function field(label, before, after) {
+      return before === after
+        ? `<div><dt>${label}</dt><dd>${after}</dd></div>`
+        : `<div data-change><dt>${label}</dt><dd>${before} → <b>${after}</b></dd></div>`;
+    }
+    function membership(label, present, absent) {
+      return field(label, wasOnAtlas ? present : absent, onAtlas ? present : absent);
+    }
+    el("projectChecks").innerHTML =
+      field("Status", previousStatus, status) +
+      membership("Roster", "Ari", "Empty") +
+      membership("Missing skills", "None", "Java");
+    el("workerChecks").innerHTML =
+      membership("Includes Atlas", "Yes", "No") +
+      membership("Projects", 4, 3) +
+      membership("Workload", 12, 9);
+    el("poolChecks").innerHTML =
+      membership("Ari on Atlas", "Yes", "No") +
+      field("Assigned pool", "Yes", "Yes") +
+      membership("Available pool", "No", "Yes");
+  }
   function show(index) {
     current = index;
+    showChecks(index);
     const [route, status, assigned, note] = steps[index];
     const assignment = route === "assign" || route === "unassign";
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", i === index));
