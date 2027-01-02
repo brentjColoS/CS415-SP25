@@ -3,9 +3,12 @@
 **[Release Atlas’s only Java developer →](https://brentjcolos.github.io/CS415-SP25/)** Choose **Release Ari**.
 The API returns `OK`. Why does Atlas stop while Ari stays assigned to three projects?
 
-Our team built a React and Java app to match workers to projects by skill
-and remaining capacity. I worked on the API tests and the flow for removing
-people from active projects.
+**Software Testing - Team Project | My Contributions:**
+
+I updated our Java staffing model to support worker removal from active
+projects while protecting finished rosters. My HTTP integration tests checked
+that the worker’s assignments, project roster and availability stayed in sync
+after a single `PUT /api/unassign` request.
 
 [![Five steps from the local HTTP test: Ari is at 12/12 with Atlas active, drops to 9/12 during suspension, returns to 12/12 on restart, and finishes at 9/12.](docs/staffing-trace.svg)](https://brentjcolos.github.io/CS415-SP25/)
 
@@ -14,9 +17,9 @@ from an HTTP test against our Java API. The diagram above summarizes five.
 Try **Reassign** before **Restart**: the assignment consumes capacity immediately,
 but Atlas stays suspended until a separate start request.
 
-## My contribution
+## Implementation and tests
 
-I’m Brent Jackson. For Colorado State’s CS 415 team project (spring 2025), I wrote
+For Colorado State’s CS 415 team project (spring 2025), I wrote
 HTTP tests for [listing workers](https://github.com/brentjColoS/CS415-SP25/commit/6b4e1e884df9163b0c9dce2823284a6392da9beb),
 [assigning](https://github.com/brentjColoS/CS415-SP25/commit/215c8a6e73c6976b2a515c3ea9ae3b3c5c3600eb)
 and [removing workers](https://github.com/brentjColoS/CS415-SP25/commit/cbc578da4c939735e43db2e2151cd8d5e636ab88),

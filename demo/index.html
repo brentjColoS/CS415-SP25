@@ -76,6 +76,9 @@
     nav { display:flex; flex-wrap:wrap; gap:5px; margin:12px 0 16px }
     nav button { flex:1 1 22%; font-size:13px }
   }
+.contribution { width:100%; font-size:15px; line-height:1.5; margin:0; }
+.contribution b { display:block; margin-bottom:4px; color:var(--ink); font-weight:700; text-wrap:balance; }
+.contribution b span, .contribution code { white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -114,7 +117,7 @@
     <button>Reassign</button><button>Restart</button><button>Finish</button>
   </nav>
   <footer>
-    <p><strong>Brent Jackson · Team project</strong> — I wrote HTTP tests and changed the Java model to allow removals from active projects. I built this offline replay later, separately from our React app.</p>
+    <p class="contribution"><b>Software Testing - <span>Team Project | My Contributions:</span></b> I enabled mid-project staffing changes in our Java domain model while keeping finished rosters locked. My HTTP integration tests exercised <code>PUT /api/unassign</code> and verified that the project roster, worker assignments and availability stayed in sync.</p>
     <details class="hood"><summary>Under the hood</summary>
       <p>The <a href="https://github.com/brentjColoS/CS415-SP25/blob/main/server/src/main/java/edu/colostate/cs415/server/RestController.java#L255">unassign route</a> returns <code>OK</code> even when the project loses coverage. The <a href="https://github.com/brentjColoS/CS415-SP25/blob/main/server/src/main/java/edu/colostate/cs415/model/Company.java#L210">company model</a> checks missing skills and updates the available and assigned worker lists independently.</p>
       <p>My <a href="https://github.com/brentjColoS/CS415-SP25/blob/main/server/src/test/java/edu/colostate/cs415/server/RestControllerTest.java#L340">original API test</a> checks removal. The later <a href="https://github.com/brentjColoS/CS415-SP25/blob/main/server/src/test/java/edu/colostate/cs415/server/StaffingTourTest.java">walkthrough test</a> checks all seven states: the initial setup and the result of each of six writes. This replay sends no requests.</p>
