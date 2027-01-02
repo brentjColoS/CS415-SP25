@@ -1,15 +1,16 @@
 # Project staffing and workload
 
-Our team built a React and Java app to match workers to projects by skill and
-remaining capacity. One staffing change can affect both sides: remove the only
-Java developer from an active project and the project goes on hold, even as the
-developer gains room for other work.
+**[Replay the staffing change →](https://brentjcolos.github.io/CS415-SP25/)** Select **Start**, then **Release**.
+Ari’s workload drops from 12/12 to 9/12, but the project can no longer run.
 
-**Try the offline replay:** download [demo/index.html](demo/index.html) and
-open it in a browser. Select **Release** to see why Atlas pauses. This
-standalone portfolio addition replays test results, not the original React UI.
+Our team built a React and Java app to match workers to projects by skill
+and remaining capacity. I worked on the API tests and the flow for removing
+people from active projects. Atlas loses its only Java developer when Ari leaves.
 
-![Five steps from the local HTTP test: Ari reaches 12/12 when Atlas starts, drops to 9/12 during suspension, returns to 12/12 on restart, and finishes at 9/12.](docs/staffing-trace.svg)
+[![Five steps from the local HTTP test: Ari is at 12/12 with Atlas active, drops to 9/12 during suspension, returns to 12/12 on restart, and finishes at 9/12.](docs/staffing-trace.svg)](https://brentjcolos.github.io/CS415-SP25/)
+
+This replay shows five checkpoints from an HTTP test against the original
+Java API. The browser view is a later addition, separate from the React app.
 
 ## My contribution
 
