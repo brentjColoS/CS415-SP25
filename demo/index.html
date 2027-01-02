@@ -91,7 +91,7 @@
     ["Active", 12, "Ari fills the Java requirement. Atlas can start, and Ari has no capacity left for other projects.", "PUT /api/assign → PUT /api/start"],
     ["Suspended", 9, "Removing Ari leaves Atlas without a Java developer. The project pauses, and Ari can take on more work.", "PUT /api/unassign"],
     ["Active", 12, "Reassigning Ari restores the missing skill. A separate start request puts Atlas back into active work.", "PUT /api/assign → PUT /api/start"],
-    ["Finished", 9, "Finishing Atlas frees three points. Ari still works on Maps, Search and Billing, and is available again.", "PUT /api/finish"]
+    ["Finished", 9, "Finishing Atlas frees three points. Ari remains assigned to Maps, Search and Billing and has room for another project.", "PUT /api/finish"]
   ];
   const el = id => document.getElementById(id);
   const buttons = document.querySelectorAll("nav button");
