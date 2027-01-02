@@ -25,9 +25,9 @@ last three points **before** the start request.
 4. `PUT /api/finish` releases Ari and marks Atlas finished. The same 9/12
    workload now has a different cause.
 
-At each checkpoint the test reads `GET /api/workers/Ari` and
+At all seven checkpoints (initial state and after each write) the test reads `GET /api/workers/Ari` and
 `GET /api/projects/Atlas`. It checks the worker’s project list, the project’s
-roster and both company pools. Pool membership comes from the in-memory
+roster, missing skills and both company pools. Pool membership comes from the in-memory
 model, not a public availability endpoint.
 
 ## Verification
@@ -41,5 +41,6 @@ mvn -f server/pom.xml -Dmaven.test.redirectTestOutputToFile=true test
 The local verification run passed 203 tests: 187 model tests, 15 original
 controller tests and the new walkthrough. The original tests use loopback
 port 4568; the walkthrough requests a temporary port. This run did not
-exercise the React client. The offline replay is a fixed illustration of the
-five checkpoints and does not call the API.
+exercise the React client. The offline replay shows all seven checkpoints
+without calling the API. The [five-step diagram](staffing-trace.svg) combines
+each assignment with its following start request.

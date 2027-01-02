@@ -9,8 +9,8 @@ people from active projects.
 
 [![Five steps from the local HTTP test: Ari is at 12/12 with Atlas active, drops to 9/12 during suspension, returns to 12/12 on restart, and finishes at 9/12.](docs/staffing-trace.svg)](https://brentjcolos.github.io/CS415-SP25/)
 
-I built the offline replay after the course. It shows five checkpoints from
-an HTTP test against our Java API and two intermediate steps from the model.
+I built the offline replay after the course. It shows all seven checkpoints
+from an HTTP test against our Java API. The diagram above summarizes five.
 Try **Reassign** before **Restart**: the assignment consumes capacity immediately,
 but Atlas stays suspended until a separate start request.
 
@@ -41,7 +41,7 @@ mvn -q -f server/pom.xml -Dtest=StaffingTourTest test
 ```
 
 The test starts the original Spark Java API on a temporary loopback port,
-prints the five checkpoints above, then shuts down. It uses synthetic data in
+prints all seven checkpoints, then shuts down. It uses synthetic data in
 memory. No database, frontend setup or credentials are needed.
 
 [How the test works](docs/staffing.md) · [Original course instructions](docs/coursework/README.md)

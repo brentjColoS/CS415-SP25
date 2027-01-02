@@ -53,17 +53,19 @@ public class StaffingTourTest {
             AssignmentDTO assignment = new AssignmentDTO(worker.getName(), project.getName());
             ProjectDTO target = new ProjectDTO().name(project.getName());
 
-            check("Initial", ProjectStatus.PLANNED, 9, true);
+            check("Initial", ProjectStatus.PLANNED, 9, false);
             put("assign", assignment);
+            check("Assign", ProjectStatus.PLANNED, 12, true);
             put("start", target);
-            check("Assign + start", ProjectStatus.ACTIVE, 12, false);
+            check("Start", ProjectStatus.ACTIVE, 12, true);
             put("unassign", assignment);
-            check("Unassign", ProjectStatus.SUSPENDED, 9, true);
+            check("Release", ProjectStatus.SUSPENDED, 9, false);
             put("assign", assignment);
+            check("Reassign", ProjectStatus.SUSPENDED, 12, true);
             put("start", target);
-            check("Reassign + start", ProjectStatus.ACTIVE, 12, false);
+            check("Restart", ProjectStatus.ACTIVE, 12, true);
             put("finish", target);
-            check("Finish", ProjectStatus.FINISHED, 9, true);
+            check("Finish", ProjectStatus.FINISHED, 9, false);
         } finally {
             log.setLevel(previous);
             controller.stop();
@@ -78,21 +80,21 @@ public class StaffingTourTest {
         assertEquals(route, "OK", result);
     }
 
-    private void check(String step, ProjectStatus status, int workload, boolean available) throws IOException {
+    private void check(String step, ProjectStatus status, int workload, boolean onAtlas) throws IOException {
         String workerJson = Request.get(api + "workers/Ari").execute().returnContent().asString();
         String projectJson = Request.get(api + "projects/Atlas").execute().returnContent().asString();
         WorkerDTO ari = gson.fromJson(workerJson, WorkerDTO.class);
         ProjectDTO atlas = gson.fromJson(projectJson, ProjectDTO.class);
-        boolean onAtlas = status == ProjectStatus.ACTIVE;
         assertEquals(step, status, atlas.getStatus());
         assertEquals(step, workload, ari.getWorkload());
+        assertEquals(step, onAtlas ? 4 : 3, ari.getProjects().length);
+        assertTrue(step, Arrays.asList(ari.getProjects()).containsAll(Arrays.asList("Maps", "Search", "Billing")));
         assertEquals(step, onAtlas, Arrays.asList(ari.getProjects()).contains(project.getName()));
         assertEquals(step, onAtlas, project.getWorkers().contains(worker));
+        assertArrayEquals(step, onAtlas ? new String[]{worker.toString()} : new String[0], atlas.getWorkers());
+        assertArrayEquals(step, onAtlas ? new String[0] : new String[]{"Java"}, atlas.getMissingQualifications());
         assertTrue(step, company.getAssignedWorkers().contains(worker));
-        assertEquals(step, available, company.getAvailableWorkers().contains(worker));
-        if (status == ProjectStatus.SUSPENDED) {
-            assertArrayEquals(new String[]{"Java"}, atlas.getMissingQualifications());
-        }
+        assertEquals(step, workload < Worker.MAX_WORKLOAD, company.getAvailableWorkers().contains(worker));
         System.out.printf("%-17s | Atlas: %-9s | Ari: %2d/%d | %s%n",
                 step, atlas.getStatus(), ari.getWorkload(), Worker.MAX_WORKLOAD,
                 company.getAvailableWorkers().contains(worker) ? "Available" : "At capacity");
