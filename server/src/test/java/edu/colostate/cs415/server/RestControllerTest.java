@@ -41,6 +41,7 @@ public class RestControllerTest {
 
     @BeforeClass
     public static void setup() {
+        Spark.ipAddress("127.0.0.1");
         mockConnector = mock(DBConnector.class);
         controller = new RestController(PORT, mockConnector);
     }
@@ -48,6 +49,7 @@ public class RestControllerTest {
     @AfterClass 
     public static void tearDown() {
         controller.stop();
+        Spark.awaitStop();
     }
 
     @Test
